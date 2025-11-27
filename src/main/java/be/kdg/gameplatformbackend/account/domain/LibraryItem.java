@@ -9,13 +9,15 @@ import java.util.UUID;
 @Getter
 @AllArgsConstructor
 public class LibraryItem {
+
     private final LibraryItemId id;
     private final UUID playerId;
     private final UUID gameId;
-    private LocalDateTime purchaseTime;
+    private final LocalDateTime purchaseTime;
     private String score;
     private long playTime;
     private boolean isFavourite;
+
     private Statistic statistics;
 
     public void updateScore(String score) {

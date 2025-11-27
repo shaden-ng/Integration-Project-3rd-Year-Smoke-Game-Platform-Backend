@@ -1,11 +1,12 @@
 package be.kdg.gameplatformbackend.account.domain;
 
-import lombok.*;
-import org.jmolecules.ddd.annotation.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import org.jmolecules.ddd.annotation.AggregateRoot;
 
-import java.util.UUID;
+import java.util.*;
 
-@Entity
+@AggregateRoot
 @Getter
 @AllArgsConstructor
 public class Player {
@@ -17,8 +18,17 @@ public class Player {
     private final String profilePicture;
 
     private Preferences preferences;
-
     private int points;
+
+    private final List<LibraryItem> library = new ArrayList<>();
+
+    public void addGameToLibrary(LibraryItem item) {
+        if (item == null) throw new IllegalArgumentException("LibraryItem cannot be null");
+        boolean exists = library.stream().anyMatch(li -> li.getGameId().equals(item.getGameId()));
+        if (!exists) {
+            library.add(item);
+        }
+    }
 
     public void updatePreferences(Preferences preferences) {
         this.preferences = preferences;
