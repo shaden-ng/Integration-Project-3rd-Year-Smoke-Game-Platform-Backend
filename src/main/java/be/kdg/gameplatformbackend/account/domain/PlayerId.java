@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.account.domain;
 
 import org.jmolecules.ddd.annotation.*;
 import org.springframework.util.*;
