@@ -1,0 +1,11 @@
+### ============================================
+### 1) ADD GAME TO LIBRARY
+### ============================================
+POST http://localhost:8081/api/players/22222222-2222-2222-2222-222222222222/library/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+Accept: application/json
+
+### ============================================
+### 2) GET PLAYER LIBRARY
+### ============================================
+GET http://localhost:8081/api/players/22222222-2222-2222-2222-222222222222/library
+Accept: application/json

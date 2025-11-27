@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.account.domain;
 
+import be.kdg.gameplatformbackend.shared.domain.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
@@ -13,7 +14,8 @@ import java.util.UUID;
 public class LibraryItem {
 
     private final LibraryItemId id;
-    private final UUID gameId;
+    private final GameId gameId;
+    private final PlayerId playerId;
     private final LocalDateTime purchaseTime;
     private String score;
     private long playTime;
