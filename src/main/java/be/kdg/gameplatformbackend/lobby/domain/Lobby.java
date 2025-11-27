@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.lobby.domain;
 
 public class Lobby {
     private LobbyId lobbyId;
