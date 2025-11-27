@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.account.infrastructure.game.jpa;
+package be.kdg.gameplatformbackend.shared.infrastructure.game.jpa;
 
 import be.kdg.gameplatformbackend.shared.domain.Game;
 import be.kdg.gameplatformbackend.shared.domain.GameId;

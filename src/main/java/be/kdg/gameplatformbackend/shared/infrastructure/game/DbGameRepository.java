@@ -1,9 +1,9 @@
-package be.kdg.gameplatformbackend.account.infrastructure.game;
+package be.kdg.gameplatformbackend.shared.infrastructure.game;
 
 import be.kdg.gameplatformbackend.shared.domain.Game;
 import be.kdg.gameplatformbackend.shared.domain.GameId;
 import be.kdg.gameplatformbackend.shared.domain.GameRepository;
-import be.kdg.gameplatformbackend.account.infrastructure.game.jpa.*;
+import be.kdg.gameplatformbackend.shared.infrastructure.game.jpa.*;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
