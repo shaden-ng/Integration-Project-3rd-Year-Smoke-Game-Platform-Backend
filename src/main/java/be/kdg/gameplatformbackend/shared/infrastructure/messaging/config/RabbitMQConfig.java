@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.messaging.config;
+package be.kdg.gameplatformbackend.shared.infrastructure.messaging.config;
 
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
