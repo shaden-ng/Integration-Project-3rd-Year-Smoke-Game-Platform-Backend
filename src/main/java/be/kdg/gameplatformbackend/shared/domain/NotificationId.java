@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.domain;
+package be.kdg.gameplatformbackend.shared.domain;
 
 import org.jmolecules.ddd.annotation.*;
 import org.springframework.util.*;
@@ -6,8 +6,8 @@ import org.springframework.util.*;
 import java.util.*;
 
 @ValueObject
-public record GameId(UUID id) {
-    public GameId {
+public record NotificationId(UUID id) {
+    public NotificationId {
         Assert.notNull(id, "value must not be null");
     }
 }

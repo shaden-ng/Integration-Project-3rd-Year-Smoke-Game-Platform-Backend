@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.domain;
+package be.kdg.gameplatformbackend.shared.domain;
 
 public enum GameStatus {
     ACTIVE,INACTIVE,MAINTENANCE
