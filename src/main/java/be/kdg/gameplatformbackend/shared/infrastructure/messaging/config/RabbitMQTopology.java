@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.messaging.config;
+package be.kdg.gameplatformbackend.shared.infrastructure.messaging.config;
 
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.context.annotation.Bean;

@@ -1,11 +1,10 @@
 package be.kdg.gameplatformbackend.account.domain;
 
-import lombok.*;
-import org.jmolecules.ddd.annotation.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import org.jmolecules.ddd.annotation.AggregateRoot;
 
-import java.util.UUID;
-
-@Entity
+@AggregateRoot
 @Getter
 @AllArgsConstructor
 public class Player {
@@ -17,7 +16,6 @@ public class Player {
     private final String profilePicture;
 
     private Preferences preferences;
-
     private int points;
 
     public void updatePreferences(Preferences preferences) {
