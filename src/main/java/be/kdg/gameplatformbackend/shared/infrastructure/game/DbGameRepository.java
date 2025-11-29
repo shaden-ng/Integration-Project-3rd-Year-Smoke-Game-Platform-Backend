@@ -45,4 +45,11 @@ public class DbGameRepository implements GameRepository {
         List<JpaGameEntity> entities = jpaRepository.findAllById(ids);
         return entities.stream().map(JpaGameEntity::toDomain).collect(Collectors.toList());
     }
+
+    @Override
+    public List<Game> findAll() {
+        return jpaRepository.findAll().stream()
+                .map(JpaGameEntity::toDomain)
+                .toList();
+    }
 }

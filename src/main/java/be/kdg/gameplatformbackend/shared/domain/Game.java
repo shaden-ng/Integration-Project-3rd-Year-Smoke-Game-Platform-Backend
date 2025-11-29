@@ -16,4 +16,6 @@ public class Game {
     private final String description;
     private final BigDecimal price;
     private final String url;
+    private final int minPlayers;
+    private final int maxPlayers;
 }

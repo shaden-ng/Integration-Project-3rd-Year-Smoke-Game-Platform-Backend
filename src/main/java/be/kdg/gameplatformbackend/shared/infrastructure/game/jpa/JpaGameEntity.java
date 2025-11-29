@@ -21,6 +21,8 @@ public class JpaGameEntity {
     private String description;
     private BigDecimal price;
     private String url;
+    private int minPlayers;
+    private int maxPlayers;
 
     protected JpaGameEntity() {}
 
@@ -30,7 +32,9 @@ public class JpaGameEntity {
                 game.getName(),
                 game.getDescription(),
                 game.getPrice(),
-                game.getUrl()
+                game.getUrl(),
+                game.getMinPlayers(),
+                game.getMaxPlayers()
         );
     }
 
@@ -40,7 +44,9 @@ public class JpaGameEntity {
                 name,
                 description,
                 price,
-                url
+                url,
+                minPlayers,
+                maxPlayers
         );
     }
 }

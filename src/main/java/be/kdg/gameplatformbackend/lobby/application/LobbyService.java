@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.shared.domain.GameId;
 import be.kdg.gameplatformbackend.shared.domain.GameRepository;
+import be.kdg.gameplatformbackend.shared.infrastructure.messaging.LobbyEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,15 +19,18 @@ public class LobbyService {
     private final PlayerRepository playerRepository;
     private final GameRepository gameRepository;
     private final LibraryItemRepository libraryItemRepository;
+    private final LobbyEventPublisher lobbyEventPublisher;
 
     public LobbyService(LobbyRepository lobbyRepository,
                         PlayerRepository playerRepository,
                         GameRepository gameRepository,
-                        LibraryItemRepository libraryItemRepository) {
+                        LibraryItemRepository libraryItemRepository,
+                        LobbyEventPublisher lobbyEventPublisher) {
         this.lobbyRepository = lobbyRepository;
         this.playerRepository = playerRepository;
         this.gameRepository = gameRepository;
         this.libraryItemRepository = libraryItemRepository;
+        this.lobbyEventPublisher = lobbyEventPublisher;
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
@@ -114,7 +118,12 @@ public class LobbyService {
         }
 
         lobby.startGame();
-        return lobbyRepository.saveLobby(lobby);
+
+        Lobby savedLobby = lobbyRepository.saveLobby(lobby);
+
+        lobbyEventPublisher.publishStartGameRequest(savedLobby);
+
+        return savedLobby;
     }
 
     public Lobby finishGame(LobbyId lobbyId, PlayerId playerId) {
