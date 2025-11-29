@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.shared.application;
 
 import be.kdg.gameplatformbackend.shared.domain.Game;
+import be.kdg.gameplatformbackend.shared.domain.GameId;
 import be.kdg.gameplatformbackend.shared.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,5 +19,9 @@ public class GameService {
 
     public List<Game> getAll(){
         return dbGames.getAll();
+    }
+
+    public Game get(GameId gameId) {
+        return dbGames.getGameById(gameId).orElseThrow(gameId::notFound);
     }
 }

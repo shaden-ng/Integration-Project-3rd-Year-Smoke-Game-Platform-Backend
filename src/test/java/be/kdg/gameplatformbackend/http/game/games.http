@@ -1,3 +1,6 @@
 ### GET ALL GAMES
 GET http://localhost:8081/api/games
 Accept: application/json
+
+### GET SPECIFIC GAME
+GET http://localhost:8081/api/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
