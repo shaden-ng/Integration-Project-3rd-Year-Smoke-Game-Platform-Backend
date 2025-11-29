@@ -13,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class StripeService {
@@ -31,7 +30,6 @@ public class StripeService {
                     Long stripeAmount = orderPayment.price()
                             .multiply(BigDecimal.valueOf(100))
                             .longValue();
-
 
                     SessionCreateParams.LineItem.PriceData priceData =
                             SessionCreateParams.LineItem.PriceData.builder()
@@ -53,14 +51,7 @@ public class StripeService {
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl(successUrl)
-                .setCancelUrl("http://localhost:8081/src/html/ordercancel.html")
-                .setShippingAddressCollection(
-                        SessionCreateParams.ShippingAddressCollection.builder()
-                                .addAllowedCountry(SessionCreateParams.ShippingAddressCollection.AllowedCountry.FR)
-                                .addAllowedCountry(SessionCreateParams.ShippingAddressCollection.AllowedCountry.NL)
-                                .addAllowedCountry(SessionCreateParams.ShippingAddressCollection.AllowedCountry.BE)
-                                .build()
-                )
+                .setCancelUrl("http://localhost:8888/example/ordercancel.html")
                 .addAllLineItem(lineItems)
                 .build();
 
