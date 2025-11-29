@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.account.application;
 
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
+import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,8 @@ public class BasketService {
 
 
     public void addToBasket(PlayerId playerId, GameId gameId) {
-        basketRepository
+        Basket basket = basketRepository.findByPlayerId(playerId);
+        basket.addGame(gameId);
+        basketRepository.save(basket);
     }
 }
