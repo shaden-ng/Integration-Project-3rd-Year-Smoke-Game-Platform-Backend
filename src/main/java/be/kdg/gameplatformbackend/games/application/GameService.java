@@ -41,8 +41,7 @@ public class GameService {
     }
 
     public Game getGameById(GameId gameId) {
-        return gameRepository.getGameById(gameId)
-                .orElseThrow(() -> new IllegalArgumentException("Game not found: " + gameId));
+        return gameRepository.getGameById(gameId).orElseThrow(gameId::notFound);
     }
 
     public List<Game> getAllGames() {

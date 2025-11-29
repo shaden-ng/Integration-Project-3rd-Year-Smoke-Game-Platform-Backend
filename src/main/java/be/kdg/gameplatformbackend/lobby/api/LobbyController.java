@@ -32,7 +32,7 @@ public class LobbyController {
         GameId gId = new GameId(request.gameId());
 
         Lobby lobby = lobbyService.createLobby(pId, gId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -46,7 +46,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
 
         Lobby lobby = lobbyService.joinLobby(lId, pId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -69,7 +69,7 @@ public class LobbyController {
 
         LobbyId lId = new LobbyId(lobbyId);
         Lobby lobby = lobbyService.getLobbyDetails(lId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -81,7 +81,7 @@ public class LobbyController {
         GameId gId = gameId != null ? new GameId(gameId) : null;
         List<Lobby> lobbies = lobbyService.getAvailableLobbies(gId);
         List<LobbyResponse> responses = lobbies.stream()
-                .map(this::mapToResponse)
+                .map(LobbyResponse::mapToResponse)
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(responses);
@@ -94,7 +94,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
         List<Lobby> lobbies = lobbyService.getPlayerLobbies(pId);
         List<LobbyResponse> responses = lobbies.stream()
-                .map(this::mapToResponse)
+                .map(LobbyResponse::mapToResponse)
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(responses);
@@ -110,7 +110,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
 
         Lobby lobby = lobbyService.setPlayerReady(lId, pId, request.ready());
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -124,7 +124,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
 
         Lobby lobby = lobbyService.startGame(lId, pId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -138,7 +138,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
 
         Lobby lobby = lobbyService.finishGame(lId, pId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -152,7 +152,7 @@ public class LobbyController {
         PlayerId pId = new PlayerId(playerId);
 
         Lobby lobby = lobbyService.cancelGame(lId, pId);
-        LobbyResponse response = mapToResponse(lobby);
+        LobbyResponse response = LobbyResponse.mapToResponse(lobby);
 
         return ResponseEntity.ok(response);
     }
@@ -169,23 +169,5 @@ public class LobbyController {
         return ResponseEntity.noContent().build();
     }
 
-    private LobbyResponse mapToResponse(Lobby lobby) {
-        List<LobbyPlayerResponse> playerResponses = lobby.getPlayers().stream()
-                .map(player -> new LobbyPlayerResponse(
-                        player.getPlayerId().id(),
-                        player.getUserName(),
-                        player.getProfilePicture(),
-                        player.isReady()
-                ))
-                .collect(Collectors.toList());
 
-        return new LobbyResponse(
-                lobby.getId().id(),
-                lobby.getGameId().id(),
-                lobby.getState(),
-                lobby.getHost().id(),
-                playerResponses,
-                lobby.getCreatedAt()
-        );
-    }
 }

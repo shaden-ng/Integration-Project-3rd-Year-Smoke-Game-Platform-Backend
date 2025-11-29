@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.intigration;
+package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;

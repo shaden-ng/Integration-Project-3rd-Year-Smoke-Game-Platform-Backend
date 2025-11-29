@@ -1,5 +1,8 @@
 package be.kdg.gameplatformbackend.account.api;
 
+import be.kdg.gameplatformbackend.account.api.dtos.AddPlayTimeRequest;
+import be.kdg.gameplatformbackend.account.api.dtos.LibraryItemResponse;
+import be.kdg.gameplatformbackend.account.api.dtos.UpdateScoreRequest;
 import be.kdg.gameplatformbackend.account.application.LibraryItemService;
 import be.kdg.gameplatformbackend.account.domain.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemId;
@@ -32,7 +35,7 @@ public class LibraryItemController {
         GameId gId = new GameId(gameId);
 
         LibraryItem addedItem = libraryItemService.addGameToLibrary(pId, gId);
-        LibraryItemResponse response = mapToResponse(addedItem);
+        LibraryItemResponse response = LibraryItemResponse.mapToResponse(addedItem);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -44,7 +47,7 @@ public class LibraryItemController {
         PlayerId pId = new PlayerId(playerId);
         List<LibraryItem> items = libraryItemService.getPlayerLibrary(pId);
         List<LibraryItemResponse> responses = items.stream()
-                .map(this::mapToResponse)
+                .map(LibraryItemResponse::mapToResponse)
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(responses);
@@ -59,7 +62,7 @@ public class LibraryItemController {
         LibraryItemId libItemId = new LibraryItemId(itemId);
         LibraryItem updatedItem = libraryItemService.updateLibraryItemScore(libItemId, request.score());
 
-        return ResponseEntity.ok(mapToResponse(updatedItem));
+        return ResponseEntity.ok(LibraryItemResponse.mapToResponse(updatedItem));
     }
 
     @PutMapping("/{itemId}/playtime")
@@ -71,7 +74,7 @@ public class LibraryItemController {
         LibraryItemId libItemId = new LibraryItemId(itemId);
         LibraryItem updatedItem = libraryItemService.addPlayTime(libItemId, request.time());
 
-        return ResponseEntity.ok(mapToResponse(updatedItem));
+        return ResponseEntity.ok(LibraryItemResponse.mapToResponse(updatedItem));
     }
 
     @PutMapping("/{itemId}/favourite")
@@ -82,30 +85,7 @@ public class LibraryItemController {
         LibraryItemId libItemId = new LibraryItemId(itemId);
         LibraryItem updatedItem = libraryItemService.toggleFavourite(libItemId);
 
-        return ResponseEntity.ok(mapToResponse(updatedItem));
+        return ResponseEntity.ok(LibraryItemResponse.mapToResponse(updatedItem));
     }
 
-    private LibraryItemResponse mapToResponse(LibraryItem item) {
-        return new LibraryItemResponse(
-                item.getId().id(),
-                item.getGameId().id(),
-                item.getPlayerId().id(),
-                item.getPurchaseTime(),
-                item.getScore(),
-                item.getPlayTime(),
-                item.isFavourite()
-        );
-    }
-
-    record UpdateScoreRequest(String score) {}
-    record AddPlayTimeRequest(long time) {}
-    record LibraryItemResponse(
-            UUID id,
-            UUID gameId,
-            UUID playerId,
-            java.time.LocalDateTime purchaseTime,
-            String score,
-            long playTime,
-            boolean isFavourite
-    ) {}
 }
