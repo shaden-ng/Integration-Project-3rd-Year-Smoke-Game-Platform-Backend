@@ -1,7 +1,6 @@
 package be.kdg.gameplatformbackend.account.infrastructure.player.jpa;
 
 import be.kdg.gameplatformbackend.account.domain.*;
-import be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa.*;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,33 +27,22 @@ public class JpaPlayerEntity {
 
     private int points;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "player_id")
-    private List<JpaLibraryItemEntity> library = new ArrayList<>();
-
     protected JpaPlayerEntity() {}
 
     public static JpaPlayerEntity fromDomain(Player player) {
-        JpaPlayerEntity entity = new JpaPlayerEntity(
+        return new JpaPlayerEntity(
                 player.getId().id(),
                 player.getUserName(),
                 player.getEmail(),
                 player.getPassword(),
                 player.getProfilePicture(),
                 player.getPreferences() != null ? JpaPreferencesEntity.fromDomain(player.getPreferences(), null) : null,
-                player.getPoints(),
-                new ArrayList<>()
+                player.getPoints()
         );
-
-        player.getLibrary().forEach(li -> entity.library.add(JpaLibraryItemEntity.fromDomain(li)));
-        return entity;
     }
 
     public Player toDomain() {
-        List<LibraryItem> domainLibrary = new ArrayList<>();
-        library.forEach(li -> domainLibrary.add(li.toDomain()));
-
-        Player playerDomain = new Player(
+        return new Player(
                 new PlayerId(id),
                 userName,
                 email,
@@ -63,9 +51,5 @@ public class JpaPlayerEntity {
                 preferences != null ? preferences.toDomain() : null,
                 points
         );
-
-        domainLibrary.forEach(playerDomain::addGameToLibrary);
-
-        return playerDomain;
     }
 }

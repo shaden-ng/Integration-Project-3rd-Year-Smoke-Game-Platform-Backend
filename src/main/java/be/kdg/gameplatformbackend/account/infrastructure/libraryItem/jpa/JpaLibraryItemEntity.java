@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa;
 
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.infrastructure.player.jpa.*;
+import be.kdg.gameplatformbackend.shared.domain.*;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,6 +19,7 @@ public class JpaLibraryItemEntity {
     @Id
     private UUID id;
     private UUID gameId;
+    private UUID playerId;
     private LocalDateTime purchaseTime;
     private String score;
     private long playTime;
@@ -32,7 +34,8 @@ public class JpaLibraryItemEntity {
     public static JpaLibraryItemEntity fromDomain(LibraryItem item) {
         return new JpaLibraryItemEntity(
                 item.getId().id(),
-                item.getGameId(),
+                item.getGameId().id(),
+                item.getPlayerId().id(),
                 item.getPurchaseTime(),
                 item.getScore(),
                 item.getPlayTime(),
@@ -44,7 +47,8 @@ public class JpaLibraryItemEntity {
     public LibraryItem toDomain() {
         return new LibraryItem(
                 new LibraryItemId(id),
-                gameId,
+                new GameId(gameId),
+                new PlayerId(playerId),
                 purchaseTime,
                 score,
                 playTime,
