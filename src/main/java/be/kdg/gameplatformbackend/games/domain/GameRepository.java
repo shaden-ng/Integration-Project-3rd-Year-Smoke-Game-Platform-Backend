@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.games.domain;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,4 +15,3 @@ public interface GameRepository {
 
     List<Game> findAll();
 }
-

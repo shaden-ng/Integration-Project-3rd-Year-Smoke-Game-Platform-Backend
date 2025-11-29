@@ -6,6 +6,7 @@ import java.util.UUID;
 public record GameFinishedEvent(
         UUID eventId,
         LocalDateTime timestamp,
+        UUID lobbyId,
         UUID gameId,
         UUID gameInstanceId,
         UUID winnerId,

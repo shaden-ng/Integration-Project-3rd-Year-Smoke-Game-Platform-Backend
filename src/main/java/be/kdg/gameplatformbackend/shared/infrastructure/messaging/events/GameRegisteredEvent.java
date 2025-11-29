@@ -3,7 +3,7 @@ package be.kdg.gameplatformbackend.shared.infrastructure.messaging.events;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
-//TODO
+
 public record GameRegisteredEvent(
     UUID eventId,
     LocalDateTime timestamp,

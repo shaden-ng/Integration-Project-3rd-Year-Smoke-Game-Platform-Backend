@@ -1,8 +1,8 @@
-package be.kdg.gameplatformbackend.games.infrastructure;
+package be.kdg.gameplatformbackend.games.application;
 
-import be.kdg.gameplatformbackend.shared.domain.Game;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
-import be.kdg.gameplatformbackend.shared.domain.GameRepository;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

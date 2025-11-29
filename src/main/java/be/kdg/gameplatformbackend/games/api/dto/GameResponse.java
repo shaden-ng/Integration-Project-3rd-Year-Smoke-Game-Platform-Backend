@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.games.api.dto;
 
-import be.kdg.gameplatformbackend.shared.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.Game;
 
 import java.math.BigDecimal;
 import java.util.UUID;

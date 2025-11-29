@@ -2,9 +2,9 @@ package be.kdg.gameplatformbackend.games.api;
 
 import be.kdg.gameplatformbackend.games.api.dto.GameResponse;
 import be.kdg.gameplatformbackend.games.api.dto.RegisterGameRequest;
-import be.kdg.gameplatformbackend.games.infrastructure.GameService;
-import be.kdg.gameplatformbackend.shared.domain.Game;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
+import be.kdg.gameplatformbackend.games.application.GameService;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

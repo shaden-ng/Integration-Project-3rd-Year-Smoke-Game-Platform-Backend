@@ -11,13 +11,13 @@ VALUES
 /*
  Games
 */
-INSERT INTO games (id, name, description, price, url)
+INSERT INTO games (id, name, description, price, url,min_players,max_players)
 VALUES
-    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario'),
-    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda'),
-    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft'),
-    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus'),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite');
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario',1,1),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda',1,1),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft',1,10),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus',1,5),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite',1,100);
 
 /*
  Library Items

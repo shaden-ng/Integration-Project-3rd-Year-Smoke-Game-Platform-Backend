@@ -1,7 +1,9 @@
 package be.kdg.gameplatformbackend.account.application;
 
 import be.kdg.gameplatformbackend.account.domain.*;
-import be.kdg.gameplatformbackend.shared.domain.*;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

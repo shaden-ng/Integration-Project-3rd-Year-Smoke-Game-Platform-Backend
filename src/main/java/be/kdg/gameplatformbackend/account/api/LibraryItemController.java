@@ -4,7 +4,7 @@ import be.kdg.gameplatformbackend.account.application.LibraryItemService;
 import be.kdg.gameplatformbackend.account.domain.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemId;
 import be.kdg.gameplatformbackend.account.domain.PlayerId;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

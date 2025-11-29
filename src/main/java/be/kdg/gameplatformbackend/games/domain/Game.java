@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.games.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

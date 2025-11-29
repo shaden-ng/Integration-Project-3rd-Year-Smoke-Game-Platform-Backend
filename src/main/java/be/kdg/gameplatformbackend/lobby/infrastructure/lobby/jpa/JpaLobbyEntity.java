@@ -1,9 +1,9 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.lobby.jpa;
 
-import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.account.domain.PlayerId;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.lobbyPlayer.jpa.*;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

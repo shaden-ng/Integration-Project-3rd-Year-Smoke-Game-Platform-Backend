@@ -1,8 +1,10 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.messaging;
 
 import be.kdg.gameplatformbackend.games.api.dto.GameResponse;
-import be.kdg.gameplatformbackend.games.infrastructure.GameService;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
+import be.kdg.gameplatformbackend.games.application.GameService;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.lobby.application.LobbyService;
+import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
 import be.kdg.gameplatformbackend.shared.infrastructure.messaging.config.RabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.messaging.events.*;
 import org.slf4j.Logger;
@@ -20,9 +22,11 @@ public class GameEventListener {
     private static final Logger logger = LoggerFactory.getLogger(GameEventListener.class);
 
     private final GameService gameService;
+    private final LobbyService lobbyService;
 
-    public GameEventListener(GameService gameService) {
+    public GameEventListener(GameService gameService, LobbyService lobbyService) {
         this.gameService = gameService;
+        this.lobbyService = lobbyService;
     }
 
     @RabbitListener(queues = "platform.game.registration")
@@ -62,8 +66,16 @@ public class GameEventListener {
 
     @RabbitListener(queues = RabbitMQTopology.GAME_STATUS_QUEUE)
     public void handleGameFinished(GameFinishedEvent event) {
-        logger.info("Received a GameFinished event for a game instance of: {}; Result: {}",
-                   event.gameInstanceId(), event.gameEndResult());
-        //TODO sluit lobby hier
+
+        logger.info("Received a GameFinished event for a game instance of: {}; Result of game: {}",
+                event.gameInstanceId(), event.gameEndResult());
+
+
+        try {
+            lobbyService.closeLobbyAfterGame(new LobbyId(event.lobbyId()));
+            logger.info("Successfully closed lobby {} after game finished!", event.lobbyId());
+        } catch (Exception e) {
+            logger.error("Failed to close lobby with ID {{}}: {}", event.lobbyId(), e.getMessage(), e);
+        }
     }
 }

@@ -1,9 +1,9 @@
 package be.kdg.gameplatformbackend.lobby.application;
 
 import be.kdg.gameplatformbackend.account.domain.*;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
-import be.kdg.gameplatformbackend.shared.domain.GameRepository;
 import be.kdg.gameplatformbackend.shared.infrastructure.messaging.LobbyEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -182,6 +182,17 @@ public class LobbyService {
         if (!lobby.isPlayerHost(playerId)) {
             throw new IllegalArgumentException("Only lobby host can close the lobby");
         }
+
+        lobbyRepository.deleteLobby(lobbyId);
+    }
+
+
+    public void closeLobbyAfterGame(LobbyId lobbyId) {
+        Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
+                .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
+
+        lobby.finishGame();
+        lobbyRepository.saveLobby(lobby);
 
         lobbyRepository.deleteLobby(lobbyId);
     }

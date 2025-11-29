@@ -7,6 +7,7 @@ import java.util.UUID;
 public record GameStartedEvent(
     UUID eventId,
     LocalDateTime timestamp,
+    UUID lobbyId,
     UUID gameId,
     UUID gameInstanceId,
     List<UUID> playerIds
@@ -14,6 +15,6 @@ public record GameStartedEvent(
 
     @Override
     public GameEventType eventType() {
-        return GameEventType.GAME_STARTED   ;
+        return GameEventType.GAME_STARTED;
     }
 }
