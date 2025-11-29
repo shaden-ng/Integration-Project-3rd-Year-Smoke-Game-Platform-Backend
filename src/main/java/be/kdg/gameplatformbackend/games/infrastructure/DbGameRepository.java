@@ -1,9 +1,9 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.game;
+package be.kdg.gameplatformbackend.games.infrastructure;
 
-import be.kdg.gameplatformbackend.shared.domain.Game;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
-import be.kdg.gameplatformbackend.shared.domain.GameRepository;
-import be.kdg.gameplatformbackend.shared.infrastructure.game.jpa.*;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.games.infrastructure.jpa.*;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -47,7 +47,9 @@ public class DbGameRepository implements GameRepository {
     }
 
     @Override
-    public List<Game> getAll() {
-        return jpaRepository.findAll().stream().map(JpaGameEntity::toDomain).collect(Collectors.toList());
+    public List<Game> findAll() {
+        return jpaRepository.findAll().stream()
+                .map(JpaGameEntity::toDomain)
+                .toList();
     }
 }

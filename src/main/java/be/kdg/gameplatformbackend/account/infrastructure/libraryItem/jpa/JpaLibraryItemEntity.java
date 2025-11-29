@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa;
 
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.infrastructure.player.jpa.*;
-import be.kdg.gameplatformbackend.shared.domain.*;
+import be.kdg.gameplatformbackend.games.domain.GameId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

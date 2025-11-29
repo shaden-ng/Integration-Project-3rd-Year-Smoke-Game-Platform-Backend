@@ -1,12 +1,11 @@
 package be.kdg.gameplatformbackend.account.domain;
 
-import be.kdg.gameplatformbackend.shared.domain.*;
+import be.kdg.gameplatformbackend.games.domain.GameId;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Getter

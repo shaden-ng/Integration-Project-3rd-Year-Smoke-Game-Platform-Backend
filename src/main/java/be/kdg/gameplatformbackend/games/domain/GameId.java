@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.games.domain;
 
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.jmolecules.ddd.annotation.*;
@@ -12,7 +12,7 @@ public record GameId(UUID id) {
         Assert.notNull(id, "value must not be null");
     }
     public NotFoundException notFound() {
-        return new NotFoundException("Restaurant [" + id + "] not found");
+        return new NotFoundException("Game [" + id + "] not found");
     }
 
 }

@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.domain;
+package be.kdg.gameplatformbackend.games.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,4 +16,6 @@ public class Game {
     private final String description;
     private final BigDecimal price;
     private final String url;
+    private final int minPlayers;
+    private final int maxPlayers;
 }

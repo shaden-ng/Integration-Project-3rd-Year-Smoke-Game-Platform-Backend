@@ -1,7 +1,7 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.game.jpa;
+package be.kdg.gameplatformbackend.games.infrastructure.jpa;
 
-import be.kdg.gameplatformbackend.shared.domain.Game;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,6 +21,8 @@ public class JpaGameEntity {
     private String description;
     private BigDecimal price;
     private String url;
+    private int minPlayers;
+    private int maxPlayers;
 
     protected JpaGameEntity() {}
 
@@ -30,7 +32,9 @@ public class JpaGameEntity {
                 game.getName(),
                 game.getDescription(),
                 game.getPrice(),
-                game.getUrl()
+                game.getUrl(),
+                game.getMinPlayers(),
+                game.getMaxPlayers()
         );
     }
 
@@ -40,7 +44,9 @@ public class JpaGameEntity {
                 name,
                 description,
                 price,
-                url
+                url,
+                minPlayers,
+                maxPlayers
         );
     }
 }
