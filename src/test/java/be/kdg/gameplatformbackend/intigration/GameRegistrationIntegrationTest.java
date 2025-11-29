@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.intigration;
 
-import be.kdg.gameplatformbackend.shared.infrastructure.messaging.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;

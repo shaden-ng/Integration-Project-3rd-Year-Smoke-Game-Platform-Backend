@@ -43,7 +43,7 @@ public class GameController {
         List<Game> games = gameService.getAllGames();
         List<GameResponse> responses = games.stream()
                 .map(GameResponse::from)
-                .collect(Collectors.toList());
+                .toList();
 
         return ResponseEntity.ok(responses);
     }
@@ -56,4 +56,3 @@ public class GameController {
     }
 
 }
-//TODO Should this be in shared folder or not?

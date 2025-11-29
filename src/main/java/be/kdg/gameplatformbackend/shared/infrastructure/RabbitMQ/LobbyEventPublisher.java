@@ -1,8 +1,8 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.messaging;
+package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ;
 
 import be.kdg.gameplatformbackend.lobby.domain.Lobby;
-import be.kdg.gameplatformbackend.shared.infrastructure.messaging.config.RabbitMQTopology;
-import be.kdg.gameplatformbackend.shared.infrastructure.messaging.events.StartGameRequestEvent;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.StartGameRequestEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;

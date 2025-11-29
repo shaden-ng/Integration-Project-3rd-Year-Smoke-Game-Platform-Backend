@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.messaging.events;
+package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

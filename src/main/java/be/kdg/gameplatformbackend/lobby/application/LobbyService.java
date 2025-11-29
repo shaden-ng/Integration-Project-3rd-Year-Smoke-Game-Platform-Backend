@@ -4,7 +4,7 @@ import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
-import be.kdg.gameplatformbackend.shared.infrastructure.messaging.LobbyEventPublisher;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.LobbyEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

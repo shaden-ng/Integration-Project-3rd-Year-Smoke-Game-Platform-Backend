@@ -5,7 +5,6 @@ import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.application.*;
 import be.kdg.gameplatformbackend.lobby.api.dto.*;
-import be.kdg.gameplatformbackend.shared.domain.GameId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
