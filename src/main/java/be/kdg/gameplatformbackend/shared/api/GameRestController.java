@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.shared.api;
 
 import be.kdg.gameplatformbackend.shared.api.dto.GameDto;
 import be.kdg.gameplatformbackend.shared.application.GameService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,8 +21,12 @@ public class GameRestController {
 
     @GetMapping
     public ResponseEntity<List<GameDto>> getAllGames(){
-        List<GameDto> gameDtos = gameService.getAll().stream.map(
-                game -> new GameDto //convert to dto
-        )
+        List<GameDto> gameDtos = gameService.getAll().stream().map(entity ->
+                new GameDto(entity.getGameId().id(),
+                        entity.getName(),
+                        entity.getDescription(),
+                        entity.getPrice(),
+                        entity.getUrl())).toList();
+        return new ResponseEntity<>(gameDtos, HttpStatus.OK);
     }
 }
