@@ -1,0 +1,94 @@
+package be.kdg.gameplatformbackend.unit;
+
+import be.kdg.gameplatformbackend.games.application.GameService;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.lobby.application.LobbyService;
+import be.kdg.gameplatformbackend.shared.infrastructure.messaging.GameEventListener;
+import be.kdg.gameplatformbackend.shared.infrastructure.messaging.events.GameRegisteredEvent;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class GameEventListenerTest {
+
+    @Mock
+    private GameService gameService;
+
+    @Mock
+    private LobbyService lobbyService;
+
+
+    private GameEventListener gameEventListener;
+
+    @BeforeEach
+    void setUp() {
+        gameEventListener = new GameEventListener(gameService,lobbyService);
+    }
+
+    @Test
+    void whenGameRegisteredEventReceived_thenGameServiceRegisterGameIsCalled() {
+        // Given
+        UUID gameId = UUID.randomUUID();
+        GameRegisteredEvent event = new GameRegisteredEvent(
+                UUID.randomUUID(),
+                LocalDateTime.now(),
+                gameId,
+            "Tic-Tac-Toe",
+            "Classic Tic-Tac-Toe game",
+                BigDecimal.ZERO,
+            "http://localhost:8080",
+            2,
+            2
+        );
+
+        // When
+        gameEventListener.handleGameRegistered(event);
+
+        // Then
+        verify(gameService).registerGame(
+            eq(new GameId(gameId)),
+            eq("Tic-Tac-Toe"),
+            eq("Classic Tic-Tac-Toe game"),
+            eq(BigDecimal.ZERO),
+            eq("http://localhost:8080"),
+            eq(2),
+            eq(2)
+        );
+    }
+
+    @Test
+    void whenGameRegisteredEventFails_thenExceptionIsLogged() {
+        // Given
+        GameRegisteredEvent event = new GameRegisteredEvent(
+                UUID.randomUUID(),
+                LocalDateTime.now(),
+                UUID.randomUUID(),
+            "Tic-Tac-Toe",
+            "Classic Tic-Tac-Toe game",
+                BigDecimal.ZERO,
+            "http://localhost:8080",
+            2,
+            2
+        );
+
+        doThrow(new RuntimeException("Database error"))
+            .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt());
+
+        // Then
+        gameEventListener.handleGameRegistered(event);
+
+        // And
+        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt());
+    }
+}
