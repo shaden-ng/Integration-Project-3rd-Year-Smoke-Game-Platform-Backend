@@ -48,7 +48,7 @@ X-Player-Id: 22222222-2222-2222-2222-222222222222
 }
 
 
-### SETUP: Player 1 starts the game (lobby → IN_PROGRESS)
+### SETUP: Player 1 starts the game (lobby is IN_PROGRESS)
 POST http://localhost:8081/api/lobbies/{{lobbyId1}}/start
 Content-Type: application/json
 X-Player-Id: 11111111-1111-1111-1111-111111111111
