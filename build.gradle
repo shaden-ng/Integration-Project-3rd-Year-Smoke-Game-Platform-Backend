@@ -46,6 +46,9 @@ dependencies {
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
     implementation("org.jmolecules:jmolecules-ddd:1.8.0")
+
+	implementation 'com.stripe:stripe-java:24.3.0-beta.1'
+
 }
 
 tasks.named('test') {
