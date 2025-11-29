@@ -13,13 +13,10 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/matches")
 public class MatchController {
-
     private final MatchService matchService;
-    private final LobbyService lobbyService;
 
-    public MatchController(MatchService matchService, LobbyService lobbyService) {
+    public MatchController(MatchService matchService) {
         this.matchService = matchService;
-        this.lobbyService = lobbyService;
     }
 
     @PostMapping
@@ -31,7 +28,7 @@ public class MatchController {
         PlayerId pId = new PlayerId(playerId);
 
         Match match = matchService.createMatch(lId, pId);
-        MatchResponse response = mapToResponse(match);
+        MatchResponse response = MatchResponse.mapToResponse(match);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -44,7 +41,7 @@ public class MatchController {
         Match match = matchService.getMatchById(mId)
                 .orElseThrow(() -> new IllegalArgumentException("Match not found: " + mId));
 
-        MatchResponse response = mapToResponse(match);
+        MatchResponse response = MatchResponse.mapToResponse(match);
         return ResponseEntity.ok(response);
     }
 
@@ -54,7 +51,7 @@ public class MatchController {
 
         MatchId mId = new MatchId(matchId);
         Match match = matchService.finishMatch(mId);
-        MatchResponse response = mapToResponse(match);
+        MatchResponse response = MatchResponse.mapToResponse(match);
 
         return ResponseEntity.ok(response);
     }
@@ -65,19 +62,9 @@ public class MatchController {
 
         MatchId mId = new MatchId(matchId);
         Match match = matchService.cancelMatch(mId);
-        MatchResponse response = mapToResponse(match);
+        MatchResponse response = MatchResponse.mapToResponse(match);
 
         return ResponseEntity.ok(response);
     }
 
-    private MatchResponse mapToResponse(Match match) {
-        return new MatchResponse(
-                match.getId().id(),
-                match.getLobbyId().id(),
-                match.getStatus(),
-                match.getStartTime(),
-                match.getEndTime(),
-                match.getPlayTime()
-        );
-    }
 }

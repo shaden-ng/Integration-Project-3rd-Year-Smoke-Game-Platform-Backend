@@ -48,7 +48,6 @@ public class GameController {
 
     @GetMapping("/{gameId}")
     public ResponseEntity<GameDto> getGame(@PathVariable UUID gameId) {
-
         Game game = gameService.getGameById(new GameId(gameId));
         return ResponseEntity.ok(GameDto.from(game));
     }
