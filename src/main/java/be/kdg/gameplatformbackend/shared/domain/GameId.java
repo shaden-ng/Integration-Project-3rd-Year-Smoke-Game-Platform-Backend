@@ -10,4 +10,8 @@ public record GameId(UUID id) {
     public GameId {
         Assert.notNull(id, "value must not be null");
     }
+    public NotFoundException notFound() {
+        return new NotFoundException("Restaurant [" + id + "] not found");
+    }
+
 }
