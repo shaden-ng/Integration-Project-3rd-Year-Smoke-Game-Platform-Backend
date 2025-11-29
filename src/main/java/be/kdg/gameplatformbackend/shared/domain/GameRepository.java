@@ -12,5 +12,6 @@ public interface GameRepository {
     Game saveGame(Game game);
 
     List<Game> findAllByIds(List<GameId> gameIds);
+    List<Game> getAll();
 }
 
