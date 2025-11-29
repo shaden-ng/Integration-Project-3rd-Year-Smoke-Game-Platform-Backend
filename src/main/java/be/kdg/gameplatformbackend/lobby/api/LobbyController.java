@@ -4,6 +4,8 @@ import be.kdg.gameplatformbackend.account.domain.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.application.*;
+import be.kdg.gameplatformbackend.lobby.api.dto.*;
+import be.kdg.gameplatformbackend.shared.domain.GameId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -187,25 +189,4 @@ public class LobbyController {
                 lobby.getCreatedAt()
         );
     }
-
-    // DTOs
-    record CreateLobbyRequest(UUID gameId) {}
-
-    record SetReadyRequest(boolean ready) {}
-
-    record LobbyPlayerResponse(
-            UUID playerId,
-            String userName,
-            String profilePicture,
-            boolean isReady
-    ) {}
-
-    record LobbyResponse(
-            UUID id,
-            UUID gameId,
-            LobbyState state,
-            UUID host,
-            List<LobbyPlayerResponse> players,
-            java.time.LocalDateTime createdAt
-    ) {}
 }

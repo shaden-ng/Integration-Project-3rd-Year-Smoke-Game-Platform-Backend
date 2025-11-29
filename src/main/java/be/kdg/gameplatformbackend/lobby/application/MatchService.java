@@ -1,0 +1,62 @@
+package be.kdg.gameplatformbackend.lobby.application;
+
+import be.kdg.gameplatformbackend.account.domain.PlayerId;
+import be.kdg.gameplatformbackend.lobby.domain.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+@Transactional
+public class MatchService {
+
+    private final MatchRepository matchRepository;
+    private final LobbyRepository lobbyRepository;
+
+    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository) {
+        this.matchRepository = matchRepository;
+        this.lobbyRepository = lobbyRepository;
+    }
+
+    public Match createMatch(LobbyId lobbyId, PlayerId playerId) {
+        Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
+                .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
+
+        if (!lobby.isPlayerHost(playerId)) {
+            throw new IllegalArgumentException("Only lobby host can create a match");
+        }
+
+        if (lobby.getState() != LobbyState.IN_PROGRESS) {
+            throw new IllegalArgumentException("Lobby must be in progress to create a match");
+        }
+
+        Match match = new Match(
+                new MatchId(UUID.randomUUID()),
+                lobbyId
+        );
+
+        return matchRepository.saveMatch(match);
+    }
+
+    public Optional<Match> getMatchById(MatchId matchId) {
+        return matchRepository.getMatchById(matchId);
+    }
+
+    public Match finishMatch(MatchId matchId) {
+        Match match = matchRepository.getMatchById(matchId)
+                .orElseThrow(() -> new IllegalArgumentException("Match not found: " + matchId));
+
+        match.finishMatch();
+        return matchRepository.saveMatch(match);
+    }
+
+    public Match cancelMatch(MatchId matchId) {
+        Match match = matchRepository.getMatchById(matchId)
+                .orElseThrow(() -> new IllegalArgumentException("Match not found: " + matchId));
+
+        match.cancelMatch();
+        return matchRepository.saveMatch(match);
+    }
+}
