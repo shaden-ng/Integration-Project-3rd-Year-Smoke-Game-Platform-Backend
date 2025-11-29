@@ -1,4 +1,5 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.stripe;
+import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
@@ -18,7 +19,7 @@ import java.util.List;
 public class StripeService {
     @Value("${stripe.secretKey}")
     private String secretKey;
-    protected StripeResponse createStripeSession(List<GamePurchaseItemRequest> order) {
+    protected StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
         Stripe.apiKey = secretKey;
         List<SessionCreateParams.LineItem> lineItems = order.stream()
                 .map(orderPayment -> {
@@ -44,10 +45,11 @@ public class StripeService {
                             .build();
                 }).toList();
 
+        //todo: frontend succes page for order
         String successUrl = String.format(
-                "http://localhost:8888/example/orderTracking.html?orderId=%s", 0
+                "http://localhost:8888/example/orderTracking.html?orderId=%s", basketId
         );
-
+        //todo: frontend cancel page for order
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl(successUrl)
@@ -71,8 +73,8 @@ public class StripeService {
     }
 
     @Transactional
-    public StripeResponse checkoutProducts(GamePurchaseRequest purchase) {
-        return createStripeSession(purchase.items());
+    public StripeResponse checkoutProducts(BasketId basketId, GamePurchaseRequest purchase) {
+        return createStripeSession(basketId, purchase.items());
     }
 
 }
