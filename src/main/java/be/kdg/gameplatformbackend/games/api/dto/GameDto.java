@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 // template for our games from other services
-public record GameResponse(
+public record GameDto(
     UUID id,
     String name,
     String description,
@@ -15,8 +15,8 @@ public record GameResponse(
     int minPlayers,
     int maxPlayers
 ) {
-    public static GameResponse from(Game game) {
-        return new GameResponse(
+    public static GameDto from(Game game) {
+        return new GameDto(
             game.getGameId().id(),
             game.getName(),
             game.getDescription(),

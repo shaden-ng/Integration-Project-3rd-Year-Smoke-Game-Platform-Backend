@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ;
 
-import be.kdg.gameplatformbackend.games.api.dto.GameResponse;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
@@ -50,10 +50,10 @@ public class GameEventListener {
     }
 
     @GetMapping
-    public ResponseEntity<List<GameResponse>> getAllGames() {
+    public ResponseEntity<List<GameDto>> getAllGames() {
 
-        List<GameResponse> responses = gameService.getAllGames().stream()
-                .map(GameResponse::from)
+        List<GameDto> responses = gameService.getAllGames().stream()
+                .map(GameDto::from)
                 .toList();
 
         return ResponseEntity.ok(responses);

@@ -1,7 +1,6 @@
 package be.kdg.gameplatformbackend.games.api;
 
-import be.kdg.gameplatformbackend.games.api.dto.GameResponse;
-import be.kdg.gameplatformbackend.games.api.dto.RegisterGameRequest;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
@@ -23,7 +22,7 @@ public class GameController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<GameResponse> registerGame(@RequestBody RegisterGameRequest request) {
+    public ResponseEntity<GameDto> registerGame(@RequestBody GameDto request) {
         Game game = gameService.registerGame(
                 new GameId(request.id()),
                 request.name(),
@@ -34,24 +33,24 @@ public class GameController {
                 request.maxPlayers()
         );
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(GameResponse.from(game));
+        return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.from(game));
     }
 
     @GetMapping
-    public ResponseEntity<List<GameResponse>> getAllGames() {
+    public ResponseEntity<List<GameDto>> getAllGames() {
         List<Game> games = gameService.getAllGames();
-        List<GameResponse> responses = games.stream()
-                .map(GameResponse::from)
+        List<GameDto> responses = games.stream()
+                .map(GameDto::from)
                 .toList();
 
         return ResponseEntity.ok(responses);
     }
 
     @GetMapping("/{gameId}")
-    public ResponseEntity<GameResponse> getGame(@PathVariable UUID gameId) {
+    public ResponseEntity<GameDto> getGame(@PathVariable UUID gameId) {
 
         Game game = gameService.getGameById(new GameId(gameId));
-        return ResponseEntity.ok(GameResponse.from(game));
+        return ResponseEntity.ok(GameDto.from(game));
     }
 
 }
