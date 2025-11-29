@@ -3,11 +3,11 @@ package be.kdg.gameplatformbackend.lobby.api;
 import be.kdg.gameplatformbackend.account.domain.PlayerId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.application.*;
+import be.kdg.gameplatformbackend.lobby.api.dto.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @RestController
@@ -80,14 +80,4 @@ public class MatchController {
                 match.getPlayTime()
         );
     }
-
-    // DTOs
-    record MatchResponse(
-            UUID id,
-            UUID lobbyId,
-            GameStatus status,
-            LocalDateTime startTime,
-            LocalDateTime endTime,
-            long playTimeInSeconds
-    ) {}
 }
