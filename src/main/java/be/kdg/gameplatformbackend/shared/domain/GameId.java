@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.shared.domain;
 
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.jmolecules.ddd.annotation.*;
 import org.springframework.util.*;
 
