@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.account.api.dtos;
 
 
-import be.kdg.gameplatformbackend.account.domain.LibraryItem;
+import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 
 import java.util.UUID;
 

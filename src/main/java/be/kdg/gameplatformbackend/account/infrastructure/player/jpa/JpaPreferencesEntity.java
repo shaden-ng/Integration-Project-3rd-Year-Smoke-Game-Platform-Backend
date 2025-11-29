@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.account.infrastructure.player.jpa;
 
-import be.kdg.gameplatformbackend.account.domain.Preferences;
+import be.kdg.gameplatformbackend.account.domain.player.Preferences;
 import jakarta.persistence.*;
 
 @Entity

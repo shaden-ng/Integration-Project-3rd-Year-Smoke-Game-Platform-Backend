@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.account.infrastructure.player.jpa;
 
-import be.kdg.gameplatformbackend.account.domain.Statistic;
+import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
 import be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa.*;
 import jakarta.persistence.*;
 

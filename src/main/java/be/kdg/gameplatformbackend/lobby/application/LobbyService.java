@@ -1,6 +1,8 @@
 package be.kdg.gameplatformbackend.lobby.application;
 
 import be.kdg.gameplatformbackend.account.domain.*;
+import be.kdg.gameplatformbackend.account.domain.player.Player;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;

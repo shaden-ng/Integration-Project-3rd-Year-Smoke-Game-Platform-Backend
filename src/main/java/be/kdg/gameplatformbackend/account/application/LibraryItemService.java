@@ -1,6 +1,12 @@
 package be.kdg.gameplatformbackend.account.application;
 
 import be.kdg.gameplatformbackend.account.domain.*;
+import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
+import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
+import be.kdg.gameplatformbackend.account.domain.player.Player;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
+import be.kdg.gameplatformbackend.account.domain.statistic.StatisticId;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;

@@ -1,8 +1,10 @@
 package be.kdg.gameplatformbackend.account.domain;
 
+import be.kdg.gameplatformbackend.account.domain.player.Player;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 public interface PlayerRepository {
 

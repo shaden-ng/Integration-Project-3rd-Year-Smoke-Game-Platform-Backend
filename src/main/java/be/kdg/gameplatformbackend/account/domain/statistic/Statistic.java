@@ -1,9 +1,8 @@
-package be.kdg.gameplatformbackend.account.domain;
+package be.kdg.gameplatformbackend.account.domain.statistic;
 
+import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
 import lombok.*;
 import org.jmolecules.ddd.annotation.Entity;
-
-import java.util.UUID;
 
 @Entity
 @Getter
