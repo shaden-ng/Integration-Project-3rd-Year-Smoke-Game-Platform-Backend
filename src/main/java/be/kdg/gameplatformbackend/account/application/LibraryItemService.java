@@ -31,6 +31,14 @@ public class LibraryItemService {
         Game game = gameRepository.getGameById(gameId)
                 .orElseThrow(() -> new IllegalArgumentException("Game not found: " + gameId));
 
+        boolean alreadyOwned = libraryItemRepository.findByPlayerId(playerId)
+                .stream()
+                .anyMatch(item -> item.getGameId().equals(gameId));
+
+        if (alreadyOwned) {
+            throw new IllegalStateException("Player already owns the game: " + gameId);
+        }
+
         LibraryItemId libraryItemId = new LibraryItemId(UUID.randomUUID());
         Statistic statistics = new Statistic(
                 new StatisticId(UUID.randomUUID()),
