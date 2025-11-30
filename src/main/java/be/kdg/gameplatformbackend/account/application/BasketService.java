@@ -1,21 +1,27 @@
 package be.kdg.gameplatformbackend.account.application;
 
+import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.UUID;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class BasketService {
     private final BasketRepository basketRepository;
+    private final GameRepository gameRepository;
 
-    public BasketService(BasketRepository basketRepository) {
+    public BasketService(BasketRepository basketRepository, GameRepository gameRepository) {
         this.basketRepository = basketRepository;
+        this.gameRepository = gameRepository;
     }
 
 
@@ -29,5 +35,20 @@ public class BasketService {
         Basket basket = basketRepository.findByPlayerId(playerId);
         basket.removeGame(gameId);
         basketRepository.save(basket);
+    }
+
+    public BasketDto getBasket(PlayerId playerId) {
+        Basket basket = basketRepository.findByPlayerId(playerId);
+        Set<GameDto> gameDtos = basket.getGameIds().stream()
+                .map(id -> gameRepository.getGameById(id)
+                        .orElseThrow(() -> new RuntimeException("Game not found: " + id.id()))
+                )
+                .map(GameDto::from)
+                .collect(Collectors.toSet());
+        return new BasketDto(
+                basket.getBasketId().id(),
+                playerId.id(),
+                gameDtos
+        );
     }
 }
