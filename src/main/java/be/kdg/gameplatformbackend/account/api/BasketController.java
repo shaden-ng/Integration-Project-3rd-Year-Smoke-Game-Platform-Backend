@@ -19,9 +19,14 @@ public class BasketController {
 
     @PostMapping("{gameId}")
     public void addGameToBasket(@PathVariable("playerId") UUID playerId,
-                                @PathVariable("gameId") UUID gameId){
+                                @PathVariable("gameId") UUID gameId) {
         basketService.addToBasket(new PlayerId(playerId), new GameId(gameId));
     }
 
 
+    @DeleteMapping("{gameId}")
+    public void removeGameFromBasket(@PathVariable("playerId") UUID playerId,
+                                     @PathVariable("gameId") UUID gameId){
+        basketService.removeFromBasket(new PlayerId(playerId), new GameId(gameId));
+    }
 }

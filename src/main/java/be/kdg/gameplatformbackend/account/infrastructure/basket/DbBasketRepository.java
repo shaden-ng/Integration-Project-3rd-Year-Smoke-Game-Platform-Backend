@@ -5,6 +5,7 @@ import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketEntity;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketRepository;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
@@ -19,7 +20,9 @@ public class DbBasketRepository implements BasketRepository {
 
     @Override
     public Basket findByPlayerId(PlayerId playerId) {
-        return jpaBasketRepository.findByPlayerId(playerId.id()).toDomain();
+        return jpaBasketRepository.findByPlayerId(playerId.id())
+                .map(JpaBasketEntity::toDomain)
+                .orElseThrow(() -> new NotFoundException("Basket for player " + playerId.id() + " not found."));
     }
 
     @Override

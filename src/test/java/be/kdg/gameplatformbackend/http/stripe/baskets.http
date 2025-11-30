@@ -5,3 +5,6 @@ POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/bask
 ### ADD ANOTHER GAME
 POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/bbbb2222-2222-2222-2222-bbbbbbbbbbbb
 
+
+### DELETE THE GAME FROM BASKET
+DELETE http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/bbbb2222-2222-2222-2222-bbbbbbbbbbbb

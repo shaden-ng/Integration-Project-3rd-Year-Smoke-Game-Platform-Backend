@@ -24,4 +24,10 @@ public class BasketService {
         basket.addGame(gameId);
         basketRepository.save(basket);
     }
+
+    public void removeFromBasket(PlayerId playerId, GameId gameId) {
+        Basket basket = basketRepository.findByPlayerId(playerId);
+        basket.removeGame(gameId);
+        basketRepository.save(basket);
+    }
 }
