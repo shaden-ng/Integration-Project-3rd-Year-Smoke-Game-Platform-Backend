@@ -1,0 +1,7 @@
+### ADD GAME TO PLAYER'S BASKET
+POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+
+
+### ADD ANOTHER GAME
+POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/bbbb2222-2222-2222-2222-bbbbbbbbbbbb
+

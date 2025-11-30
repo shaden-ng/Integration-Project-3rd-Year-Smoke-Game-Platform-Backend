@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -24,7 +25,11 @@ public class JpaBasketEntity {
     private UUID playerId;
     @ElementCollection
     @CollectionTable(name = "basket_games", joinColumns = @JoinColumn(name = "basket_id"))
-    private Set<UUID> gameIds;
+    private Set<UUID> gameIds = new HashSet<>();
+
+    public JpaBasketEntity() {
+
+    }
 
     public static JpaBasketEntity fromDomain(Basket basket) {
         Set<UUID> games = basket.getGameIds().stream().map(GameId::id).collect(Collectors.toSet());
