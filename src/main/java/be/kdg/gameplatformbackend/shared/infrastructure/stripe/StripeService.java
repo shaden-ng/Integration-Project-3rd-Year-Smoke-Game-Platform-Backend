@@ -5,7 +5,9 @@ import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchase
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
 import com.stripe.Stripe;
 import com.stripe.exception.StripeException;
+import com.stripe.model.Event;
 import com.stripe.model.checkout.Session;
+import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -77,4 +79,7 @@ public class StripeService {
         return createStripeSession(basketId, purchase.items());
     }
 
+    public void handleWebhook(String payload, String sigHeader) {
+        Event event = Webhook.constructEvent(payload,sigHeader, end
+    }
 }
