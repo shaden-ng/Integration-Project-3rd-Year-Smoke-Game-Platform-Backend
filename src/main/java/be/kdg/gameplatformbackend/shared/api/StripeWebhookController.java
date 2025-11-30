@@ -8,11 +8,13 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/stripe/webhook")
 public class StripeWebhookController {
+
     private final StripeService stripeService;
 
     public StripeWebhookController(StripeService stripeService) {
         this.stripeService = stripeService;
     }
+
 
     @PostMapping
     public ResponseEntity<String> handleStripeEvent(@RequestBody String payload,

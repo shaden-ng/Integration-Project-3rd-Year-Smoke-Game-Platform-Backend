@@ -3,6 +3,7 @@ package be.kdg.gameplatformbackend.account.application;
 import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
+import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
@@ -37,7 +38,7 @@ public class BasketService {
         basketRepository.save(basket);
     }
 
-    public BasketDto getBasket(PlayerId playerId) {
+    public BasketDto getBasketFromPlayer(PlayerId playerId) {
         Basket basket = basketRepository.findByPlayerId(playerId);
         Set<GameDto> gameDtos = basket.getGameIds().stream()
                 .map(id -> gameRepository.getGameById(id)
@@ -52,5 +53,9 @@ public class BasketService {
         );
     }
 
-
+    public void checkout(BasketId basketId) {
+        Basket basket = basketRepository.findById(basketId);
+        basket.checkout();
+        basketRepository.save(basket);
+    }
 }

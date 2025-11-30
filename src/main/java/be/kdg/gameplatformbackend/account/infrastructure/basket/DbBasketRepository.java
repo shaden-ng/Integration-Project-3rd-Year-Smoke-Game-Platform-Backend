@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.basket;
 
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
+import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketEntity;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketRepository;
@@ -28,5 +29,11 @@ public class DbBasketRepository implements BasketRepository {
     @Override
     public void save(Basket basket) {
         jpaBasketRepository.save(JpaBasketEntity.fromDomain(basket));
+    }
+
+    @Override
+    public Basket findById(BasketId basketId) {
+        return jpaBasketRepository.findById(basketId.id()).map(JpaBasketEntity::toDomain)
+                .orElseThrow(() -> new NotFoundException("Basket with id " + basketId.id() + " not found."));
     }
 }
