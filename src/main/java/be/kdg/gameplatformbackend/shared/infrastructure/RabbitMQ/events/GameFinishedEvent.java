@@ -7,7 +7,7 @@ public record GameFinishedEvent(
         UUID eventId,
         LocalDateTime timestamp,
         UUID lobbyId,
-        UUID gameId,
+        UUID catalogGameId,
         UUID gameInstanceId,
         UUID winnerId,
         String gameEndResult
