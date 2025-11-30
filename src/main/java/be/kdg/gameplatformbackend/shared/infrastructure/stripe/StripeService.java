@@ -77,8 +77,8 @@ public class StripeService {
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl(successUrl)
                 .setCancelUrl("http://localhost:8888/example/ordercancel.html")
-                .putMetadata("basketId", basketId.toString())
                 .addAllLineItem(lineItems)
+                .putMetadata("basketId", basketId.toString())
                 .build();
 
 
@@ -125,8 +125,6 @@ public class StripeService {
                 .getObject()
                 .orElseThrow(() -> new RuntimeException("Unable to deserialize session"));
 
-
-
         String customerId = session.getCustomer();
         SessionListLineItemsParams params = SessionListLineItemsParams.builder()
                 .setLimit(100L)
@@ -138,10 +136,6 @@ public class StripeService {
             throw new RuntimeException("Failed to fetch line items from Stripe", e);
         }
 
-        //all purchased games
-        List<UUID> purchasedGameIds = lineItems.getData().stream()
-                .map(li -> UUID.fromString(li.getPrice().getProductObject().getMetadata().get("gameId")))
-                .toList();
 
         //other services
         String basketIdStr = session.getMetadata().get("basketId");
@@ -149,8 +143,5 @@ public class StripeService {
 
         basketService.checkout(basketId);
 
-
-
-        System.out.println("Processed checkout for customer " + customerId + ", items: " + purchasedGameIds);
     }
 }

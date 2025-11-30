@@ -12,3 +12,20 @@ DELETE http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/ba
 
 ### GET A PLAYERS BASKET
 GET http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket
+
+
+### CHECKOUT BASKET
+POST http://localhost:8081/stripe/checkout/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+Content-Type: application/json
+
+{
+  "playerId": "11111111-1111-1111-1111-111111111111",
+  "items": [
+    {
+      "gameId": "aaaa1111-1111-1111-1111-aaaaaaaaaaaa",
+      "name": "Cool Game 1",
+      "price": 19.99
+    }
+  ],
+  "purchaseTime": "2025-11-30T12:00:00"
+}

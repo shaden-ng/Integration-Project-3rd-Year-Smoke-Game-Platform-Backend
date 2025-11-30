@@ -5,12 +5,15 @@ import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
+import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,10 +22,12 @@ import java.util.stream.Collectors;
 public class BasketService {
     private final BasketRepository basketRepository;
     private final GameRepository gameRepository;
+    private final LibraryItemService libraryItemService;
 
-    public BasketService(BasketRepository basketRepository, GameRepository gameRepository) {
+    public BasketService(BasketRepository basketRepository, GameRepository gameRepository, LibraryItemService libraryItemService) {
         this.basketRepository = basketRepository;
         this.gameRepository = gameRepository;
+        this.libraryItemService = libraryItemService;
     }
 
 
@@ -55,7 +60,18 @@ public class BasketService {
 
     public void checkout(BasketId basketId) {
         Basket basket = basketRepository.findById(basketId);
-        basket.checkout();
+
+        // Let the basket raise events
+        List<DomainEvent> events = basket.checkout();
+
         basketRepository.save(basket);
+        // Handle domain events
+        for (DomainEvent event : events) {
+            if (event instanceof BasketCheckedOut checkoutEvent) {
+                checkoutEvent.purchasedGames().forEach(gameId ->
+                        libraryItemService.addGameToLibrary(checkoutEvent.playerId(), gameId)
+                );
+            }
+        }
     }
 }
