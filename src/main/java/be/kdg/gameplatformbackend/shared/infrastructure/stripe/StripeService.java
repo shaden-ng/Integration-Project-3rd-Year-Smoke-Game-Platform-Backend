@@ -1,7 +1,5 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.stripe;
 import be.kdg.gameplatformbackend.account.application.BasketService;
-import be.kdg.gameplatformbackend.account.application.LibraryItemService;
-import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
@@ -10,21 +8,24 @@ import com.stripe.Stripe;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
+import com.stripe.model.EventDataObjectDeserializer;
 import com.stripe.model.LineItemCollection;
+import com.stripe.model.StripeObject;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
-import com.stripe.model.LineItem;
 
 import com.stripe.param.checkout.SessionListLineItemsParams;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class StripeService {
@@ -33,14 +34,11 @@ public class StripeService {
     @Value("${stripe.webhookSec}")
     private String webhookSecret;
 
-    private BasketService basketService;
-    private LibraryItemService libraryService;
+    private final BasketService basketService;
 
-    public StripeService(BasketService basketService, LibraryItemService libraryService) {
+    public StripeService(BasketService basketService) {
         this.basketService = basketService;
-        this.libraryService = libraryService;
     }
-
 
     protected StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
         Stripe.apiKey = secretKey;
@@ -78,7 +76,7 @@ public class StripeService {
                 .setSuccessUrl(successUrl)
                 .setCancelUrl("http://localhost:8888/example/ordercancel.html")
                 .addAllLineItem(lineItems)
-                .putMetadata("basketId", basketId.toString())
+                .putMetadata("basketId", basketId.id().toString())
                 .build();
 
 
@@ -101,10 +99,10 @@ public class StripeService {
         return createStripeSession(basketId, purchase.items());
     }
 
-
     public void handleWebhook(String payload, String sigHeader) {
         Event event;
 
+        // Verify webhook signature
         try {
             event = Webhook.constructEvent(payload, sigHeader, webhookSecret);
         } catch (SignatureVerificationException e) {
@@ -121,27 +119,33 @@ public class StripeService {
     }
 
     private void handleCheckoutSessionCompleted(Event event) {
-        Session session = (Session) event.getDataObjectDeserializer()
-                .getObject()
-                .orElseThrow(() -> new RuntimeException("Unable to deserialize session"));
+        EventDataObjectDeserializer deserializer = event.getDataObjectDeserializer();
+        Session session;
 
-        String customerId = session.getCustomer();
-        SessionListLineItemsParams params = SessionListLineItemsParams.builder()
-                .setLimit(100L)
-                .build();
-        LineItemCollection lineItems;
-        try {
-            lineItems = session.listLineItems(params);
-        } catch (StripeException e) {
-            throw new RuntimeException("Failed to fetch line items from Stripe", e);
+        if (deserializer.getObject().isPresent()) {
+            session = (Session) deserializer.getObject().get();
+        } else {
+            String rawJson = deserializer.getRawJson();
+            try {
+                ObjectMapper mapper = new ObjectMapper();
+                session = mapper.readValue(rawJson, Session.class);
+            } catch (Exception e) {
+                throw new RuntimeException("Unable to parse session from raw JSON", e);
+            }
         }
 
-
-        //other services
         String basketIdStr = session.getMetadata().get("basketId");
         BasketId basketId = new BasketId(UUID.fromString(basketIdStr));
 
-        basketService.checkout(basketId);
+        try {
+            LineItemCollection lineItems = session.listLineItems(
+                    SessionListLineItemsParams.builder().setLimit(100L).build()
+            );
+        } catch (StripeException e) {
+            throw new RuntimeException("Failed to fetch line items", e);
+        }
 
+        basketService.checkout(basketId);
     }
+
 }

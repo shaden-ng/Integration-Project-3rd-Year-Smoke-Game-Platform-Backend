@@ -15,14 +15,14 @@ GET http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/baske
 
 
 ### CHECKOUT BASKET
-POST http://localhost:8081/stripe/checkout/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+POST http://localhost:8081/stripe/checkout/22222222-0000-1111-0000-222222222200
 Content-Type: application/json
 
 {
   "playerId": "11111111-1111-1111-1111-111111111111",
   "items": [
     {
-      "gameId": "aaaa1111-1111-1111-1111-aaaaaaaaaaaa",
+      "gameId": "aaaa1111-1111-1111-1111-aaaaaaaaaaab",
       "name": "Cool Game 1",
       "price": 19.99
     }
