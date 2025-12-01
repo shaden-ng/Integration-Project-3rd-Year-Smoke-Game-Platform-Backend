@@ -7,7 +7,7 @@ import java.util.UUID;
 public record GameRegisteredEvent(
     UUID eventId,
     LocalDateTime timestamp,
-    UUID gameId,
+    UUID catalogGameId,
     String gameName,
     String gameDescription,
     BigDecimal price,

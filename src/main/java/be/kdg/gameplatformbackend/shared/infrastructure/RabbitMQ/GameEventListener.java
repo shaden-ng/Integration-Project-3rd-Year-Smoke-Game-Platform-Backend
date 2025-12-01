@@ -29,13 +29,18 @@ public class GameEventListener {
         this.lobbyService = lobbyService;
     }
 
-    @RabbitListener(queues = "platform.game.registration")
+    @RabbitListener(queues = RabbitMQTopology.GAME_REGISTRATION_QUEUE)
     public void handleGameRegistered(GameRegisteredEvent event) {
         logger.info("Received GameRegisteredEvent for: {}", event.gameName());
-        
+
         try {
+            if (event.catalogGameId() == null) {
+                logger.error("Received GameRegisteredEvent with null catalogGameId for game: {}", event.gameName());
+                return;
+            }
+
             gameService.registerGame(
-                new GameId(event.gameId()),
+                new GameId(event.catalogGameId()),
                 event.gameName(),
                 event.gameDescription(),
                 event.price(),
@@ -59,12 +64,12 @@ public class GameEventListener {
         return ResponseEntity.ok(responses);
     }
 
-    @RabbitListener(queues = RabbitMQTopology.GAME_STATUS_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.GAME_STARTED_QUEUE)
     public void handleGameStarted(GameStartedEvent event) {
         logger.info("Received a GameStarted event for a game instance of: {}", event.gameInstanceId());
     }
 
-    @RabbitListener(queues = RabbitMQTopology.GAME_STATUS_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.GAME_FINISHED_QUEUE)
     public void handleGameFinished(GameFinishedEvent event) {
 
         logger.info("Received a GameFinished event for a game instance of: {}; Result of game: {}",

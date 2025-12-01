@@ -32,7 +32,7 @@ public class LobbyEventPublisher {
 
         rabbitTemplate.convertAndSend(
             RabbitMQTopology.EXCHANGE,
-            RabbitMQTopology.GAME_STARTED_ROUTING_KEY,
+            RabbitMQTopology.START_GAME_REQUEST_ROUTING_KEY,
             event
         );
 

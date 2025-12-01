@@ -8,7 +8,7 @@ public record GameStartedEvent(
     UUID eventId,
     LocalDateTime timestamp,
     UUID lobbyId,
-    UUID gameId,
+    UUID catalogGameId,
     UUID gameInstanceId,
     List<UUID> playerIds
 ) implements GameEvent {

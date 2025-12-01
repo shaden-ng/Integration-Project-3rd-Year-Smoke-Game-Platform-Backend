@@ -26,7 +26,7 @@ public class GameService {
     public Game registerGame(GameId gameId, String name, String description, BigDecimal price,
                              String gameServiceUrl, int minPlayers, int maxPlayers) {
 
-        logger.info("Registering game: {} with ID: {}", name, gameId);
+        logger.info("Registering game {} with ID: {}", name, gameId);
 
         if (gameRepository.getGameById(gameId).isPresent()) {
             throw new IllegalArgumentException("Game with ID " + gameId + " already registered");
