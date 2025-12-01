@@ -1,0 +1,10 @@
+### Regular service check
+http://localhost:8080/actuator/health
+
+### RabbitMQ check
+http://localhost:8080/actuator/health/rabbit
+
+### Check health of the db
+http://localhost:8080/actuator/health/db
+
+
