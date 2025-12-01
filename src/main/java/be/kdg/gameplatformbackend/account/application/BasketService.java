@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.account.application;
 
 import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
+import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
@@ -10,6 +11,7 @@ import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +34,10 @@ public class BasketService {
 
 
     public void addToBasket(PlayerId playerId, GameId gameId) {
+        List<LibraryItem> items = libraryItemService.getPlayerLibrary(playerId);
+        Set<GameId> ownedGames = items.stream().map(LibraryItem::getGameId).collect(Collectors.toSet());
+        if(ownedGames.contains(gameId)) throw new BusinessRuleViolation("You already have this game in your library.");
+
         Basket basket = basketRepository.findByPlayerId(playerId);
         basket.addGame(gameId);
         basketRepository.save(basket);

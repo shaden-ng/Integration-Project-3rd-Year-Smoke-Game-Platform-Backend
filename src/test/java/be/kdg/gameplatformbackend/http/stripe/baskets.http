@@ -1,14 +1,13 @@
 ### ADD GAME TO PLAYER'S BASKET
-POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
-
-
-### ADD ANOTHER GAME
-POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/bbbb2222-2222-2222-2222-bbbbbbbbbbbb
+POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
 
 
 ### DELETE THE GAME FROM BASKET
-DELETE http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/bbbb2222-2222-2222-2222-bbbbbbbbbbbb
+DELETE http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
 
+
+### ADD A GAME to basket THAT PLAYER ALREADY HAS IN LIBRARY
+POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
 
 ### GET A PLAYERS BASKET
 GET http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket
