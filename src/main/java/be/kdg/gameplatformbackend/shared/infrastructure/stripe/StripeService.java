@@ -1,6 +1,8 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.stripe;
+
 import be.kdg.gameplatformbackend.account.application.BasketService;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
+import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
@@ -10,7 +12,6 @@ import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
 import com.stripe.model.EventDataObjectDeserializer;
 import com.stripe.model.LineItemCollection;
-import com.stripe.model.StripeObject;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
@@ -19,12 +20,10 @@ import com.stripe.param.checkout.SessionListLineItemsParams;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -68,7 +67,7 @@ public class StripeService {
 
         //todo: frontend succes page for order
         String successUrl = String.format(
-                "http://localhost:8888/example/orderTracking.html?orderId=%s", basketId
+                "http://localhost:8888/example/orderTracking.html?orderId=%s", basketId.id()
         );
         //todo: frontend cancel page for order
         SessionCreateParams params = SessionCreateParams.builder()
@@ -96,7 +95,34 @@ public class StripeService {
 
     @Transactional
     public StripeResponse checkoutProducts(BasketId basketId, GamePurchaseRequest purchase) {
-        return createStripeSession(basketId, purchase.items());
+        var basket = basketService.getBasketById(basketId);
+
+        List<GamePurchaseItemRequest> orderItems = basket.games().stream()
+                .map(game -> new GamePurchaseItemRequest(
+                        game.id(),
+                        game.name(),
+                        game.price()
+                ))
+                .toList();
+
+        boolean allIdMatch = purchase.items().stream()
+                .allMatch(reqItem ->
+                        orderItems.stream()
+                                .anyMatch(b -> b.gameId().equals(reqItem.gameId()))
+                );
+        boolean allPriceMatch = purchase.items().stream()
+                .allMatch(reqItem ->
+                        orderItems.stream()
+                                .anyMatch(b -> b.price().equals(reqItem.price()))
+                );
+
+        boolean exactMatch = purchase.items().size() == orderItems.size()
+                && allIdMatch
+                && allPriceMatch;
+
+        if (!exactMatch) throw new BusinessRuleViolation("Frontend basket items do not match backend basket!");
+
+        return createStripeSession(basketId, orderItems);
     }
 
     public void handleWebhook(String payload, String sigHeader) {

@@ -63,6 +63,20 @@ public class BasketService {
                 gameDtos
         );
     }
+    public BasketDto getBasketById(BasketId basketId){
+        Basket basket = basketRepository.findById(basketId);
+        Set<GameDto> gameDtos = basket.getGameIds().stream()
+                .map(id -> gameRepository.getGameById(id)
+                        .orElseThrow(() -> new RuntimeException("Game not found: " + id.id()))
+                )
+                .map(GameDto::from)
+                .collect(Collectors.toSet());
+        return new BasketDto(
+                basket.getBasketId().id(),
+                basket.getPlayerId().id(),
+                gameDtos
+        );
+    }
 
     public void checkout(BasketId basketId) {
         Basket basket = basketRepository.findById(basketId);
