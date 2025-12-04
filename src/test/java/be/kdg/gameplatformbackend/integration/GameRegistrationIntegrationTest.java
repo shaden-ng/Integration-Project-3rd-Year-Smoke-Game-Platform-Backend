@@ -118,7 +118,6 @@ class GameRegistrationIntegrationTest {
                 .exchange()
                 .expectStatus().isOk());
 
-        // test player from data.sql ( later create one?)
         UUID playerId = UUID.fromString("11111111-1111-1111-1111-111111111112");
 
         // add game to player's library
