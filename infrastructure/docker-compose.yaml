@@ -91,6 +91,9 @@ services:
       - idp_mysql
     networks:
       - kc
+    volumes:
+      - ./init-scripts/keycloak:/opt/keycloak/themes
+
 
 networks:
   kc:
