@@ -39,11 +39,31 @@ public class NotificationController {
         return ResponseEntity.ok(responses);
     }
 
+    @PostMapping
+    public ResponseEntity<NotificationResponse> createNotification(
+            @PathVariable UUID playerId,
+            @RequestBody NotificationCreateRequest request
+    ) {
+        Notification notification = notificationService.createNotification(
+                playerId,
+                request.title(),
+                request.description(),
+                request.type()
+        );
+
+        NotificationResponse response = NotificationResponse.mapToResponse(notification);
+
+        return ResponseEntity.status(201).body(response);
+    }
+
     @PutMapping("/{notificationId}/read")
     public ResponseEntity<NotificationResponse> markAsRead(
             @PathVariable UUID playerId,
             @PathVariable UUID notificationId) {
-        Notification notification = notificationService.markAsRead(new NotificationId(notificationId));
+        Notification notification = notificationService.markAsRead(
+                playerId,
+                new NotificationId(notificationId)
+        );
         return ResponseEntity.ok(NotificationResponse.mapToResponse(notification));
     }
 
@@ -51,7 +71,10 @@ public class NotificationController {
     public ResponseEntity<Void> deleteNotification(
             @PathVariable UUID playerId,
             @PathVariable UUID notificationId) {
-        notificationService.deleteNotification(new NotificationId(notificationId));
+        notificationService.deleteNotification(
+                playerId,
+                new NotificationId(notificationId)
+        );
         return ResponseEntity.noContent().build();
     }
 }

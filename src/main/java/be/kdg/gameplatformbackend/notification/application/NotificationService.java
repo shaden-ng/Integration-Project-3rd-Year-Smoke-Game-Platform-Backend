@@ -32,6 +32,16 @@ public class NotificationService {
         return notificationRepository.addNotification(notification);
     }
 
+    private Notification getAndValidateNotification(UUID playerId, NotificationId notificationId) {
+        Notification notification = notificationRepository.getNotificationById(notificationId)
+                .orElseThrow(() -> new IllegalArgumentException("Notification not found: " + notificationId));
+
+        if (!notification.getRecipientId().equals(playerId)) {
+            throw new IllegalArgumentException("Access Denied: Player " + playerId + " is not the recipient of notification " + notificationId.id());
+        }
+        return notification;
+    }
+
     @Transactional(readOnly = true)
     public List<Notification> getPlayerNotifications(UUID playerId) {
         return notificationRepository.findByRecipientId(playerId);
@@ -42,14 +52,14 @@ public class NotificationService {
         return notificationRepository.findUnreadByRecipientId(playerId);
     }
 
-    public Notification markAsRead(NotificationId notificationId) {
-        Notification notification = notificationRepository.getNotificationById(notificationId)
-                .orElseThrow(() -> new IllegalArgumentException("Notification not found: " + notificationId));
+    public Notification markAsRead(UUID playerId, NotificationId notificationId) {
+        Notification notification = getAndValidateNotification(playerId, notificationId); // <- Validation check added
         notification.markAsRead();
         return notificationRepository.saveNotification(notification);
     }
 
-    public void deleteNotification(NotificationId notificationId) {
+    public void deleteNotification(UUID playerId, NotificationId notificationId) {
+        getAndValidateNotification(playerId, notificationId);
         notificationRepository.deleteNotification(notificationId);
     }
 }
