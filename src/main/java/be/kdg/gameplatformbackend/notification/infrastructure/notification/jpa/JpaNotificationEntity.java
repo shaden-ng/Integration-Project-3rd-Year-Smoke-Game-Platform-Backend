@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.notification.infrastructure;
+package be.kdg.gameplatformbackend.notification.infrastructure.notification.jpa;
 
 import be.kdg.gameplatformbackend.notification.domain.Notification;
 import be.kdg.gameplatformbackend.notification.domain.NotificationId;

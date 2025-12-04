@@ -1,8 +1,9 @@
-package be.kdg.gameplatformbackend.notification.infrastructure;
+package be.kdg.gameplatformbackend.notification.infrastructure.notification;
 
 import be.kdg.gameplatformbackend.notification.domain.Notification;
 import be.kdg.gameplatformbackend.notification.domain.NotificationId;
 import be.kdg.gameplatformbackend.notification.domain.NotificationRepository;
+import be.kdg.gameplatformbackend.notification.infrastructure.notification.jpa.*;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;

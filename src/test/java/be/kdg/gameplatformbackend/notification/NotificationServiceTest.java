@@ -222,13 +222,13 @@ class NotificationServiceTest {
         when(notificationRepository.addNotification(any(Notification.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        // Act & Assert
+        // Act
         for (NotificationType type : NotificationType.values()) {
             Notification notification = notificationService.createNotification(
                     recipientId, "Title", "Description", type);
             assertThat(notification.getType()).isEqualTo(type);
         }
-
+//Assert
         verify(notificationRepository, times(NotificationType.values().length))
                 .addNotification(any(Notification.class));
     }
