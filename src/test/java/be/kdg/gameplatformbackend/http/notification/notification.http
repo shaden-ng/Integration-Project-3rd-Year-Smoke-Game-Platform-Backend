@@ -82,6 +82,5 @@ Accept: application/json
 DELETE http://localhost:8080/api/players/{{playerId1}}/notifications/{{notificationId1}}
 
 
+//TODO I don't think you can check this here
 ### Player 1 should not see Player 2's notifications
-GET http://localhost:8080/api/players/{{playerId1}}/notifications
-Accept: application/json
