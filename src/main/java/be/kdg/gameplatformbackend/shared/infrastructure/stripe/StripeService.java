@@ -39,7 +39,7 @@ public class StripeService {
         this.basketService = basketService;
     }
 
-    protected StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
+    public StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
         Stripe.apiKey = secretKey;
         List<SessionCreateParams.LineItem> lineItems = order.stream()
                 .map(orderPayment -> {
@@ -173,5 +173,4 @@ public class StripeService {
 
         basketService.checkout(basketId);
     }
-
 }
