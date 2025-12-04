@@ -15,6 +15,19 @@ Accept: application/json
     });
 %}
 
+### Get all notifications for player 2
+GET http://localhost:8080/api/players/{{playerId2}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Response is an array", function() {
+        client.assert(Array.isArray(response.body), "Response is not an array");
+    });
+%}
+
 
 ### Create a new notification for player 1
 POST http://localhost:8080/api/players/{{playerId1}}/notifications
@@ -35,6 +48,24 @@ Content-Type: application/json
     client.log("Captured Notification ID: " + notificationId);
 %}
 
+### Create a new notification for player 1
+POST http://localhost:8080/api/players/{{playerId2}}/notifications
+Content-Type: application/json
+
+
+{
+  "title": "New Event",
+  "description": "You have a new challenge!",
+  "type": "NEW_ACHIEVEMENT"
+}
+> {%
+    client.test("Notification created successfully", function() {
+        client.assert(response.status === 201, "Response status is not 201 Created");
+    });
+    const notificationId = response.body.id;
+    client.global.set("notificationId1", notificationId);
+    client.log("Captured Notification ID: " + notificationId);
+%}
 
 ### Get unread notifications for player 1
 GET http://localhost:8080/api/players/{{playerId1}}/notifications/unread
@@ -45,7 +76,6 @@ Accept: application/json
 ### Mark notification as read
 PUT http://localhost:8080/api/players/{{playerId1}}/notifications/{{notificationId1}}/read
 Accept: application/json
-// Now uses the captured variable {{notificationId1}}
 
 
 ### Delete notification

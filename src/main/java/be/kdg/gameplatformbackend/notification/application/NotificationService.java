@@ -52,14 +52,14 @@ public class NotificationService {
         return notificationRepository.findUnreadByRecipientId(playerId);
     }
 
-    public Notification markAsRead(UUID playerId, NotificationId notificationId) {
-        Notification notification = getAndValidateNotification(playerId, notificationId); // <- Validation check added
+    public Notification markAsRead(NotificationId notificationId) {
+        Notification notification = notificationRepository.getNotificationById(notificationId)
+                .orElseThrow(() -> new IllegalArgumentException("Notification not found: " + notificationId));
         notification.markAsRead();
         return notificationRepository.saveNotification(notification);
     }
 
-    public void deleteNotification(UUID playerId, NotificationId notificationId) {
-        getAndValidateNotification(playerId, notificationId);
+    public void deleteNotification(NotificationId notificationId) {
         notificationRepository.deleteNotification(notificationId);
     }
 }

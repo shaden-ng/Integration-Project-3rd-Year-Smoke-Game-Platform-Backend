@@ -60,10 +60,7 @@ public class NotificationController {
     public ResponseEntity<NotificationResponse> markAsRead(
             @PathVariable UUID playerId,
             @PathVariable UUID notificationId) {
-        Notification notification = notificationService.markAsRead(
-                playerId,
-                new NotificationId(notificationId)
-        );
+        Notification notification = notificationService.markAsRead(new NotificationId(notificationId));
         return ResponseEntity.ok(NotificationResponse.mapToResponse(notification));
     }
 
@@ -71,10 +68,7 @@ public class NotificationController {
     public ResponseEntity<Void> deleteNotification(
             @PathVariable UUID playerId,
             @PathVariable UUID notificationId) {
-        notificationService.deleteNotification(
-                playerId,
-                new NotificationId(notificationId)
-        );
+        notificationService.deleteNotification(new NotificationId(notificationId));
         return ResponseEntity.noContent().build();
     }
 }
