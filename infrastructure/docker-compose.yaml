@@ -92,8 +92,8 @@ services:
     networks:
       - kc
     volumes:
-      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
-
+      - ./keycloak/import/smoke-realm-export.json:/opt/keycloak/data/import/smoke-realm-export.json
+      - ./keycloak/export:/tmp/export
 networks:
   kc:
     name: kc-network
