@@ -1,0 +1,224 @@
+### ========== NOTIFICATION SYSTEM HTTP TESTS ==========
+
+### SETUP: Variables
+@playerId1 = 11111111-1111-1111-1111-111111111111
+@playerId2 = 22222222-2222-2222-2222-222222222222
+
+### ========== SCENARIO 1: GET ALL NOTIFICATIONS ==========
+
+### TEST1: Get all notifications for player 1
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Response is an array", function() {
+        client.assert(Array.isArray(response.body), "Response is not an array");
+    });
+%}
+
+
+### TEST2: Get all notifications for player 2
+GET http://localhost:8081/api/players/{{playerId2}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    if (response.body.length > 0) {
+        client.global.set("notificationId", response.body[0].id);
+        client.log("First notification ID saved: " + response.body[0].id);
+    }
+%}
+
+
+### ========== SCENARIO 2: GET UNREAD NOTIFICATIONS ==========
+
+### TEST3: Get unread notifications for player 1
+GET http://localhost:8081/api/players/{{playerId1}}/notifications/unread
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Response is an array", function() {
+        client.assert(Array.isArray(response.body), "Response is not an array");
+    });
+    client.test("All notifications are unread", function() {
+        response.body.forEach(notification => {
+            client.assert(notification.isRead === false, "Found read notification in unread list");
+        });
+    });
+    if (response.body.length > 0) {
+        client.global.set("unreadNotificationId", response.body[0].id);
+        client.log("Unread notification ID saved: " + response.body[0].id);
+    }
+%}
+
+
+### TEST4: Get unread notifications for player 2
+GET http://localhost:8081/api/players/{{playerId2}}/notifications/unread
+Accept: application/json
+
+> {%
+    client.test("Only unread notifications returned", function() {
+        response.body.forEach(notification => {
+            client.assert(notification.isRead === false, "Read notification in unread endpoint");
+        });
+    });
+%}
+
+
+### ========== SCENARIO 3: MARK NOTIFICATION AS READ ==========
+
+### TEST5: Mark notification as read (use unreadNotificationId from TEST3)
+PUT http://localhost:8081/api/players/{{playerId1}}/notifications/{{unreadNotificationId}}/read
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Notification is marked as read", function() {
+        client.assert(response.body.isRead === true, "Notification is not marked as read");
+    });
+    client.test("Response contains notification details", function() {
+        client.assert(response.body.id !== undefined, "No id in response");
+        client.assert(response.body.title !== undefined, "No title in response");
+        client.assert(response.body.type !== undefined, "No type in response");
+    });
+%}
+
+
+### TEST6: Verify notification is marked as read (get all notifications)
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Previously marked notification is read", function() {
+        const notification = response.body.find(n => n.id === client.global.get("unreadNotificationId"));
+        if (notification) {
+            client.assert(notification.isRead === true, "Notification should be marked as read");
+        }
+    });
+%}
+
+
+### TEST7: Try to mark non-existent notification as read (should fail)
+PUT http://localhost:8081/api/players/{{playerId1}}/notifications/99999999-9999-9999-9999-999999999999/read
+Accept: application/json
+
+> {%
+    client.test("Request should fail", function() {
+        client.assert(response.status === 400 || response.status === 404, "Should return error status");
+    });
+%}
+
+
+### ========== SCENARIO 4: DELETE NOTIFICATION ==========
+
+### TEST8: Get a notification to delete
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    if (response.body.length > 0) {
+        client.global.set("notificationToDelete", response.body[0].id);
+        client.log("Notification to delete: " + response.body[0].id);
+    }
+%}
+
+
+### TEST9: Delete notification
+DELETE http://localhost:8081/api/players/{{playerId1}}/notifications/{{notificationToDelete}}
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 204, "Response status is not 204 No Content");
+    });
+%}
+
+
+### TEST10: Verify notification is deleted
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Notification is deleted", function() {
+        const notification = response.body.find(n => n.id === client.global.get("notificationToDelete"));
+        client.assert(notification === undefined, "Notification should be deleted");
+    });
+%}
+
+
+### TEST11: Try to delete non-existent notification (should succeed with 204)
+DELETE http://localhost:8081/api/players/{{playerId1}}/notifications/99999999-9999-9999-9999-999999999999
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 204, "Response status is not 204");
+    });
+%}
+
+
+### ========== SCENARIO 5: NOTIFICATION STRUCTURE VALIDATION ==========
+
+### TEST12: Validate notification response structure
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Notification has correct structure", function() {
+        if (response.body.length > 0) {
+            const notification = response.body[0];
+            client.assert(notification.id !== undefined, "Missing id");
+            client.assert(notification.recipientId !== undefined, "Missing recipientId");
+            client.assert(notification.title !== undefined, "Missing title");
+            client.assert(notification.description !== undefined, "Missing description");
+            client.assert(notification.type !== undefined, "Missing type");
+            client.assert(notification.createdAt !== undefined, "Missing createdAt");
+            client.assert(notification.isRead !== undefined, "Missing isRead");
+        }
+    });
+    client.test("Notification type is valid", function() {
+        if (response.body.length > 0) {
+            const validTypes = ["NEW_ACHIEVEMENT", "TURN_CHANGE", "FRIEND_REQUEST", "PURCHASE_CONFIRMATION"];
+            const notification = response.body[0];
+            client.assert(validTypes.includes(notification.type), "Invalid notification type");
+        }
+    });
+%}
+
+
+### ========== SCENARIO 6: CROSS-PLAYER VALIDATION ==========
+
+### TEST13: Player 1 should not see Player 2's notifications
+GET http://localhost:8081/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("All notifications belong to player 1", function() {
+        response.body.forEach(notification => {
+            client.assert(notification.recipientId === client.global.get("playerId1"),
+                "Found notification for different player");
+        });
+    });
+%}
+
+
+### TEST14: Player 2 should not see Player 1's notifications
+GET http://localhost:8081/api/players/{{playerId2}}/notifications
+Accept: application/json
+
+> {%
+    client.test("All notifications belong to player 2", function() {
+        response.body.forEach(notification => {
+            client.assert(notification.recipientId === client.global.get("playerId2"),
+                "Found notification for different player");
+        });
+    });
+%}
