@@ -94,6 +94,8 @@ services:
     volumes:
       - ./keycloak/import/smoke-realm-export.json:/opt/keycloak/data/import/smoke-realm-export.json
       - ./keycloak/export:/tmp/export
+      - ./init-scripts/keycloak:/opt/keycloak/themes
+
 networks:
   kc:
     name: kc-network
