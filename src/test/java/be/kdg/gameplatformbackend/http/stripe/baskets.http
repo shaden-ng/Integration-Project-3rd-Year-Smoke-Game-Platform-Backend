@@ -1,26 +1,26 @@
-## make sure to install en run this command in terminal : "stripe listen --forward-to localhost:8081/stripe/webhook"
+## make sure to install en run this command in terminal : "stripe listen --forward-to localhost:8080/stripe/webhook"
 ## you need to get stripe CLI for this on your computer to do stripe commands
 ## for now I am using webhooks on the LOCAL url of our app but will have to be configured differnetly
 ## when app is deployed (problemen voor later)
 
 ### ADD GAME TO BASKET
-POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
+POST http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
 
 
 ### DELETE GAME FROM BASKET
-DELETE http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
+DELETE http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
 
 
 ### ADD A GAME TO BASKET THAT PLAYER ALREADY OWNS (should fail)
-POST http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+POST http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
 
 
 ### GET BASKET
-GET http://localhost:8081/api/players/11111111-1111-1111-1111-111111111111/basket
+GET http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket
 
 
 ### CHECKOUT INVALID BASKET: fake price attempt (should fail)
-POST http://localhost:8081/stripe/checkout/22222222-0000-1111-0000-222222222200
+POST http://localhost:8080/stripe/checkout/22222222-0000-1111-0000-222222222200
 Content-Type: application/json
 
 {
@@ -37,7 +37,7 @@ Content-Type: application/json
 
 
 ### CHECKOUT BASKET WITH CORRECT DATA
-POST http://localhost:8081/stripe/checkout/22222222-0000-1111-0000-222222222200
+POST http://localhost:8080/stripe/checkout/22222222-0000-1111-0000-222222222200
 Content-Type: application/json
 
 {
