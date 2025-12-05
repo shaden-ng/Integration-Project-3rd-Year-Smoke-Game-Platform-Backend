@@ -39,3 +39,5 @@ out/
 /infrastructure/postgresql/
 /infrastructure/rabbitmq/
 /.claude/
+/infrastructure/keycloak/export/
+/infrastructure/keycloak/merge/
