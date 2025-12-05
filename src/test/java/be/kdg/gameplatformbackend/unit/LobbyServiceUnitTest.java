@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.integration;
+package be.kdg.gameplatformbackend.unit;
 
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class LobbyServiceIntegrationTest {
+public class LobbyServiceUnitTest {
 
     @Mock
     private LobbyRepository lobbyRepository;
@@ -213,12 +213,11 @@ public class LobbyServiceIntegrationTest {
     @Test
     void startGame_success() {
         Lobby lobby = createTestLobby(lobbyId, gameId, hostId, hostPlayer, LobbyState.WAITING);
-        lobby.setPlayerReady(hostId, true); // Host must be ready
+        lobby.setPlayerReady(hostId, true);
 
         
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(lobby));
 
-        // Use ArgumentCaptor to capture the Lobby object passed to saveLobby
         ArgumentCaptor<Lobby> lobbyCaptor = ArgumentCaptor.forClass(Lobby.class);
         when(lobbyRepository.saveLobby(lobbyCaptor.capture())).thenAnswer(i -> i.getArgument(0));
 
@@ -300,14 +299,13 @@ public class LobbyServiceIntegrationTest {
         Lobby waitingLobby1 = createTestLobby(new LobbyId(UUID.randomUUID()), gameId, hostId, hostPlayer, LobbyState.WAITING);
         Lobby inProgressLobby = createTestLobby(new LobbyId(UUID.randomUUID()), gameId, hostId, hostPlayer, LobbyState.IN_PROGRESS);
 
-        // Mock the repository to return a mix of states (even though findByState(WAITING) should only return waiting)
-        // This test verifies the service's final filter.
+
         List<Lobby> allLobbies = List.of(waitingLobby1, inProgressLobby);
 
         
-        when(lobbyRepository.findByState(LobbyState.WAITING)).thenReturn(allLobbies); // Mocked for simplicity
+        when(lobbyRepository.findByState(LobbyState.WAITING)).thenReturn(allLobbies);
 
-        List<Lobby> availableLobbies = lobbyService.getAvailableLobbies(null); // Passing null should search by state
+        List<Lobby> availableLobbies = lobbyService.getAvailableLobbies(null);
 
         assertEquals(1, availableLobbies.size());
         assertEquals(waitingLobby1.getId(), availableLobbies.get(0).getId());

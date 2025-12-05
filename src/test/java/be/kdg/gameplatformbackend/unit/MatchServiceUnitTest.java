@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.integration;
+package be.kdg.gameplatformbackend.unit;
 
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class MatchServiceIntegrationTest {
+class MatchServiceUnitTest {
 
     @Mock
     private MatchRepository matchRepository;
@@ -150,7 +150,6 @@ class MatchServiceIntegrationTest {
         assertThrows(IllegalStateException.class, () -> {
             matchService.finishMatch(matchId);
         });
-        // Verify save was not called, as the exception should occur before saving
         verify(matchRepository, never()).saveMatch(any());
     }
 
