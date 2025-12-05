@@ -1,0 +1,86 @@
+
+@playerId1 = 11111111-1111-1111-1111-111111111111
+@playerId2 = 22222222-2222-2222-2222-222222222222
+
+### Get all notifications for player 1
+GET http://localhost:8080/api/players/{{playerId1}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Response is an array", function() {
+        client.assert(Array.isArray(response.body), "Response is not an array");
+    });
+%}
+
+### Get all notifications for player 2
+GET http://localhost:8080/api/players/{{playerId2}}/notifications
+Accept: application/json
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Response is an array", function() {
+        client.assert(Array.isArray(response.body), "Response is not an array");
+    });
+%}
+
+
+### Create a new notification for player 1
+POST http://localhost:8080/api/players/{{playerId1}}/notifications
+Content-Type: application/json
+
+
+{
+  "title": "New Event",
+  "description": "You have a new challenge!",
+  "type": "NEW_ACHIEVEMENT"
+}
+> {%
+    client.test("Notification created successfully", function() {
+        client.assert(response.status === 201, "Response status is not 201 Created");
+    });
+    const notificationId = response.body.id;
+    client.global.set("notificationId1", notificationId);
+    client.log("Captured Notification ID: " + notificationId);
+%}
+
+### Create a new notification for player 1
+POST http://localhost:8080/api/players/{{playerId2}}/notifications
+Content-Type: application/json
+
+
+{
+  "title": "New Event",
+  "description": "You have a new challenge!",
+  "type": "NEW_ACHIEVEMENT"
+}
+> {%
+    client.test("Notification created successfully", function() {
+        client.assert(response.status === 201, "Response status is not 201 Created");
+    });
+    const notificationId = response.body.id;
+    client.global.set("notificationId1", notificationId);
+    client.log("Captured Notification ID: " + notificationId);
+%}
+
+### Get unread notifications for player 1
+GET http://localhost:8080/api/players/{{playerId1}}/notifications/unread
+Accept: application/json
+
+
+
+### Mark notification as read
+PUT http://localhost:8080/api/players/{{playerId1}}/notifications/{{notificationId1}}/read
+Accept: application/json
+
+
+### Delete notification
+DELETE http://localhost:8080/api/players/{{playerId1}}/notifications/{{notificationId1}}
+
+
+//TODO I don't think you can check this here
+### Player 1 should not see Player 2's notifications
