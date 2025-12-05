@@ -17,6 +17,8 @@ import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
 
 import com.stripe.param.checkout.SessionListLineItemsParams;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,9 +34,8 @@ public class StripeService {
     private String secretKey;
     @Value("${stripe.webhookSec}")
     private String webhookSecret;
-
     private final BasketService basketService;
-
+    private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
     public StripeService(BasketService basketService) {
         this.basketService = basketService;
     }
@@ -140,7 +141,7 @@ public class StripeService {
                 handleCheckoutSessionCompleted(event);
                 break;
             default:
-                System.out.println("Unhandled event type: " + event.getType());
+                logger.info("Unhandled event type: " + event.getType());
         }
     }
 

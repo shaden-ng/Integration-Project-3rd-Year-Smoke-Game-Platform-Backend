@@ -26,15 +26,11 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import com.stripe.model.checkout.Session;
 import com.stripe.exception.InvalidRequestException;
-
-import static org.mockito.ArgumentMatchers.any;
-
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
-
+import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(classes = {StripeService.class})
@@ -47,7 +43,6 @@ class StripeServiceIntegrationTest {
     private StripeService stripeService;
     @MockitoBean
     private BasketService basketService;
-    private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
 
     @Test
     void shouldCreatePaymentSession_WithValidPurchaseRequest() {
@@ -229,6 +224,64 @@ class StripeServiceIntegrationTest {
 
             //Assert
             Mockito.verify(basketService).checkout(new BasketId(basketId));
+        }
+    }
+
+    @Test
+    void shouldExtractBasketIdFromMetadata() throws Exception {
+        // Arrange
+        UUID basketId = UUID.randomUUID();
+        String payload = "{}";
+        String sig = "valid_signature";
+
+        Event event = Mockito.mock(Event.class);
+        EventDataObjectDeserializer deserializer = Mockito.mock(EventDataObjectDeserializer.class);
+        Session session = Mockito.mock(Session.class);
+
+        Mockito.when(event.getType()).thenReturn("checkout.session.completed");
+        Mockito.when(event.getDataObjectDeserializer()).thenReturn(deserializer);
+        Mockito.when(deserializer.getObject()).thenReturn(Optional.of(session));
+        Mockito.when(session.getMetadata()).thenReturn(Map.of("basketId", basketId.toString()));
+        Mockito.when(session.listLineItems(Mockito.any(SessionListLineItemsParams.class)))
+                .thenReturn(Mockito.mock(LineItemCollection.class));
+
+        try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
+            mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
+                    .thenReturn(event);
+
+            // Act
+            stripeService.handleWebhook(payload, sig);
+
+            // Assert
+            Mockito.verify(basketService).checkout(new BasketId(basketId));
+        }
+    }
+
+    @Test
+    void shouldFailWhenSessionCannotBeParsed() {
+        // Arrange
+        String payload = "{}";
+        String sig = "valid_signature";
+
+        Event event = Mockito.mock(Event.class);
+        EventDataObjectDeserializer deserializer = Mockito.mock(EventDataObjectDeserializer.class);
+
+        Mockito.when(event.getType()).thenReturn("checkout.session.completed");
+        Mockito.when(event.getDataObjectDeserializer()).thenReturn(deserializer);
+
+            // simuleer dat deserializer object niet kan geven
+        Mockito.when(deserializer.getObject()).thenReturn(Optional.empty());
+        Mockito.when(deserializer.getRawJson()).thenReturn("{invalid json}");
+
+        //Act - Assert
+        try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
+            mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
+                    .thenReturn(event);
+
+            RuntimeException exception = assertThrows(RuntimeException.class,
+                    () -> stripeService.handleWebhook(payload, sig));
+
+            assertTrue(exception.getMessage().contains("Unable to parse session from raw JSON"));
         }
     }
 }
