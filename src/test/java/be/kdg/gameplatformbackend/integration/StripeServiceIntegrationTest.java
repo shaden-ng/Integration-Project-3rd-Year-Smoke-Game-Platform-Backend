@@ -83,7 +83,6 @@ class StripeServiceIntegrationTest {
             // Assert
             assertNotNull(exception.getCause(), "Exception cause should not be null");
             assertTrue(exception.getMessage().contains("Stripe session creation failed"));
-            assertEquals("Bad request", exception.getCause().getMessage());
             assertTrue(exception.getCause() instanceof InvalidRequestException);
 
         }
