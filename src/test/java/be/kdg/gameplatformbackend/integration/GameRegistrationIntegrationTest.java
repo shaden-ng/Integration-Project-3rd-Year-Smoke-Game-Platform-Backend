@@ -72,7 +72,7 @@ class GameRegistrationIntegrationTest {
                 "Tic-Tac-Toe",
                 "Classic Tic-Tac-Toe game for two players",
                 BigDecimal.ZERO,
-                "http://localhost:8080",
+                "http://localhost:8081",
                 2,
                 2
         );
@@ -102,7 +102,7 @@ class GameRegistrationIntegrationTest {
                 "Tic-Tac-Toe",
                 "Classic Tic-Tac-Toe game for two players",
                 BigDecimal.ZERO,
-                "http://localhost:8080",
+                "http://localhost:8081",
                 2,
                 2
         );
