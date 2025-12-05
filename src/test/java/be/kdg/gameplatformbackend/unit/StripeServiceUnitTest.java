@@ -1,8 +1,10 @@
 package be.kdg.gameplatformbackend.unit;
+import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.application.BasketService;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.StripeService;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
@@ -57,47 +59,53 @@ class StripeServiceUnitTest {
          }
      }
     @Test
-    void shouldCheckoutProductsSuccessfully() {
+    void shouldCheckoutProductsSuccessfully_withBasketDTO() {
         // Arrange
         BasketService basketServiceMock = mock(BasketService.class);
         StripeService stripeService = new StripeService(basketServiceMock);
+
         var basketId = new BasketId(UUID.randomUUID());
         var playerId = new PlayerId(UUID.randomUUID());
 
-        // Backend basket met game IDs
-        var gameId1 = new GameId(UUID.randomUUID());
-        var gameId2 = new GameId(UUID.randomUUID());
-        var gameIds = Set.of(gameId1, gameId2);
-        Basket basket = new Basket(basketId, playerId, gameIds);
+        // Maak GameDto's aan
+        var game1 = new GameDto(UUID.randomUUID(), "Game A", "Desc A", "urlA", BigDecimal.valueOf(10.0), 1, 4);
+        var game2 = new GameDto(UUID.randomUUID(), "Game B", "Desc B", "urlB", BigDecimal.valueOf(15.0), 2, 6);
+        Set<GameDto> games = Set.of(game1, game2);
 
-        when(basketServiceMock.getBasketById(basketId)).thenReturn(basket);
+        // Maak BasketDTO
+        BasketDto basketDto = new BasketDto(basketId, playerId, games);
 
-        // Frontend purchase request (prijzen fictief)
+        // Mock de service
+        when(basketServiceMock.getBasketById(basketId)).thenReturn(basketDto);
+
+        // Frontend purchase request
         List<GamePurchaseItemRequest> items = List.of(
-                new GamePurchaseItemRequest(gameId1.id(), "Game A", BigDecimal.valueOf(10.0)),
-                new GamePurchaseItemRequest(gameId2.id(), "Game B", BigDecimal.valueOf(15.0))
+                new GamePurchaseItemRequest(game1.id(), game1.name(), game1.price()),
+                new GamePurchaseItemRequest(game2.id(), game2.name(), game2.price())
         );
         var purchaseRequest = new GamePurchaseRequest(playerId.id(), items, LocalDateTime.now());
 
-        // Mock Stripe Session
+        // Mock Stripe session
         Session mockedSession = mock(Session.class);
         when(mockedSession.getId()).thenReturn("sess_456");
         when(mockedSession.getUrl()).thenReturn("https://checkout.stripe.com/session/sess_456");
 
         try (MockedStatic<Session> sessionStaticMock = mockStatic(Session.class)) {
-            sessionStaticMock.when(() -> Session.create(any()))
+            sessionStaticMock.when(() -> Session.create(any(SessionCreateParams.class)))
                     .thenReturn(mockedSession);
 
             // Act
-            var response = stripeService.checkoutProducts(basketId, purchaseRequest);
+            StripeResponse response = stripeService.checkoutProducts(basketId, purchaseRequest);
 
             // Assert
             assertNotNull(response);
             assertEquals("SUCCESS", response.getStatus());
             assertEquals("sess_456", response.getSessionId());
-            sessionStaticMock.verify(() -> Session.create(any()));
+
+            sessionStaticMock.verify(() -> Session.create(any(SessionCreateParams.class)));
         }
     }
+
 
 
 }
