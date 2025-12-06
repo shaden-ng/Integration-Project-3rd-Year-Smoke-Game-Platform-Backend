@@ -12,9 +12,11 @@ public record LibraryItemResponse(
         java.time.LocalDateTime purchaseTime,
         String score,
         long playTime,
-        boolean isFavourite
+        boolean isFavourite,
+        String gameName
 ) {
-    public static LibraryItemResponse mapToResponse(LibraryItem item) {
+
+    public static LibraryItemResponse mapToResponse(LibraryItem item, String gameName) {
         return new LibraryItemResponse(
                 item.getId().id(),
                 item.getGameId().id(),
@@ -22,7 +24,12 @@ public record LibraryItemResponse(
                 item.getPurchaseTime(),
                 item.getScore(),
                 item.getPlayTime(),
-                item.isFavourite()
+                item.isFavourite(),
+                gameName
         );
+    }
+
+    public static LibraryItemResponse mapToResponse(LibraryItem item) {
+        return mapToResponse(item, "Unknown");
     }
 }
