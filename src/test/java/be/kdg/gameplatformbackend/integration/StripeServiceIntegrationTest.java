@@ -18,11 +18,9 @@ import com.stripe.param.checkout.SessionListLineItemsParams;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import com.stripe.model.checkout.Session;
 import com.stripe.exception.InvalidRequestException;
@@ -34,10 +32,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(classes = {StripeService.class})
-@TestPropertySource(properties = {
-        "stripe.secretKey=test_key",
-        "stripe.webhookSec=test_secret"
-})
+@ActiveProfiles("test")
 class StripeServiceIntegrationTest {
     @Autowired
     private StripeService stripeService;
