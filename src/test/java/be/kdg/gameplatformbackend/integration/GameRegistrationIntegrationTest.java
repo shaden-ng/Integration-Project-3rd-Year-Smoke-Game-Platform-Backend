@@ -17,7 +17,6 @@ import java.util.UUID;
 import static org.awaitility.Awaitility.await;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Testcontainers
 class GameRegistrationIntegrationTest {
 
     @Autowired
