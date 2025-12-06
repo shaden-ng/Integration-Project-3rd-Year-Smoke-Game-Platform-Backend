@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.awaitility.Awaitility.await;
-
+//TODO fix this test
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class GameRegistrationIntegrationTest {
 
