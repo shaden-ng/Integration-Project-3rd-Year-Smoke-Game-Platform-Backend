@@ -1,0 +1,282 @@
+package be.kdg.gameplatformbackend.integration;
+
+import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
+import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
+import be.kdg.gameplatformbackend.account.domain.player.Player;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.lobby.domain.*;
+import be.kdg.gameplatformbackend.lobby.api.dto.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.*;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.hamcrest.Matchers.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@Transactional
+class LobbyControllerIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private LobbyRepository lobbyRepository;
+
+    @MockitoBean
+    private PlayerRepository playerRepository;
+
+    @MockitoBean
+    private GameRepository gameRepository;
+
+    @MockitoBean
+    private LibraryItemRepository libraryItemRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    private PlayerId player1Id;
+    private PlayerId player2Id;
+    private GameId gameId;
+    private Player player1;
+    private Player player2;
+    private Game game;
+
+    @BeforeEach
+    void setUp() {
+        player1Id = new PlayerId(UUID.randomUUID());
+        player2Id = new PlayerId(UUID.randomUUID());
+        gameId = new GameId(UUID.randomUUID());
+
+        player1 = createMockPlayer(player1Id, "Player1", "player1.png");
+        player2 = createMockPlayer(player2Id, "Player2", "player2.png");
+        game = createMockGame(gameId);
+
+        when(playerRepository.getPlayerById(player1Id)).thenReturn(Optional.of(player1));
+        when(playerRepository.getPlayerById(player2Id)).thenReturn(Optional.of(player2));
+        when(gameRepository.getGameById(gameId)).thenReturn(Optional.of(game));
+        when(libraryItemRepository.existsByPlayerIdAndGameId(any(), any())).thenReturn(true);
+    }
+
+    private Player createMockPlayer(PlayerId id, String userName, String profilePicture) {
+        return new Player(
+                id,
+                userName,
+                "email@test.com",
+                "password123",
+                profilePicture,
+                null,
+                0
+        );
+    }
+
+
+    private Game createMockGame(GameId id) {
+        return new Game(
+                id,
+                "Test Game",
+                "Description",
+                BigDecimal.valueOf(9.99),
+                "image.png",
+                1,
+                4
+        );
+    }
+
+
+    @Test
+    void createLobby_ShouldReturnCreatedLobby_WhenValidRequest() throws Exception {
+        CreateLobbyRequest request = new CreateLobbyRequest(gameId.id());
+
+        mockMvc.perform(post("/api/lobbies")
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.gameId").value(gameId.id().toString()))
+                .andExpect(jsonPath("$.state").value("WAITING"))
+                .andExpect(jsonPath("$.host").value(player1Id.id().toString()))
+                .andExpect(jsonPath("$.players").isArray())
+                .andExpect(jsonPath("$.players", hasSize(1)))
+                .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
+                .andExpect(jsonPath("$.players[0].userName").value("Player1"));
+    }
+
+
+    @Test
+    void joinLobby_ShouldAddPlayerToLobby_WhenValidRequest() throws Exception {
+        Lobby lobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                player1Id,
+                "Player1",
+                "player1.png"
+        );
+        Lobby savedLobby = lobbyRepository.createLobby(lobby);
+
+        mockMvc.perform(post("/api/lobbies/{lobbyId}/join", savedLobby.getId().id())
+                        .header("X-Player-Id", player2Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.players", hasSize(2)))
+                .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
+                .andExpect(jsonPath("$.players[1].playerId").value(player2Id.id().toString()))
+                .andExpect(jsonPath("$.players[1].userName").value("Player2"));
+    }
+
+    @Test
+    void leaveLobby_ShouldRemovePlayer_WhenPlayerInLobby() throws Exception {
+        Lobby lobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                player1Id,
+                "Player1",
+                "player1.png"
+        );
+        lobby.addPlayer(player2Id, "Player2", "player2.png");
+        Lobby savedLobby = lobbyRepository.saveLobby(lobby);
+
+        mockMvc.perform(post("/api/lobbies/{lobbyId}/leave", savedLobby.getId().id())
+                        .header("X-Player-Id", player2Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/lobbies/{lobbyId}", savedLobby.getId().id())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.players", hasSize(1)))
+                .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()));
+    }
+
+    @Test
+    void setPlayerReady_ShouldUpdateReadyStatus_WhenPlayerInLobby() throws Exception {
+        Lobby lobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                player1Id,
+                "Player1",
+                "player1.png"
+        );
+        Lobby savedLobby = lobbyRepository.createLobby(lobby);
+
+        SetReadyRequest request = new SetReadyRequest(true);
+
+        mockMvc.perform(put("/api/lobbies/{lobbyId}/ready", savedLobby.getId().id())
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void startGame_ShouldChangeLobbyState_WhenAllPlayersReady() throws Exception {
+        Lobby lobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                player1Id,
+                "Player1",
+                "player1.png"
+        );
+        lobby.setPlayerReady(player1Id, true);
+        Lobby savedLobby = lobbyRepository.saveLobby(lobby);
+
+        mockMvc.perform(post("/api/lobbies/{lobbyId}/start", savedLobby.getId().id())
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("IN_PROGRESS"));
+    }
+
+
+    @Test
+    void getAvailableLobbies_ShouldReturnOnlyWaitingLobbies() throws Exception {
+        Lobby waitingLobby1 = new Lobby(new LobbyId(UUID.randomUUID()), gameId, player1Id, "Player1", "player1.png");
+        lobbyRepository.createLobby(waitingLobby1);
+
+        Lobby waitingLobby2 = new Lobby(new LobbyId(UUID.randomUUID()), gameId, player2Id, "Player2", "player2.png");
+        lobbyRepository.createLobby(waitingLobby2);
+
+        Lobby inProgressLobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                LobbyState.IN_PROGRESS,
+                player1Id,
+                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", true)),
+                java.time.LocalDateTime.now()
+        );
+        lobbyRepository.createLobby(inProgressLobby);
+
+        mockMvc.perform(get("/api/lobbies/available")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[*].state", everyItem(is("WAITING"))));
+    }
+
+    @Test
+    void getPlayerLobbies_ShouldReturnOnlyLobbiesWithPlayer() throws Exception {
+        Lobby lobbyWithPlayer = new Lobby(new LobbyId(UUID.randomUUID()), gameId, player1Id, "Player1", "player1.png");
+        lobbyRepository.createLobby(lobbyWithPlayer);
+
+        Lobby lobbyWithoutPlayer = new Lobby(new LobbyId(UUID.randomUUID()), gameId, player2Id, "Player2", "player2.png");
+        lobbyRepository.createLobby(lobbyWithoutPlayer);
+
+        mockMvc.perform(get("/api/lobbies/player")
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].host").value(player1Id.id().toString()));
+    }
+
+    @Test
+    void finishGame_ShouldChangeLobbyStateToFinished() throws Exception {
+        Lobby lobby = new Lobby(
+                new LobbyId(UUID.randomUUID()),
+                gameId,
+                LobbyState.IN_PROGRESS,
+                player1Id,
+                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", true)),
+                java.time.LocalDateTime.now()
+        );
+        Lobby savedLobby = lobbyRepository.createLobby(lobby);
+
+        mockMvc.perform(post("/api/lobbies/{lobbyId}/finish", savedLobby.getId().id())
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("FINISHED"));
+    }
+
+    @Test
+    void cancelGame_ShouldChangeLobbyStateToCancelled() throws Exception {
+        Lobby lobby = new Lobby(new LobbyId(UUID.randomUUID()), gameId, player1Id, "Player1", "player1.png");
+        Lobby savedLobby = lobbyRepository.createLobby(lobby);
+
+        mockMvc.perform(post("/api/lobbies/{lobbyId}/cancel", savedLobby.getId().id())
+                        .header("X-Player-Id", player1Id.id().toString())
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("CANCELLED"));
+    }
+
+}

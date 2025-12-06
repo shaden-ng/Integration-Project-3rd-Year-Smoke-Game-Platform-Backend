@@ -6,6 +6,7 @@ import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViol
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
 import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
+import com.fasterxml.jackson.databind.*;
 import com.stripe.Stripe;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
@@ -17,10 +18,11 @@ import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
 
 import com.stripe.param.checkout.SessionListLineItemsParams;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,14 +34,13 @@ public class StripeService {
     private String secretKey;
     @Value("${stripe.webhookSec}")
     private String webhookSecret;
-
     private final BasketService basketService;
-
+    private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
     public StripeService(BasketService basketService) {
         this.basketService = basketService;
     }
 
-    protected StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
+    public StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {
         Stripe.apiKey = secretKey;
         List<SessionCreateParams.LineItem> lineItems = order.stream()
                 .map(orderPayment -> {
@@ -140,7 +141,7 @@ public class StripeService {
                 handleCheckoutSessionCompleted(event);
                 break;
             default:
-                System.out.println("Unhandled event type: " + event.getType());
+                logger.info("Unhandled event type: " + event.getType());
         }
     }
 
@@ -173,5 +174,4 @@ public class StripeService {
 
         basketService.checkout(basketId);
     }
-
 }
