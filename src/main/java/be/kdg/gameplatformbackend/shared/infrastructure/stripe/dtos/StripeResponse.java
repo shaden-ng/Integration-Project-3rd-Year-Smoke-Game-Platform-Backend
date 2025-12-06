@@ -1,14 +1,12 @@
 package be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Getter
 public class StripeResponse {
     private String status;
     private String message;
