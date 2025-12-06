@@ -19,7 +19,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.junit.jupiter.*;
 
 import java.math.*;
 import java.util.Optional;
@@ -34,7 +33,6 @@ import static org.hamcrest.Matchers.*;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@Testcontainers
 class LobbyControllerIntegrationTest {
 
     @Autowired
@@ -70,7 +68,7 @@ class LobbyControllerIntegrationTest {
 
         player1 = createMockPlayer(player1Id, "Player1", "player1.png");
         player2 = createMockPlayer(player2Id, "Player2", "player2.png");
-        game = createMockGame(gameId, "Test Game");
+        game = createMockGame(gameId);
 
         when(playerRepository.getPlayerById(player1Id)).thenReturn(Optional.of(player1));
         when(playerRepository.getPlayerById(player2Id)).thenReturn(Optional.of(player2));
@@ -91,10 +89,10 @@ class LobbyControllerIntegrationTest {
     }
 
 
-    private Game createMockGame(GameId id, String name) {
+    private Game createMockGame(GameId id) {
         return new Game(
                 id,
-                name,
+                "Test Game",
                 "Description",
                 BigDecimal.valueOf(9.99),
                 "image.png",
