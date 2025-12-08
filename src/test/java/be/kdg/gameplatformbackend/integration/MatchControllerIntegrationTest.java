@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.integration;
 
+import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
@@ -10,19 +11,26 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.junit.jupiter.*;
 
 import java.util.UUID;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+@ActiveProfiles("test")
+@WithMockUser(username = "TestHost", roles = {"PLAYER"})
+@Import(NoSecurityConfig.class)
 class MatchControllerIntegrationTest {
 
     @Autowired
@@ -65,6 +73,7 @@ class MatchControllerIntegrationTest {
         mockMvc.perform(post("/api/matches")
                         .param("lobbyId", lobbyId.id().toString())
                         .header("X-Player-Id", hostPlayerId.id().toString())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
@@ -94,7 +103,7 @@ class MatchControllerIntegrationTest {
         Match savedMatch = matchRepository.saveMatch(match);
 
         mockMvc.perform(post("/api/matches/{matchId}/cancel", savedMatch.getId().id())
-                        .contentType(MediaType.APPLICATION_JSON))
+                        .contentType(MediaType.APPLICATION_JSON).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(savedMatch.getId().id().toString()))
                 .andExpect(jsonPath("$.status").value("CANCELLED"))
@@ -107,6 +116,7 @@ class MatchControllerIntegrationTest {
         String createResponse = mockMvc.perform(post("/api/matches")
                         .param("lobbyId", lobbyId.id().toString())
                         .header("X-Player-Id", hostPlayerId.id().toString())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andReturn()
@@ -121,7 +131,8 @@ class MatchControllerIntegrationTest {
                 .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
 
         mockMvc.perform(post("/api/matches/{matchId}/finish", matchId)
-                        .contentType(MediaType.APPLICATION_JSON))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("FINISHED"));
 

@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.integration;
 
+import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
@@ -15,7 +16,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +29,7 @@ import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.hamcrest.Matchers.*;
@@ -33,6 +37,8 @@ import static org.hamcrest.Matchers.*;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+@ActiveProfiles("test")
+@Import(NoSecurityConfig.class)
 class LobbyControllerIntegrationTest {
 
     @Autowired
@@ -108,6 +114,7 @@ class LobbyControllerIntegrationTest {
 
         mockMvc.perform(post("/api/lobbies")
                         .header("X-Player-Id", player1Id.id().toString())
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
