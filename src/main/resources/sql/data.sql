@@ -6,7 +6,9 @@ INSERT INTO players (id, user_name, email, password, profile_picture, points)
 VALUES
     ('11111111-1111-1111-1111-111111111111', 'JohnDoe', 'john@example.com', 'password123', 'john.png', 150),
     ('22222222-2222-2222-2222-222222222222', 'AliceP', 'alice@example.com', 'alicepass', 'alice.png', 200),
-    ('33333333-3333-3333-3333-333333333333', 'BobB', 'bob@example.com', 'bobpass', 'bob.png', 50);
+    ('33333333-3333-3333-3333-333333333333', 'BobB', 'bob@example.com', 'bobpass', 'bob.png', 50),
+    ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100);
+
 
 /*
  Games
@@ -41,9 +43,17 @@ INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_ti
 SELECT '11111111-0000-1111-0000-111111111111'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-01-01 12:00:00', '1000', 120, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
 UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
+
 UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
 UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
 UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+/*
+ // TODO for team I'm using an admin user from keycloak, later we can decide which user to display in frontend (I will remove user 3333... in a later issue)
+*/
+UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
+UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+
 UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-05-01 09:15:00', '800', 100, TRUE, g.display_image FROM games g WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
 
 INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
