@@ -20,7 +20,7 @@ public class LibraryItem {
     private final LocalDateTime purchaseTime;
     private String score;
     private String mainImage;
-    private String[] screenShots;
+    private String[] screenshots;
     private long playTime;
     private boolean isFavourite;
     private Statistic statistics;

@@ -31,7 +31,7 @@ public class JpaLibraryItemEntity {
     @ElementCollection
     @CollectionTable(name = "library_item_screenshots", joinColumns = @JoinColumn(name = "library_item_id"))
     @Column(name = "screenshot_url")
-    private List<String> screenShots;
+    private List<String> screenshots;
 
     private long playTime;
     private boolean isFavourite;
@@ -43,8 +43,8 @@ public class JpaLibraryItemEntity {
     protected JpaLibraryItemEntity() {}
 
     public static JpaLibraryItemEntity fromDomain(LibraryItem item) {
-        List<String> screenshots = item.getScreenShots() != null ?
-                List.of(item.getScreenShots()) : new ArrayList<>();
+        List<String> screenshots = item.getScreenshots() != null ?
+                List.of(item.getScreenshots()) : new ArrayList<>();
 
         return new JpaLibraryItemEntity(
                 item.getId().id(),
@@ -61,8 +61,8 @@ public class JpaLibraryItemEntity {
     }
 
     public LibraryItem toDomain() {
-        String[] screenshotsArray = screenShots != null ?
-                screenShots.toArray(new String[0]) : new String[0];
+        String[] screenshotsArray = screenshots != null ?
+                screenshots.toArray(new String[0]) : new String[0];
 
         return new LibraryItem(
                 new LibraryItemId(id),

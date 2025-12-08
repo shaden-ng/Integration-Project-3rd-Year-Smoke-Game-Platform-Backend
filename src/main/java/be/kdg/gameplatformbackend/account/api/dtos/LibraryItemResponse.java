@@ -15,7 +15,7 @@ public record LibraryItemResponse(
         boolean isFavourite,
         String gameName,
         String mainImage,
-        String[] screenShots
+        String[] screenshots
 ) {
 
     public static LibraryItemResponse mapToResponse(LibraryItem item, String gameName) {
@@ -29,7 +29,7 @@ public record LibraryItemResponse(
                 item.isFavourite(),
                 gameName,
                 item.getMainImage(),
-                item.getScreenShots()
+                item.getScreenshots()
         );
     }
 
