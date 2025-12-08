@@ -110,7 +110,9 @@ class StripeServiceIntegrationTest {
                 "http://game-service",
                 BigDecimal.valueOf(19.99),
                 1,
-                4
+                4,
+                "https://example.com/testgame.jpg",
+                new String[]{"https://example.com/testgame-screen1.jpg"}
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
@@ -157,7 +159,9 @@ class StripeServiceIntegrationTest {
                 "http://game-service",
                 BigDecimal.valueOf(19.99),
                 1,
-                4
+                4,
+                "https://example.com/testgame.jpg",
+                new String[]{"https://example.com/testgame-screen1.jpg"}
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);

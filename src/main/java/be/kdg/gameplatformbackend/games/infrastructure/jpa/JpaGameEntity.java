@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -23,10 +25,19 @@ public class JpaGameEntity {
     private String url;
     private int minPlayers;
     private int maxPlayers;
+    private String displayImage;
+
+    @ElementCollection
+    @CollectionTable(name = "game_screenshots", joinColumns = @JoinColumn(name = "game_id"))
+    @Column(name = "screenshot_url")
+    private List<String> screenshots;
 
     protected JpaGameEntity() {}
 
     public static JpaGameEntity fromDomain(Game game) {
+        List<String> screenshots = game.getScreenshots() != null ?
+                List.of(game.getScreenshots()) : new ArrayList<>();
+
         return new JpaGameEntity(
                 game.getGameId().id(),
                 game.getName(),
@@ -34,11 +45,16 @@ public class JpaGameEntity {
                 game.getPrice(),
                 game.getUrl(),
                 game.getMinPlayers(),
-                game.getMaxPlayers()
+                game.getMaxPlayers(),
+                game.getDisplayImage(),
+                screenshots
         );
     }
 
     public Game toDomain() {
+        String[] screenshotsArray = screenshots != null ?
+                screenshots.toArray(new String[0]) : new String[0];
+
         return new Game(
                 new GameId(id),
                 name,
@@ -46,7 +62,9 @@ public class JpaGameEntity {
                 price,
                 url,
                 minPlayers,
-                maxPlayers
+                maxPlayers,
+                displayImage,
+                screenshotsArray
         );
     }
 }

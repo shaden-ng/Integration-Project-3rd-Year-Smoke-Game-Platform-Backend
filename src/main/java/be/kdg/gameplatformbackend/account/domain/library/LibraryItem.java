@@ -19,6 +19,8 @@ public class LibraryItem {
     private final PlayerId playerId;
     private final LocalDateTime purchaseTime;
     private String score;
+    private String mainImage;
+    private String[] screenshots;
     private long playTime;
     private boolean isFavourite;
     private Statistic statistics;

@@ -69,8 +69,8 @@ class StripeServiceUnitTest {
         var playerId = new PlayerId(UUID.randomUUID());
 
         // Maak GameDto's aan
-        var game1 = new GameDto(UUID.randomUUID(), "Game A", "Desc A", "urlA", BigDecimal.valueOf(10.0), 1, 4);
-        var game2 = new GameDto(UUID.randomUUID(), "Game B", "Desc B", "urlB", BigDecimal.valueOf(15.0), 2, 6);
+        var game1 = new GameDto(UUID.randomUUID(), "Game A", "Desc A", "urlA", BigDecimal.valueOf(10.0), 1, 4, "https://example.com/gameA.jpg", new String[]{"https://example.com/gameA-screen1.jpg"});
+        var game2 = new GameDto(UUID.randomUUID(), "Game B", "Desc B", "urlB", BigDecimal.valueOf(15.0), 2, 6, "https://example.com/gameB.jpg", new String[]{"https://example.com/gameB-screen1.jpg"});
         Set<GameDto> games = Set.of(game1, game2);
 
         // Maak BasketDTO
@@ -188,7 +188,7 @@ class StripeServiceUnitTest {
         PlayerId playerId = new PlayerId(UUID.randomUUID());
 
         // Backend basket met 1 game
-        GameDto game = new GameDto(UUID.randomUUID(), "Game A", "Desc", "url", BigDecimal.valueOf(10.0), 1, 4);
+        GameDto game = new GameDto(UUID.randomUUID(), "Game A", "Desc", "url", BigDecimal.valueOf(10.0), 1, 4, "https://example.com/gameA.jpg", new String[]{"https://example.com/gameA-screen1.jpg"});
         BasketDto basketDto = new BasketDto(basketId.id(), playerId.id(), Set.of(game));
 
         when(basketServiceMock.getBasketById(basketId)).thenReturn(basketDto);

@@ -51,7 +51,9 @@ class GameRegistrationIntegrationTest {
                 BigDecimal.ZERO,
                 "http://localhost:8081",
                 2,
-                2
+                2,
+                "https://example.com/tictactoe.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"}
         );
 
         // When
@@ -81,7 +83,9 @@ class GameRegistrationIntegrationTest {
                 BigDecimal.ZERO,
                 "http://localhost:8081",
                 2,
-                2
+                2,
+                "https://example.com/tictactoe.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"}
         );
 
         rabbitTemplate.convertAndSend(

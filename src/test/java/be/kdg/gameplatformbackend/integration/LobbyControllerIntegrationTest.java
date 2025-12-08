@@ -103,7 +103,9 @@ class LobbyControllerIntegrationTest {
                 BigDecimal.valueOf(9.99),
                 "image.png",
                 1,
-                4
+                4,
+                "https://example.com/testgame.jpg",
+                new String[]{"https://example.com/testgame-screen1.jpg"}
         );
     }
 
