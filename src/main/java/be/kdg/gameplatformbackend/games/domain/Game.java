@@ -18,4 +18,6 @@ public class Game {
     private final String url;
     private final int minPlayers;
     private final int maxPlayers;
+    private final String displayImage;
+    private final String[] screenshots;
 }

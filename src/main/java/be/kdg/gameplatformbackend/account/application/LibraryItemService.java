@@ -61,6 +61,8 @@ public class LibraryItemService {
                 playerId,
                 LocalDateTime.now(),
                 "0",
+                game.getDisplayImage(),
+                game.getScreenshots(),
                 0L,
                 false,
                 statistics

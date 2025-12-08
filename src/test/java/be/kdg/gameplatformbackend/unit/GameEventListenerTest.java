@@ -49,22 +49,27 @@ class GameEventListenerTest {
                 BigDecimal.ZERO,
             "http://localhost:8080",
             2,
-            2
+            2,
+                "tic-tac-toe-image-random",
+                new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin2"}
+
         );
 
         // When
         gameEventListener.handleGameRegistered(event);
 
         // Then
-        verify(gameService).registerGame(
-            eq(new GameId(gameId)),
-            eq("Tic-Tac-Toe"),
-            eq("Classic Tic-Tac-Toe game"),
-            eq(BigDecimal.ZERO),
-            eq("http://localhost:8080"),
-            eq(2),
-            eq(2)
-        );
+            verify(gameService).registerGame(
+                eq(new GameId(gameId)),
+                eq("Tic-Tac-Toe"),
+                eq("Classic Tic-Tac-Toe game"),
+                eq(BigDecimal.ZERO),
+                eq("http://localhost:8080"),
+                eq(2),
+                eq(2),
+                eq("tic-tac-toe-image-random"),
+                eq(new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin2"})
+            );
     }
 
     @Test
@@ -79,16 +84,18 @@ class GameEventListenerTest {
                 BigDecimal.ZERO,
             "http://localhost:8080",
             2,
-            2
+            2,
+                "tic-tac-toe-image-random",
+                new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin"}
         );
 
         doThrow(new RuntimeException("Database error"))
-            .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt());
+            .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any());
 
         // Then
         gameEventListener.handleGameRegistered(event);
 
         // And
-        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt());
+        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any());
     }
 }

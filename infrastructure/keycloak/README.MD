@@ -1,5 +1,5 @@
 
-# Do your changes first then (how to export realm with users):
+# Make your changes first then (how to export realm with users):
 
 ### export realm with users to a json file (first it's saved in keycloak tmp folder then you need to copy it to a directory)
 docker exec gameplatform-idp_keycloak-1 /opt/keycloak/bin/kc.sh export --realm smoke --file /tmp/smoke-realm-export.json --users same_file

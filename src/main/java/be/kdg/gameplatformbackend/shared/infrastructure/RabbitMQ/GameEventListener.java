@@ -41,12 +41,14 @@ public class GameEventListener {
 
             gameService.registerGame(
                 new GameId(event.catalogGameId()),
-                event.gameName(),
-                event.gameDescription(),
-                event.price(),
-                event.gameServiceUrl(),
-                event.minPlayers(),
-                event.maxPlayers()
+                    event.gameName(),
+                    event.gameDescription(),
+                    event.price(),
+                    event.gameServiceUrl(),
+                    event.minPlayers(),
+                    event.maxPlayers(),
+                    event.displayImage(),
+                    event.screenshots()
             );
             logger.info("Successfully registered game: {}", event.gameName());
         } catch (Exception e) {

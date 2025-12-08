@@ -11,26 +11,56 @@ VALUES
 /*
  Games
 */
-INSERT INTO games (id, name, description, price, url,min_players,max_players)
+INSERT INTO games (id, name, description, price, url, min_players, max_players, display_image)
 VALUES
-    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario',1,1),
-    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda',1,1),
-    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft',1,10),
-    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus',1,5),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite',1,100);
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario', 1, 1, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://static.wikia.nocookie.net/minecraft_gamepedia/images/2/2d/Plains_Banner.png'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://cdn2.unrealengine.com/fortnite-logo-1920x1080-a88a3e5e7b8f.jpg');
+
+/*
+ Game Screenshots
+*/
+INSERT INTO game_screenshots (game_id, screenshot_url)
+VALUES
+    -- Mario screenshot
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'https://ichef.bbci.co.uk/news/1024/cpsprodpb/F98B/production/_99838836_mario976.jpg.webp'),
+    -- Zelda screenshots
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://i.imgur.com/HYDBWPC.jpeg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://gamingbolt.com/wp-content/uploads/2014/06/WiiU_Zelda_scrn01_E3-1024x576.jpg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-122.jpg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.videogameschronicle.com/files/2023/02/TLOZ_TearsOfTheKingdom_scrn_18-1440x810.jpg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-121.jpg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-119.jpg');
 
 /*
  Library Items
 */
-INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite)
-VALUES
-    ('11111111-0000-1111-0000-111111111111', '11111111-1111-1111-1111-111111111111', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa', '2025-01-01 12:00:00', '1000', 120, TRUE),
-    ('22222222-0000-1111-0000-222222222222', '11111111-1111-1111-1111-111111111111', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb', '2025-02-15 15:30:00', '500', 90, FALSE),
-    ('33333333-0000-1111-0000-333333333333', '22222222-2222-2222-2222-222222222222', 'cccc3333-3333-3333-3333-cccccccccccc', '2025-03-10 10:20:00', '1200', 200, TRUE),
-    ('44444444-0000-1111-0000-444444444444', '33333333-3333-3333-3333-333333333333', 'dddd4444-4444-4444-4444-dddddddddddd', '2025-04-05 14:45:00', '300', 50, FALSE),
-    ('54444444-0000-1111-0000-444444444445', '33333333-3333-3333-3333-333333333333', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa', '2025-05-10 13:40:00', '1100', 100, TRUE),
-    ('64444444-0000-1111-0000-444444444446', '33333333-3333-3333-3333-333333333333', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb', '2025-02-10 12:25:00', '3000', 200, FALSE),
-    ('55555555-0000-1111-0000-555555555555', '22222222-2222-2222-2222-222222222222', 'eeee5555-5555-5555-5555-eeeeeeeeeeee', '2025-05-01 09:15:00', '800', 100, TRUE);
+INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
+SELECT '11111111-0000-1111-0000-111111111111'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-01-01 12:00:00', '1000', 120, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
+UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
+UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-05-01 09:15:00', '800', 100, TRUE, g.display_image FROM games g WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
+
+INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
+-- a random_user's Mario library item screenshot
+SELECT '11111111-0000-1111-0000-111111111111'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+-- more random user's library item screenshot
+UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
+UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
+UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+-- a random_user's Zelda library item screenshots
+UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+-- another random_user's library item screenshot
+UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
+
+
+
 
 INSERT INTO baskets (id, player_id)
 VALUES ('22222222-0000-1111-0000-222222222200',
