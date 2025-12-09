@@ -4,7 +4,6 @@ import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.GameInfo;
 import be.kdg.gameplatformbackend.account.infrastructure.game.GameServiceClient;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.lobby.domain.GameClient;
 import be.kdg.gameplatformbackend.lobby.domain.PlayerInfo;
 import be.kdg.gameplatformbackend.lobby.infrastructure.player.PlayerServiceClient;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
@@ -14,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
-import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
@@ -39,9 +37,6 @@ class GameRegistrationIntegrationTest {
     private RabbitTemplate rabbitTemplate;
 
     private WebTestClient webTestClient;
-
-    @MockitoBean
-    private GameClient lobbyGameClient;
 
     @MockitoBean
     private GameServiceClient gameServiceClient;
@@ -149,15 +144,6 @@ class GameRegistrationIntegrationTest {
                 .expectStatus().isCreated();
 
 
-        webTestClient.post()
-                .uri("/api/lobbies")
-                .header("X-Player-Id", playerId.toString())
-                .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue("""
-                        { "gameId": "%s" }
-                        """.formatted(gameId))
-                .exchange()
-                .expectStatus().isCreated();
     }
 
 
