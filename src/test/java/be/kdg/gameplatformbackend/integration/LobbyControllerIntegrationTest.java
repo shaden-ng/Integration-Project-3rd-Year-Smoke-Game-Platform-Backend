@@ -9,7 +9,9 @@ import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.api.dto.*;
-import be.kdg.gameplatformbackend.lobby.infrastructure.player.PlayerServiceClient;
+import be.kdg.gameplatformbackend.shared.api.game.GameApi;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,10 +50,10 @@ class LobbyControllerIntegrationTest {
     private LobbyRepository lobbyRepository;
 
     @MockitoBean
-    private PlayerServiceClient playerServiceClient;
+    private PlayerApi playerApi;
 
     @MockitoBean
-    private GameClient lobbyGameClient;
+    private GameApi gameApi;
 
 
     @MockitoBean
@@ -80,12 +82,14 @@ class LobbyControllerIntegrationTest {
         player2 = createMockPlayer(player2Id, "Player2", "player2.png");
         game = createMockGame(gameId);
 
-        when(playerServiceClient.getPlayerInfo(player1Id))
+        when(playerApi.getPlayerInfo(player1Id))
                 .thenReturn(new PlayerInfo("Player1", "player1.png"));
 
-        when(playerServiceClient.getPlayerInfo(player2Id))
+        when(playerApi.getPlayerInfo(player2Id))
                 .thenReturn(new PlayerInfo("Player2", "player2.png"));
 
+        when(playerApi.playerOwnsGame(any(PlayerId.class), any(GameId.class)))
+                .thenReturn(true);
 
         when(gameRepository.getGameById(gameId)).thenReturn(Optional.of(game));
         when(libraryItemRepository.existsByPlayerIdAndGameId(any(), any())).thenReturn(true);
@@ -138,7 +142,7 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
                 .andExpect(jsonPath("$.players[0].userName").value("Player1"));
 
-        doNothing().when(lobbyGameClient).validateGameExists(any(GameId.class));
+        doNothing().when(gameApi).validateGameExists(any(GameId.class));
 
     }
 
@@ -163,7 +167,7 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.players[1].playerId").value(player2Id.id().toString()))
                 .andExpect(jsonPath("$.players[1].userName").value("Player2"));
 
-        verify(playerServiceClient).getPlayerInfo(player2Id);
+        verify(playerApi).getPlayerInfo(player2Id);
     }
 
     @Test

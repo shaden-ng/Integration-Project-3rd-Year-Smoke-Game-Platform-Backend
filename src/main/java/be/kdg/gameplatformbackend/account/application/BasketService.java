@@ -2,7 +2,6 @@ package be.kdg.gameplatformbackend.account.application;
 
 import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
-import be.kdg.gameplatformbackend.account.domain.GameClient;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
@@ -11,6 +10,7 @@ import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
 import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.shared.api.game.GameApi;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,12 +23,12 @@ import java.util.stream.Collectors;
 @Transactional
 public class BasketService {
     private final BasketRepository basketRepository;
-    private final GameClient gameClient;
+    private final GameApi gameApi;
     private final LibraryItemService libraryItemService;
 
-    public BasketService(BasketRepository basketRepository, GameClient gameClient, LibraryItemService libraryItemService) {
+    public BasketService(BasketRepository basketRepository, GameApi gameApi, LibraryItemService libraryItemService) {
         this.basketRepository = basketRepository;
-        this.gameClient = gameClient;
+        this.gameApi = gameApi;
         this.libraryItemService = libraryItemService;
     }
 
@@ -52,7 +52,7 @@ public class BasketService {
     public BasketDto getBasketFromPlayer(PlayerId playerId) {
         Basket basket = basketRepository.findByPlayerId(playerId);
         Set<GameDto> gameDtos = basket.getGameIds().stream()
-                .map(gameClient::getGameInfo)
+                .map(gameApi::getGameInfo)
                 .map(info -> new GameDto(
                         info.id(),
                         info.name(),
@@ -74,7 +74,7 @@ public class BasketService {
     public BasketDto getBasketById(BasketId basketId){
         Basket basket = basketRepository.findById(basketId);
         Set<GameDto> gameDtos = basket.getGameIds().stream()
-                .map(gameClient::getGameInfo)
+                .map(gameApi::getGameInfo)
                 .map(info -> new GameDto(
                         info.id(),
                         info.name(),

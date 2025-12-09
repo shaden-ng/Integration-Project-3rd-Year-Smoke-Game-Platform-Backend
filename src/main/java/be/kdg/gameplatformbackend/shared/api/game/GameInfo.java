@@ -1,9 +1,9 @@
-package be.kdg.gameplatformbackend.account.infrastructure.game;
+package be.kdg.gameplatformbackend.shared.api.game;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record GameResponse(
+public record GameInfo(
         UUID id,
         String name,
         String description,

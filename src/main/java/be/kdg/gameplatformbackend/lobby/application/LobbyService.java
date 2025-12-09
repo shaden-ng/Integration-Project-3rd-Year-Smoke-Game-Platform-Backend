@@ -4,6 +4,9 @@ import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
+import be.kdg.gameplatformbackend.shared.api.game.GameApi;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,26 +18,26 @@ import java.util.UUID;
 public class LobbyService {
 
     private final LobbyRepository lobbyRepository;
-    private final PlayerClient playerClient;
-    private final GameClient gameClient;
+    private final PlayerApi playerApi;
+    private final GameApi gameApi;
     private final LobbyEventPublisher lobbyEventPublisher;
 
     public LobbyService(LobbyRepository lobbyRepository,
-                        PlayerClient playerClient,
-                        GameClient gameClient,
+                        PlayerApi playerApi,
+                        GameApi gameApi,
                         LobbyEventPublisher lobbyEventPublisher) {
         this.lobbyRepository = lobbyRepository;
-        this.playerClient = playerClient;
-        this.gameClient = gameClient;
+        this.playerApi = playerApi;
+        this.gameApi = gameApi;
         this.lobbyEventPublisher = lobbyEventPublisher;
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
-        PlayerInfo playerInfo = playerClient.getPlayerInfo(playerId);
+        PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
 
-        gameClient.validateGameExists(gameId);
+        gameApi.validateGameExists(gameId);
 
-        if (playerClient.playerOwnsGame(playerId, gameId)) {
+        if (!playerApi.playerOwnsGame(playerId, gameId)) {
             throw new IllegalArgumentException("Player does not own this game");
         }
 
@@ -50,7 +53,7 @@ public class LobbyService {
     }
 
     public Lobby joinLobby(LobbyId lobbyId, PlayerId playerId) {
-        PlayerInfo playerInfo = playerClient.getPlayerInfo(playerId);
+        PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
 
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
@@ -59,7 +62,7 @@ public class LobbyService {
             throw new IllegalArgumentException("Lobby is not open for joining");
         }
 
-        if (playerClient.playerOwnsGame(playerId, lobby.getGameId())) {
+        if (!playerApi.playerOwnsGame(playerId, lobby.getGameId())) {
             throw new IllegalArgumentException("Player does not own this game");
         }
 

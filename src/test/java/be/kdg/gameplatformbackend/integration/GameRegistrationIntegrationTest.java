@@ -1,11 +1,11 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
-import be.kdg.gameplatformbackend.account.domain.GameInfo;
-import be.kdg.gameplatformbackend.account.infrastructure.game.GameServiceClient;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.lobby.domain.PlayerInfo;
-import be.kdg.gameplatformbackend.lobby.infrastructure.player.PlayerServiceClient;
+import be.kdg.gameplatformbackend.shared.api.game.GameApi;
+import be.kdg.gameplatformbackend.shared.api.game.GameInfo;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
+import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -39,10 +39,10 @@ class GameRegistrationIntegrationTest {
     private WebTestClient webTestClient;
 
     @MockitoBean
-    private GameServiceClient gameServiceClient;
+    private GameApi gameApi;
 
     @MockitoBean
-    private PlayerServiceClient playerServiceClient;
+    private PlayerApi playerApi;
 
     @Autowired
     public void setupWebClient(@LocalServerPort int port) {
@@ -126,15 +126,15 @@ class GameRegistrationIntegrationTest {
                 event.screenshots()
         );
 
-        when(gameServiceClient.getGameInfo(new GameId(gameId)))
+        when(gameApi.getGameInfo(new GameId(gameId)))
                 .thenReturn(mockGameInfo);
 
         PlayerInfo mockPlayerInfo = new PlayerInfo(
-                playerId.toString(),
+                "TestPlayer",
                 "TestPlayer"
         );
 
-        when(playerServiceClient.getPlayerInfo(any()))
+        when(playerApi.getPlayerInfo(any()))
                 .thenReturn(mockPlayerInfo);
 
         // add game to player's library

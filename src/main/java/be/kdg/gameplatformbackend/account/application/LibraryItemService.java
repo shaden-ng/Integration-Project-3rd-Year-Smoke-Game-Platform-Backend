@@ -9,6 +9,8 @@ import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
 import be.kdg.gameplatformbackend.account.domain.statistic.StatisticId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.shared.api.game.GameApi;
+import be.kdg.gameplatformbackend.shared.api.game.GameInfo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,13 +23,13 @@ import java.util.UUID;
 public class LibraryItemService {
 
     private final PlayerRepository playerRepository;
-    private final GameClient gameClient;
+    private final GameApi gameApi;
     private final LibraryItemRepository libraryItemRepository;
 
-    public LibraryItemService(PlayerRepository playerRepository, GameClient gameClient,
+    public LibraryItemService(PlayerRepository playerRepository, GameApi gameApi,
                               LibraryItemRepository libraryItemRepository) {
         this.playerRepository = playerRepository;
-        this.gameClient = gameClient;
+        this.gameApi = gameApi;
         this.libraryItemRepository = libraryItemRepository;
     }
 
@@ -35,7 +37,7 @@ public class LibraryItemService {
         Player player = playerRepository.getPlayerById(playerId)
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
-        GameInfo gameInfo = gameClient.getGameInfo(gameId);
+        GameInfo gameInfo = gameApi.getGameInfo(gameId);
 
         boolean alreadyOwned = libraryItemRepository.findByPlayerId(playerId)
                 .stream()
@@ -108,7 +110,7 @@ public class LibraryItemService {
 
         return items.stream()
                 .map(item -> {
-                    GameInfo gameInfo = gameClient.getGameInfo(item.getGameId());
+                    GameInfo gameInfo = gameApi.getGameInfo(item.getGameId());
                     return LibraryItemResponse.mapToResponse(item, gameInfo.name());
                 })
                 .toList();
