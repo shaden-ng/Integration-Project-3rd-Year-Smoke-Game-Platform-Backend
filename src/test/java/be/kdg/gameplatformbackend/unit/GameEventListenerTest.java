@@ -2,8 +2,8 @@ package be.kdg.gameplatformbackend.unit;
 
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.GameEventListener;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
