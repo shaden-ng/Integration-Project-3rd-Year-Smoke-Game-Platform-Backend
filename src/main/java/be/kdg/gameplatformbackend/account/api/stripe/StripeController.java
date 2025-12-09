@@ -1,8 +1,8 @@
 package be.kdg.gameplatformbackend.account.api.stripe;
 
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.GamePurchaseRequest;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.StripeResponse;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseRequest;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.StripeResponse;
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.StripeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

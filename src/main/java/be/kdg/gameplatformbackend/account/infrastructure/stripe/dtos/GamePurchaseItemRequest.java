@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.account.infrastructure.stripe;
+package be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos;
 
 import java.math.BigDecimal;
 import java.util.UUID;
