@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ;
+package be.kdg.gameplatformbackend.lobby.infrastructure.events;
 
 import be.kdg.gameplatformbackend.lobby.domain.Lobby;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;

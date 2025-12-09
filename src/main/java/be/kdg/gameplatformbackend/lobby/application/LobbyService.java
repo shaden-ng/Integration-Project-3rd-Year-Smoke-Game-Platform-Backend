@@ -1,12 +1,9 @@
 package be.kdg.gameplatformbackend.lobby.application;
 
-import be.kdg.gameplatformbackend.account.domain.*;
-import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.LobbyEventPublisher;
+import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,31 +15,26 @@ import java.util.UUID;
 public class LobbyService {
 
     private final LobbyRepository lobbyRepository;
-    private final PlayerRepository playerRepository;
-    private final GameRepository gameRepository;
-    private final LibraryItemRepository libraryItemRepository;
+    private final PlayerClient playerClient;
+    private final GameClient gameClient;
     private final LobbyEventPublisher lobbyEventPublisher;
 
     public LobbyService(LobbyRepository lobbyRepository,
-                        PlayerRepository playerRepository,
-                        GameRepository gameRepository,
-                        LibraryItemRepository libraryItemRepository,
+                        PlayerClient playerClient,
+                        GameClient gameClient,
                         LobbyEventPublisher lobbyEventPublisher) {
         this.lobbyRepository = lobbyRepository;
-        this.playerRepository = playerRepository;
-        this.gameRepository = gameRepository;
-        this.libraryItemRepository = libraryItemRepository;
+        this.playerClient = playerClient;
+        this.gameClient = gameClient;
         this.lobbyEventPublisher = lobbyEventPublisher;
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
-        Player player = playerRepository.getPlayerById(playerId)
-                .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
+        PlayerInfo playerInfo = playerClient.getPlayerInfo(playerId);
 
-        gameRepository.getGameById(gameId)
-                .orElseThrow(() -> new IllegalArgumentException("Game not found: " + gameId));
+        gameClient.validateGameExists(gameId);
 
-        if (!playerOwnsGame(playerId, gameId)) {
+        if (playerClient.playerOwnsGame(playerId, gameId)) {
             throw new IllegalArgumentException("Player does not own this game");
         }
 
@@ -50,16 +42,15 @@ public class LobbyService {
                 new LobbyId(UUID.randomUUID()),
                 gameId,
                 playerId,
-                player.getUserName(),
-                player.getProfilePicture()
+                playerInfo.userName(),
+                playerInfo.profilePicture()
         );
 
         return lobbyRepository.createLobby(lobby);
     }
 
     public Lobby joinLobby(LobbyId lobbyId, PlayerId playerId) {
-        Player player = playerRepository.getPlayerById(playerId)
-                .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
+        PlayerInfo playerInfo = playerClient.getPlayerInfo(playerId);
 
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
@@ -68,21 +59,12 @@ public class LobbyService {
             throw new IllegalArgumentException("Lobby is not open for joining");
         }
 
-        if (!playerOwnsGame(playerId, lobby.getGameId())) {
+        if (playerClient.playerOwnsGame(playerId, lobby.getGameId())) {
             throw new IllegalArgumentException("Player does not own this game");
         }
 
-        lobby.addPlayer(playerId, player.getUserName(), player.getProfilePicture());
+        lobby.addPlayer(playerId, playerInfo.userName(), playerInfo.profilePicture());
         return lobbyRepository.saveLobby(lobby);
-    }
-
-    private boolean playerOwnsGame(PlayerId playerId, GameId gameId) {
-
-        try {
-            return libraryItemRepository.existsByPlayerIdAndGameId(playerId, gameId);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Unable to verify game ownership");
-        }
     }
 
     public Lobby leaveLobby(LobbyId lobbyId, PlayerId playerId) {

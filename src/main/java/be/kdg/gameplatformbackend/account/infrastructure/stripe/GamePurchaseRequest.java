@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos;
+package be.kdg.gameplatformbackend.account.infrastructure.stripe;
 
 import java.time.LocalDateTime;
 import java.util.List;
