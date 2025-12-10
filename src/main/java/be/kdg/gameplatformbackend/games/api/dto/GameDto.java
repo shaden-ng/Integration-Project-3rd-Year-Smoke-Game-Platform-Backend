@@ -13,17 +13,21 @@ public record GameDto(
     String gameServiceUrl,
     BigDecimal price,
     int minPlayers,
-    int maxPlayers
+    int maxPlayers,
+    String displayImage,
+    String[] screenshots
 ) {
     public static GameDto from(Game game) {
         return new GameDto(
-            game.getGameId().id(),
-            game.getName(),
-            game.getDescription(),
-            game.getUrl(),
-            game.getPrice(),
-            game.getMinPlayers(),
-            game.getMaxPlayers()
+                game.getGameId().id(),
+                game.getName(),
+                game.getDescription(),
+                game.getUrl(),
+                game.getPrice(),
+                game.getMinPlayers(),
+                game.getMaxPlayers(),
+                game.getDisplayImage(),
+                game.getScreenshots()
         );
     }
 }

@@ -1,13 +1,17 @@
 package be.kdg.gameplatformbackend.integration;
 
+import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.reactive.server.WebTestClient;
+
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.math.BigDecimal;
@@ -18,6 +22,8 @@ import static org.awaitility.Awaitility.await;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Testcontainers
+@Import(NoSecurityConfig.class)
+@ActiveProfiles("test")
 class GameRegistrationIntegrationTest {
 
     @Autowired
@@ -45,7 +51,9 @@ class GameRegistrationIntegrationTest {
                 BigDecimal.ZERO,
                 "http://localhost:8081",
                 2,
-                2
+                2,
+                "https://example.com/tictactoe.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"}
         );
 
         // When
@@ -75,7 +83,9 @@ class GameRegistrationIntegrationTest {
                 BigDecimal.ZERO,
                 "http://localhost:8081",
                 2,
-                2
+                2,
+                "https://example.com/tictactoe.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"}
         );
 
         rabbitTemplate.convertAndSend(
@@ -107,4 +117,8 @@ class GameRegistrationIntegrationTest {
                 .exchange()
                 .expectStatus().isCreated();
     }
+
+
 }
+
+

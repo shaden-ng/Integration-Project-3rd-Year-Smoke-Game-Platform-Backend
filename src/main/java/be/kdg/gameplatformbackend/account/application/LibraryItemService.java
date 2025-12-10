@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.account.application;
 
+import be.kdg.gameplatformbackend.account.api.dtos.LibraryItemResponse;
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
@@ -60,6 +61,8 @@ public class LibraryItemService {
                 playerId,
                 LocalDateTime.now(),
                 "0",
+                game.getDisplayImage(),
+                game.getScreenshots(),
                 0L,
                 false,
                 statistics
@@ -98,5 +101,20 @@ public class LibraryItemService {
 
         item.toggleFavourite();
         return libraryItemRepository.saveLibraryItem(item);
+    }
+
+    public List<LibraryItemResponse> getPlayerLibraryWithGameNames(PlayerId playerId) {
+        playerRepository.getPlayerById(playerId)
+                .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
+
+        List<LibraryItem> items = libraryItemRepository.findByPlayerId(playerId);
+
+        return items.stream()
+                .map(item -> {
+                    Game game = gameRepository.getGameById(item.getGameId())
+                            .orElseThrow(() -> new IllegalArgumentException("Game not found: " + item.getGameId()));
+                    return LibraryItemResponse.mapToResponse(item, game.getName());
+                })
+                .toList();
     }
 }

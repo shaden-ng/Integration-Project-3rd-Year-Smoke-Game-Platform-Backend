@@ -40,6 +40,7 @@ public class LibraryItemController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    //TODO misschien moet deze methode ook de game name callen
     @GetMapping
     public ResponseEntity<List<LibraryItemResponse>> getPlayerLibrary(
             @PathVariable UUID playerId) {
@@ -86,6 +87,16 @@ public class LibraryItemController {
         LibraryItem updatedItem = libraryItemService.toggleFavourite(libItemId);
 
         return ResponseEntity.ok(LibraryItemResponse.mapToResponse(updatedItem));
+    }
+
+    @GetMapping("/with-games")
+    public ResponseEntity<List<LibraryItemResponse>> getPlayerLibraryWithGameNames(
+            @PathVariable UUID playerId) {
+
+        PlayerId pId = new PlayerId(playerId);
+        List<LibraryItemResponse> responses = libraryItemService.getPlayerLibraryWithGameNames(pId);
+
+        return ResponseEntity.ok(responses);
     }
 
 }
