@@ -179,8 +179,4 @@ class StripeServiceIntegrationTest {
         assertNotNull(response.getSessionId());
         assertNotNull(response.getSessionUrl());
     }
-
-
-
-
 }
