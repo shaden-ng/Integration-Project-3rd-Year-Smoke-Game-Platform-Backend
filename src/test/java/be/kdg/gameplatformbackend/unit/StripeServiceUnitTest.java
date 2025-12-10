@@ -177,7 +177,8 @@ class StripeServiceUnitTest {
     void shouldCreateSession_WhenRequestMatchesBasket() {
         var basketId = new BasketId(UUID.randomUUID());
         UUID playerId = UUID.randomUUID();
-
+        
+        String[] screenshots = {};
         GameDto game = new GameDto(
                 UUID.randomUUID(),
                 "Test Game",
@@ -185,7 +186,9 @@ class StripeServiceUnitTest {
                 "http://game-service",
                 BigDecimal.valueOf(19.99),
                 1,
-                4
+                4,
+                "",
+                screenshots
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
@@ -224,7 +227,7 @@ class StripeServiceUnitTest {
         //Arrange
         var basketId = new BasketId(UUID.randomUUID());
         UUID playerId = UUID.randomUUID();
-
+        String[] screenshots = {};
         GameDto game = new GameDto(
                 UUID.randomUUID(),
                 "Test Game",
@@ -232,7 +235,9 @@ class StripeServiceUnitTest {
                 "http://game-service",
                 BigDecimal.valueOf(19.99),
                 1,
-                4
+                4,
+                "",
+                screenshots
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);

@@ -41,14 +41,17 @@ class StripeServiceIntegrationTest {
         // Arrange
         UUID playerId = UUID.randomUUID();
         GameId gameId = new GameId(UUID.randomUUID());
-        gameRepository.addGame(new Game(gameId, "Integration Game", "", BigDecimal.valueOf(19.99), "", 1, 4));
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
 
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId), new HashSet<>());
         basket.addGame(gameId);
         basketRepository.save(basket);
 
         List<GamePurchaseItemRequest> order = List.of(
-                new GamePurchaseItemRequest(gameId.id(), "Integration Game", BigDecimal.valueOf(19.99))
+                new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99))
         );
 
         // Act
@@ -72,7 +75,7 @@ class StripeServiceIntegrationTest {
 
         var basketId = new BasketId(UUID.randomUUID());
         List<GamePurchaseItemRequest> order = List.of(
-                new GamePurchaseItemRequest(UUID.randomUUID(), "Integration Game", BigDecimal.valueOf(19.99))
+                new GamePurchaseItemRequest(UUID.randomUUID(), "Test Game", BigDecimal.valueOf(19.99))
         );
 
         // Act + Assert
@@ -89,15 +92,11 @@ class StripeServiceIntegrationTest {
         BasketId basketId = new BasketId(UUID.randomUUID());
 
         GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
         gameRepository.addGame(new Game(
-                gameId,
-                "Integration Game",
-                "Description",
-                BigDecimal.valueOf(19.99),
-                "http://game-service",
-                1,
-                4
-        ));
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
+
 
         Set<GameId> gamesInBasket = new HashSet<>();
         gamesInBasket.add(gameId);
@@ -105,7 +104,7 @@ class StripeServiceIntegrationTest {
         basketRepository.save(basket);
 
         List<GamePurchaseItemRequest> validItems = List.of(
-                new GamePurchaseItemRequest(gameId.id(), "Integration Game", BigDecimal.valueOf(19.99))
+                new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99))
         );
         GamePurchaseRequest validPurchase = new GamePurchaseRequest(playerId, validItems, LocalDateTime.now());
 
@@ -127,15 +126,11 @@ class StripeServiceIntegrationTest {
         var playerId = new PlayerId(UUID.randomUUID());
 
         GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
         gameRepository.addGame(new Game(
-                gameId,
-                "Integration Game",
-                "Description",
-                BigDecimal.valueOf(19.99),
-                "http://game-service",
-                1,
-                4
-        ));
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
+
 
         Set<GameId> gamesInBasket = new HashSet<>();
         gamesInBasket.add(gameId);
@@ -160,14 +155,17 @@ class StripeServiceIntegrationTest {
         UUID playerId = UUID.randomUUID();
 
         GameId gameId = new GameId(UUID.randomUUID());
-        gameRepository.addGame(new Game(gameId, "Integration Game","", BigDecimal.valueOf(19.99),"",1,4));
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
 
         Set<GameId> games = new HashSet<>();
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId),games);
         basket.addGame(gameId);
         basketRepository.save(basket);
 
-        List<GamePurchaseItemRequest> items = List.of(new GamePurchaseItemRequest(gameId.id(), "Integration Game", BigDecimal.valueOf(19.99)));
+        List<GamePurchaseItemRequest> items = List.of(new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99)));
         var purchaseRequest = new GamePurchaseRequest(playerId, items, LocalDateTime.now());
 
         // Act
