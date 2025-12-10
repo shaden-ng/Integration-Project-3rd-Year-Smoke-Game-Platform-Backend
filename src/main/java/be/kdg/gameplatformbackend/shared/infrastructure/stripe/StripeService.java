@@ -34,9 +34,7 @@ public class StripeService {
     private String webhookSecret;
     private final BasketService basketService;
     private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
-    public StripeService(BasketService basketService) {
-        this.basketService = basketService;
-    }
+
     public StripeService(BasketService basketService,
                          @Value("${stripe.secretKey}") String secretKey,
                          @Value("${stripe.webhookSec}") String webhookSecret) {
