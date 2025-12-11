@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.api.player;
+package be.kdg.gameplatformbackend.account.api.dtos;
 
 public record PlayerInfo(
         String userName,

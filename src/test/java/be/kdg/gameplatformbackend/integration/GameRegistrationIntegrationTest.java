@@ -2,10 +2,10 @@ package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.shared.api.game.GameApi;
-import be.kdg.gameplatformbackend.shared.api.game.GameInfo;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
+import be.kdg.gameplatformbackend.account.PlayerApi;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -114,12 +114,12 @@ class GameRegistrationIntegrationTest {
 
         UUID playerId = UUID.fromString("11111111-1111-1111-1111-111111111112");
 
-        GameInfo mockGameInfo = new GameInfo(
+        GameDto mockGameInfo = new GameDto(
                 gameId,
                 event.gameName(),
                 event.gameDescription(),
-                event.price(),
                 event.gameServiceUrl(),
+                event.price(),
                 event.minPlayers(),
                 event.maxPlayers(),
                 event.displayImage(),

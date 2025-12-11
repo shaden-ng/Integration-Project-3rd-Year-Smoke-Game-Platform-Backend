@@ -1,10 +1,10 @@
 package be.kdg.gameplatformbackend.games.api;
 
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.shared.api.game.GameApi;
-import be.kdg.gameplatformbackend.shared.api.game.GameInfo;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -17,19 +17,9 @@ public class GameApiImpl implements GameApi {
     }
 
     @Override
-    public GameInfo getGameInfo(GameId gameId) {
+    public GameDto getGameInfo(GameId gameId) {
         Game game = gameService.getGameById(gameId);
-        return new GameInfo(
-                game.getGameId().id(),
-                game.getName(),
-                game.getDescription(),
-                game.getPrice(),
-                game.getUrl(),
-                game.getMinPlayers(),
-                game.getMaxPlayers(),
-                game.getDisplayImage(),
-                game.getScreenshots()
-        );
+        return GameDto.from(game);
     }
 
     @Override

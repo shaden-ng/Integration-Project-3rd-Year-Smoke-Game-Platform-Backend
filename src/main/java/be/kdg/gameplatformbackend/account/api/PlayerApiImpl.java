@@ -1,12 +1,12 @@
 package be.kdg.gameplatformbackend.account.api;
 
+import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.application.LibraryItemService;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,6 +20,7 @@ public class PlayerApiImpl implements PlayerApi {
         this.libraryItemService = libraryItemService;
     }
 
+    //TODO players from our repo or keycloak's database?
     @Override
     public PlayerInfo getPlayerInfo(PlayerId playerId) {
         Player player = playerRepository.getPlayerById(playerId)

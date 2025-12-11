@@ -4,9 +4,9 @@ import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
-import be.kdg.gameplatformbackend.shared.api.game.GameApi;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerApi;
-import be.kdg.gameplatformbackend.shared.api.player.PlayerInfo;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.account.PlayerApi;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
