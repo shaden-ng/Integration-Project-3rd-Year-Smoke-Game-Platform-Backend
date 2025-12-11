@@ -7,7 +7,8 @@ VALUES
     ('11111111-1111-1111-1111-111111111111', 'JohnDoe', 'john@example.com', 'password123', 'john.png', 150),
     ('22222222-2222-2222-2222-222222222222', 'AliceP', 'alice@example.com', 'alicepass', 'alice.png', 200),
     ('33333333-3333-3333-3333-333333333333', 'BobB', 'bob@example.com', 'bobpass', 'bob.png', 50),
-    ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100);
+    ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
+    ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'test.png', 1000);
 
 
 /*
@@ -26,9 +27,9 @@ VALUES
 */
 INSERT INTO game_screenshots (game_id, screenshot_url)
 VALUES
-    -- Mario screenshot
+    -- mario screenshot
     ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'https://ichef.bbci.co.uk/news/1024/cpsprodpb/F98B/production/_99838836_mario976.jpg.webp'),
-    -- Zelda screenshots
+    -- zelda screenshots
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://i.imgur.com/HYDBWPC.jpeg'),
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://gamingbolt.com/wp-content/uploads/2014/06/WiiU_Zelda_scrn01_E3-1024x576.jpg'),
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-122.jpg'),
@@ -54,6 +55,8 @@ UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, '1a756c7e-a404-4b
 UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, g.display_image FROM games g WHERE g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
 UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 
+UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, g.display_image FROM games g WHERE g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+
 UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-05-01 09:15:00', '800', 100, TRUE, g.display_image FROM games g WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
 
 INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
@@ -71,8 +74,9 @@ UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, gs.screenshot_url
 --admin_user--
 UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
-UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid;
-
+UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+--test_user--
+UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid;
 
 
 INSERT INTO baskets (id, player_id)
