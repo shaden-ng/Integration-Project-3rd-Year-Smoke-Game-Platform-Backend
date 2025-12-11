@@ -16,14 +16,12 @@ import com.stripe.model.LineItemCollection;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
-
 import com.stripe.param.checkout.SessionListLineItemsParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
@@ -36,8 +34,13 @@ public class StripeService {
     private String webhookSecret;
     private final BasketService basketService;
     private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
-    public StripeService(BasketService basketService) {
+
+    public StripeService(BasketService basketService,
+                         @Value("${stripe.secretKey}") String secretKey,
+                         @Value("${stripe.webhookSec}") String webhookSecret) {
         this.basketService = basketService;
+        this.secretKey = secretKey;
+        this.webhookSecret = webhookSecret;
     }
 
     public StripeResponse createStripeSession(BasketId basketId, List<GamePurchaseItemRequest> order) {

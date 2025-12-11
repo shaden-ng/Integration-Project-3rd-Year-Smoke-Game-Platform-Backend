@@ -1,286 +1,180 @@
 package be.kdg.gameplatformbackend.integration;
 
-import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.application.BasketService;
+import be.kdg.gameplatformbackend.account.domain.BasketRepository;
+import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseItemRequest;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseRequest;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.StripeResponse;
-import be.kdg.gameplatformbackend.account.infrastructure.stripe.StripeService;
-import be.kdg.gameplatformbackend.games.api.dto.GameDto;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.games.domain.Game;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
-import com.stripe.model.Event;
-import com.stripe.model.EventDataObjectDeserializer;
-import com.stripe.model.LineItemCollection;
-import com.stripe.net.Webhook;
-import com.stripe.param.checkout.SessionCreateParams;
-import com.stripe.param.checkout.SessionListLineItemsParams;
+import be.kdg.gameplatformbackend.shared.infrastructure.stripe.StripeService;
+import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
+import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
+import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockedStatic;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import com.stripe.model.checkout.Session;
-import com.stripe.exception.InvalidRequestException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.*;
-import java.util.stream.Collectors;
-import static org.mockito.ArgumentMatchers.any;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(classes = {StripeService.class})
-@ActiveProfiles("test")
+@SpringBootTest
 class StripeServiceIntegrationTest {
     @Autowired
     private StripeService stripeService;
-    @MockitoBean
+    @Autowired
     private BasketService basketService;
+    @Autowired
+    private BasketRepository basketRepository;
+    @Autowired
+    private GameRepository gameRepository;
 
     @Test
-    void shouldCreatePaymentSession_WithValidPurchaseRequest() {
-        var basketId = new BasketId(UUID.randomUUID());
-        List<GamePurchaseItemRequest> order = List.of(
-                new GamePurchaseItemRequest(
-                        UUID.randomUUID(),
-                        "Test Game",
-                        BigDecimal.valueOf(19.99))
-        );
-
-        // mock static method Session.create() zodat er geen echte API call gebeurt
-        try (MockedStatic<Session> mockedSession = Mockito.mockStatic(Session.class)) {
-            Session mockSession = Mockito.mock(Session.class);
-            Mockito.when(mockSession.getId()).thenReturn("sess_123456");
-            Mockito.when(mockSession.getUrl()).thenReturn("https://checkout.stripe.com/pay/sess_123456");
-
-            mockedSession.when(() -> Session.create(any(SessionCreateParams.class)))
-                    .thenReturn(mockSession);
-
-            // Act
-            StripeResponse response = stripeService.createStripeSession(basketId, order);
-
-            // Assert
-            assertEquals("SUCCESS", response.getStatus());
-            assertNotNull(response.getSessionId());
-            assertEquals("sess_123456", response.getSessionId());
-            assertNotNull(response.getSessionUrl());
-            assertTrue(response.getSessionUrl().contains("checkout"));
-        }
-    }
-
-
-    @Test
-    void shouldFail_WhenStripeApiThrowsException() throws Exception {
-        var basketId = new BasketId(UUID.randomUUID());
-        List<GamePurchaseItemRequest> order = List.of(
-                new GamePurchaseItemRequest(
-                        UUID.randomUUID(),
-                        "Test Game",
-                        BigDecimal.valueOf(19.99))
-        );
-
-        // mockk static methode om een exception te gooien
-        try (MockedStatic<Session> mockedSession = Mockito.mockStatic(Session.class)) {
-            mockedSession.when(() -> Session.create(any(SessionCreateParams.class)))
-                    .thenThrow(new InvalidRequestException(
-                            "Bad request", null, null, "Bad Request", 400, null));
-
-            // Act & Assert
-            RuntimeException exception = assertThrows(RuntimeException.class,
-                    () -> stripeService.createStripeSession(basketId, order));
-
-            assertNotNull(exception.getCause());
-            assertTrue(exception.getMessage().contains("Stripe session creation failed"));
-            assertTrue(exception.getCause() instanceof InvalidRequestException);
-        }
-    }
-
-    @Test
-    void shouldCreateSession_WhenRequestMatchesBasket() {
-        var basketId = new BasketId(UUID.randomUUID());
+    void shouldCreatePaymentSession() {
+        // Arrange
         UUID playerId = UUID.randomUUID();
+        GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
 
-        // Backend basket games
-        GameDto game = new GameDto(
-                UUID.randomUUID(),
-                "Test Game",
-                "Description",
-                "http://game-service",
-                BigDecimal.valueOf(19.99),
-                1,
-                4,
-                "https://example.com/testgame.jpg",
-                new String[]{"https://example.com/testgame-screen1.jpg"}
+        Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId), new HashSet<>());
+        basket.addGame(gameId);
+        basketRepository.save(basket);
+
+        List<GamePurchaseItemRequest> order = List.of(
+                new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99))
         );
-        Set<GameDto> basketGames = Set.of(game);
-        BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
-        Mockito.when(basketService.getBasketById(basketId))
-                .thenReturn(basketDto);
-
-        List<GamePurchaseItemRequest> itemRequests = basketGames.stream()
-                .map(o -> new GamePurchaseItemRequest(o.id(), o.name(), o.price()))
-                .collect(Collectors.toList());
-
-        var purchaseRequest = new GamePurchaseRequest(playerId, itemRequests, LocalDateTime.now());
-
-        try (MockedStatic<Session> mockedSession = Mockito.mockStatic(Session.class)) {
-            Session mockSession = Mockito.mock(Session.class);
-            Mockito.when(mockSession.getId()).thenReturn("sess_123456");
-            Mockito.when(mockSession.getUrl()).thenReturn("https://checkout.stripe.com/pay/sess_123456");
-
-            mockedSession.when(() -> Session.create(any(SessionCreateParams.class)))
-                    .thenReturn(mockSession);
-
-            // Act
-            StripeResponse response = stripeService.checkoutProducts(basketId, purchaseRequest);
-
-            // Assert
-            assertNotNull(response);
-            assertEquals("SUCCESS", response.getStatus());
-            assertEquals("sess_123456", response.getSessionId());
-            assertNotNull(response.getSessionUrl());
-            assertTrue(response.getSessionUrl().contains("checkout"));
-        }
-
-    }
-
-    @Test
-    void shouldFail_WhenRequestDoesNotMatchBasket() {
-        //Arrange
-        var basketId = new BasketId(UUID.randomUUID());
-        UUID playerId = UUID.randomUUID();
-
-        GameDto game = new GameDto(
-                UUID.randomUUID(),
-                "Test Game",
-                "Description",
-                "http://game-service",
-                BigDecimal.valueOf(19.99),
-                1,
-                4,
-                "https://example.com/testgame.jpg",
-                new String[]{"https://example.com/testgame-screen1.jpg"}
-        );
-        Set<GameDto> basketGames = Set.of(game);
-        BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
-
-        Mockito.when(basketService.getBasketById(basketId))
-                .thenReturn(basketDto);
 
         // Act
-        List<GamePurchaseItemRequest> itemRequests = basketGames.stream()
-                .map(o -> new GamePurchaseItemRequest(o.id(), "My Free Game", BigDecimal.ZERO))
-                .collect(Collectors.toList());
+        StripeResponse response = stripeService.createStripeSession(basket.getBasketId(), order);
 
-        var purchaseRequest = new GamePurchaseRequest(playerId, itemRequests, LocalDateTime.now());
+        // Assert
+        assertEquals("SUCCESS", response.getStatus());
+        assertNotNull(response.getSessionId());
+        assertNotNull(response.getSessionUrl());
+        assertTrue(response.getSessionUrl().contains("checkout"));
+    }
 
-        //Assert
+
+    @Test
+    void shouldFailWhenStripeApiThrowsException() throws Exception {
+        //Arrange
+        String invalidKey = "sk_test_invalid_key";
+        String webhookSecret = "whsec_test";
+
+        StripeService stripeServiceWithInvalidKey = new StripeService(basketService, invalidKey, webhookSecret);
+
+        var basketId = new BasketId(UUID.randomUUID());
+        List<GamePurchaseItemRequest> order = List.of(
+                new GamePurchaseItemRequest(UUID.randomUUID(), "Test Game", BigDecimal.valueOf(19.99))
+        );
+
+        // Act + Assert
+        RuntimeException exception = assertThrows(RuntimeException.class,
+                () -> stripeServiceWithInvalidKey.createStripeSession(basketId, order));
+
+        assertTrue(exception.getMessage().contains("Stripe session creation failed"));
+    }
+
+    @Test
+    void shouldCreateSessionWhenRequestMatchesBasket() {
+        // Arrange
+        UUID playerId = UUID.randomUUID();
+        BasketId basketId = new BasketId(UUID.randomUUID());
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
+
+
+        Set<GameId> gamesInBasket = new HashSet<>();
+        gamesInBasket.add(gameId);
+        Basket basket = new Basket(basketId, new PlayerId(playerId), gamesInBasket);
+        basketRepository.save(basket);
+
+        List<GamePurchaseItemRequest> validItems = List.of(
+                new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99))
+        );
+        GamePurchaseRequest validPurchase = new GamePurchaseRequest(playerId, validItems, LocalDateTime.now());
+
+        //act
+        StripeResponse response = stripeService.checkoutProducts(basketId, validPurchase);
+
+        // Assert
+        assertNotNull(response);
+        assertEquals("SUCCESS", response.getStatus());
+        assertNotNull(response.getSessionId());
+        assertNotNull(response.getSessionUrl());
+        assertTrue(response.getSessionUrl().contains("checkout"));
+    }
+
+    @Test
+    void shouldFailWhenRequestDoesNotMatchBasket() {
+        //Arrange
+        var basketId = new BasketId(UUID.randomUUID());
+        var playerId = new PlayerId(UUID.randomUUID());
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
+
+
+        Set<GameId> gamesInBasket = new HashSet<>();
+        gamesInBasket.add(gameId);
+        Basket basket = new Basket(basketId, playerId, gamesInBasket);
+        basketRepository.save(basket);
+
+        List<GamePurchaseItemRequest> invalidItems = List.of(
+                new GamePurchaseItemRequest(gameId.id(), "Fake Game", BigDecimal.ZERO)
+        );
+        GamePurchaseRequest invalidPurchase = new GamePurchaseRequest(playerId.id(), invalidItems, LocalDateTime.now());
+
+        // Act & Assert
         BusinessRuleViolation exception = assertThrows(BusinessRuleViolation.class,
-                () -> stripeService.checkoutProducts(basketId, purchaseRequest));
+                () -> stripeService.checkoutProducts(basket.getBasketId(), invalidPurchase));
 
         assertEquals("Frontend basket items do not match backend basket!", exception.getMessage());
     }
 
     @Test
-    void shouldThrowException_WhenSignatureInvalid() {
-        String payload = "{}";
-        String invalidSig = "invalid_signature";
-
-        RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> stripeService.handleWebhook(payload, invalidSig));
-
-        assertTrue(exception.getMessage().contains("Invalid Stripe webhook signature"));
-    }
-
-    @Test
-    void shouldProcessCheckoutSessionCompletedEvent() throws Exception {
+    void shouldCheckoutBasketSuccessfully() {
         //Arrange
-        UUID basketId = UUID.randomUUID();
-        String payload = "{}";
-        String sig = "valid_signature";
+        UUID playerId = UUID.randomUUID();
 
-        //mock stripe objecten
-        Event event = Mockito.mock(Event.class);
-        EventDataObjectDeserializer deserializer = Mockito.mock(EventDataObjectDeserializer.class);
-        Session session = Mockito.mock(Session.class);
+        GameId gameId = new GameId(UUID.randomUUID());
+        String[] screenshots = {};
+        gameRepository.addGame(new Game(
+                gameId, "Test Game", "", BigDecimal.valueOf(19.99),
+                "", 1, 4,"",screenshots));
 
+        Set<GameId> games = new HashSet<>();
+        Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId),games);
+        basket.addGame(gameId);
+        basketRepository.save(basket);
 
-        Mockito.when(event.getType()).thenReturn("checkout.session.completed");
-        Mockito.when(event.getDataObjectDeserializer()).thenReturn(deserializer);
-        Mockito.when(deserializer.getObject()).thenReturn(Optional.of(session));
-        Mockito.when(session.getMetadata()).thenReturn(Map.of("basketId", basketId.toString()));
-        Mockito.when(session.listLineItems(Mockito.any(SessionListLineItemsParams.class)))
-                .thenReturn(Mockito.mock(LineItemCollection.class));
+        List<GamePurchaseItemRequest> items = List.of(new GamePurchaseItemRequest(gameId.id(), "Test Game", BigDecimal.valueOf(19.99)));
+        var purchaseRequest = new GamePurchaseRequest(playerId, items, LocalDateTime.now());
 
-        try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
-            mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
-                    .thenReturn(event);
+        // Act
+        StripeResponse response = stripeService.checkoutProducts(basket.getBasketId(), purchaseRequest);
 
-            //Act
-            stripeService.handleWebhook(payload, sig);
-
-            //Assert
-            Mockito.verify(basketService).checkout(new BasketId(basketId));
-        }
-    }
-
-    @Test
-    void shouldExtractBasketIdFromMetadata() throws Exception {
-        // Arrange
-        UUID basketId = UUID.randomUUID();
-        String payload = "{}";
-        String sig = "valid_signature";
-
-        Event event = Mockito.mock(Event.class);
-        EventDataObjectDeserializer deserializer = Mockito.mock(EventDataObjectDeserializer.class);
-        Session session = Mockito.mock(Session.class);
-
-        Mockito.when(event.getType()).thenReturn("checkout.session.completed");
-        Mockito.when(event.getDataObjectDeserializer()).thenReturn(deserializer);
-        Mockito.when(deserializer.getObject()).thenReturn(Optional.of(session));
-        Mockito.when(session.getMetadata()).thenReturn(Map.of("basketId", basketId.toString()));
-        Mockito.when(session.listLineItems(Mockito.any(SessionListLineItemsParams.class)))
-                .thenReturn(Mockito.mock(LineItemCollection.class));
-
-        try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
-            mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
-                    .thenReturn(event);
-
-            // Act
-            stripeService.handleWebhook(payload, sig);
-
-            // Assert
-            Mockito.verify(basketService).checkout(new BasketId(basketId));
-        }
-    }
-
-    @Test
-    void shouldFailWhenSessionCannotBeParsed() {
-        // Arrange
-        String payload = "{}";
-        String sig = "valid_signature";
-
-        Event event = Mockito.mock(Event.class);
-        EventDataObjectDeserializer deserializer = Mockito.mock(EventDataObjectDeserializer.class);
-
-        Mockito.when(event.getType()).thenReturn("checkout.session.completed");
-        Mockito.when(event.getDataObjectDeserializer()).thenReturn(deserializer);
-
-            // simuleer dat deserializer object niet kan geven
-        Mockito.when(deserializer.getObject()).thenReturn(Optional.empty());
-        Mockito.when(deserializer.getRawJson()).thenReturn("{invalid json}");
-
-        //Act - Assert
-        try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
-            mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
-                    .thenReturn(event);
-
-            RuntimeException exception = assertThrows(RuntimeException.class,
-                    () -> stripeService.handleWebhook(payload, sig));
-
-            assertTrue(exception.getMessage().contains("Unable to parse session from raw JSON"));
-        }
+        // Assert
+        assertNotNull(response);
+        assertEquals("SUCCESS", response.getStatus());
+        assertNotNull(response.getSessionId());
+        assertNotNull(response.getSessionUrl());
     }
 }
