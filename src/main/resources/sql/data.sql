@@ -67,8 +67,11 @@ UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, gs.screenshot_url
 -- a random_user's Zelda library item screenshots
 UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 -- another random_user's library item screenshot
-UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
-
+UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid
+--admin_user--
+UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
+UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid;
 
 
 
