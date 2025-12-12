@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ;
+package be.kdg.gameplatformbackend.games.infrastructure.events;
 
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;

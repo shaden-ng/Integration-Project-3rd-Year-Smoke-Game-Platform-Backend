@@ -1,12 +1,12 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.stripe;
+package be.kdg.gameplatformbackend.account.infrastructure.stripe;
 
 import be.kdg.gameplatformbackend.account.application.BasketService;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseItemRequest;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseRequest;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.StripeResponse;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
-import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseItemRequest;
-import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.GamePurchaseRequest;
-import be.kdg.gameplatformbackend.shared.infrastructure.stripe.dtos.StripeResponse;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.*;
 import com.stripe.Stripe;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;

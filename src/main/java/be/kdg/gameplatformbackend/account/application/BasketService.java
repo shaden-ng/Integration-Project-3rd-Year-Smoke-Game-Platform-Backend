@@ -10,7 +10,7 @@ import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
 import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,12 +23,12 @@ import java.util.stream.Collectors;
 @Transactional
 public class BasketService {
     private final BasketRepository basketRepository;
-    private final GameRepository gameRepository;
+    private final GameApi gameApi;
     private final LibraryItemService libraryItemService;
 
-    public BasketService(BasketRepository basketRepository, GameRepository gameRepository, LibraryItemService libraryItemService) {
+    public BasketService(BasketRepository basketRepository, GameApi gameApi, LibraryItemService libraryItemService) {
         this.basketRepository = basketRepository;
-        this.gameRepository = gameRepository;
+        this.gameApi = gameApi;
         this.libraryItemService = libraryItemService;
     }
 
@@ -52,10 +52,18 @@ public class BasketService {
     public BasketDto getBasketFromPlayer(PlayerId playerId) {
         Basket basket = basketRepository.findByPlayerId(playerId);
         Set<GameDto> gameDtos = basket.getGameIds().stream()
-                .map(id -> gameRepository.getGameById(id)
-                        .orElseThrow(() -> new RuntimeException("Game not found: " + id.id()))
-                )
-                .map(GameDto::from)
+                .map(gameApi::getGameInfo)
+                .map(info -> new GameDto(
+                        info.id(),
+                        info.name(),
+                        info.description(),
+                        info.gameServiceUrl(),
+                        info.price(),
+                        info.minPlayers(),
+                        info.maxPlayers(),
+                        info.displayImage(),
+                        info.screenshots()
+                ))
                 .collect(Collectors.toSet());
         return new BasketDto(
                 basket.getBasketId().id(),
@@ -66,10 +74,18 @@ public class BasketService {
     public BasketDto getBasketById(BasketId basketId){
         Basket basket = basketRepository.findById(basketId);
         Set<GameDto> gameDtos = basket.getGameIds().stream()
-                .map(id -> gameRepository.getGameById(id)
-                        .orElseThrow(() -> new RuntimeException("Game not found: " + id.id()))
-                )
-                .map(GameDto::from)
+                .map(gameApi::getGameInfo)
+                .map(info -> new GameDto(
+                        info.id(),
+                        info.name(),
+                        info.description(),
+                        info.gameServiceUrl(),
+                        info.price(),
+                        info.minPlayers(),
+                        info.maxPlayers(),
+                        info.displayImage(),
+                        info.screenshots()
+                ))
                 .collect(Collectors.toSet());
         return new BasketDto(
                 basket.getBasketId().id(),

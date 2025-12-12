@@ -1,6 +1,6 @@
-package be.kdg.gameplatformbackend.shared.api;
+package be.kdg.gameplatformbackend.account.api.stripe;
 
-import be.kdg.gameplatformbackend.shared.infrastructure.stripe.StripeService;
+import be.kdg.gameplatformbackend.account.infrastructure.stripe.StripeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

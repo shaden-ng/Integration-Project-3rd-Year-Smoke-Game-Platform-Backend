@@ -2,7 +2,6 @@ package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
-import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.Game;
@@ -10,6 +9,9 @@ import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.api.dto.*;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.account.PlayerApi;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,7 +30,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -48,7 +50,11 @@ class LobbyControllerIntegrationTest {
     private LobbyRepository lobbyRepository;
 
     @MockitoBean
-    private PlayerRepository playerRepository;
+    private PlayerApi playerApi;
+
+    @MockitoBean
+    private GameApi gameApi;
+
 
     @MockitoBean
     private GameRepository gameRepository;
@@ -76,8 +82,15 @@ class LobbyControllerIntegrationTest {
         player2 = createMockPlayer(player2Id, "Player2", "player2.png");
         game = createMockGame(gameId);
 
-        when(playerRepository.getPlayerById(player1Id)).thenReturn(Optional.of(player1));
-        when(playerRepository.getPlayerById(player2Id)).thenReturn(Optional.of(player2));
+        when(playerApi.getPlayerInfo(player1Id))
+                .thenReturn(new PlayerInfo("Player1", "player1.png"));
+
+        when(playerApi.getPlayerInfo(player2Id))
+                .thenReturn(new PlayerInfo("Player2", "player2.png"));
+
+        when(playerApi.playerOwnsGame(any(PlayerId.class), any(GameId.class)))
+                .thenReturn(true);
+
         when(gameRepository.getGameById(gameId)).thenReturn(Optional.of(game));
         when(libraryItemRepository.existsByPlayerIdAndGameId(any(), any())).thenReturn(true);
     }
@@ -128,6 +141,9 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.players", hasSize(1)))
                 .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
                 .andExpect(jsonPath("$.players[0].userName").value("Player1"));
+
+        doNothing().when(gameApi).validateGameExists(any(GameId.class));
+
     }
 
 
@@ -150,6 +166,8 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
                 .andExpect(jsonPath("$.players[1].playerId").value(player2Id.id().toString()))
                 .andExpect(jsonPath("$.players[1].userName").value("Player2"));
+
+        verify(playerApi).getPlayerInfo(player2Id);
     }
 
     @Test

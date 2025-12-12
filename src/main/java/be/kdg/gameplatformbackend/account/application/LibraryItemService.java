@@ -8,9 +8,9 @@ import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
 import be.kdg.gameplatformbackend.account.domain.statistic.StatisticId;
-import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,13 +23,13 @@ import java.util.UUID;
 public class LibraryItemService {
 
     private final PlayerRepository playerRepository;
-    private final GameRepository gameRepository;
+    private final GameApi gameApi;
     private final LibraryItemRepository libraryItemRepository;
 
-    public LibraryItemService(PlayerRepository playerRepository, GameRepository gameRepository,
+    public LibraryItemService(PlayerRepository playerRepository, GameApi gameApi,
                               LibraryItemRepository libraryItemRepository) {
         this.playerRepository = playerRepository;
-        this.gameRepository = gameRepository;
+        this.gameApi = gameApi;
         this.libraryItemRepository = libraryItemRepository;
     }
 
@@ -37,8 +37,7 @@ public class LibraryItemService {
         Player player = playerRepository.getPlayerById(playerId)
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
-        Game game = gameRepository.getGameById(gameId)
-                .orElseThrow(() -> new IllegalArgumentException("Game not found: " + gameId));
+        GameDto gameInfo = gameApi.getGameInfo(gameId);
 
         boolean alreadyOwned = libraryItemRepository.findByPlayerId(playerId)
                 .stream()
@@ -61,8 +60,8 @@ public class LibraryItemService {
                 playerId,
                 LocalDateTime.now(),
                 "0",
-                game.getDisplayImage(),
-                game.getScreenshots(),
+                gameInfo.displayImage(),
+                gameInfo.screenshots(),
                 0L,
                 false,
                 statistics
@@ -111,9 +110,8 @@ public class LibraryItemService {
 
         return items.stream()
                 .map(item -> {
-                    Game game = gameRepository.getGameById(item.getGameId())
-                            .orElseThrow(() -> new IllegalArgumentException("Game not found: " + item.getGameId()));
-                    return LibraryItemResponse.mapToResponse(item, game.getName());
+                    GameDto gameInfo = gameApi.getGameInfo(item.getGameId());
+                    return LibraryItemResponse.mapToResponse(item, gameInfo.name());
                 })
                 .toList();
     }

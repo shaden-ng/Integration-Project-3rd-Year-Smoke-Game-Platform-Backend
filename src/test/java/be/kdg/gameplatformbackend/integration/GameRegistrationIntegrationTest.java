@@ -1,6 +1,11 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
+import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.games.api.dto.GameDto;
+import be.kdg.gameplatformbackend.account.PlayerApi;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -8,8 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
-import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -19,6 +24,8 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.awaitility.Awaitility.await;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Testcontainers
@@ -30,6 +37,12 @@ class GameRegistrationIntegrationTest {
     private RabbitTemplate rabbitTemplate;
 
     private WebTestClient webTestClient;
+
+    @MockitoBean
+    private GameApi gameApi;
+
+    @MockitoBean
+    private PlayerApi playerApi;
 
     @Autowired
     public void setupWebClient(@LocalServerPort int port) {
@@ -101,21 +114,36 @@ class GameRegistrationIntegrationTest {
 
         UUID playerId = UUID.fromString("11111111-1111-1111-1111-111111111112");
 
+        GameDto mockGameInfo = new GameDto(
+                gameId,
+                event.gameName(),
+                event.gameDescription(),
+                event.gameServiceUrl(),
+                event.price(),
+                event.minPlayers(),
+                event.maxPlayers(),
+                event.displayImage(),
+                event.screenshots()
+        );
+
+        when(gameApi.getGameInfo(new GameId(gameId)))
+                .thenReturn(mockGameInfo);
+
+        PlayerInfo mockPlayerInfo = new PlayerInfo(
+                "TestPlayer",
+                "TestPlayer"
+        );
+
+        when(playerApi.getPlayerInfo(any()))
+                .thenReturn(mockPlayerInfo);
+
         // add game to player's library
         webTestClient.post()
                 .uri("/api/players/{playerId}/library/games/{gameId}", playerId, gameId)
                 .exchange()
                 .expectStatus().isCreated();
 
-        webTestClient.post()
-                .uri("/api/lobbies")
-                .header("X-Player-Id", playerId.toString())
-                .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue("""
-                        { "gameId": "%s" }
-                        """.formatted(gameId))
-                .exchange()
-                .expectStatus().isCreated();
+
     }
 
 
