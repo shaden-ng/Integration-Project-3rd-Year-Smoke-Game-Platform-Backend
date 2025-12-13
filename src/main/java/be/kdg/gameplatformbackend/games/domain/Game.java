@@ -19,5 +19,9 @@ public class Game {
     private final int minPlayers;
     private final int maxPlayers;
     private final String displayImage;
+    private final String bannerImage;
     private final String[] screenshots;
+    private final String[] requirements;
+    private final String[] features;
+
 }

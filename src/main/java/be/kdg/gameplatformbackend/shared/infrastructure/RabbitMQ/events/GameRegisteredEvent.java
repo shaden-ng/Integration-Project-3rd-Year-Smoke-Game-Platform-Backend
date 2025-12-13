@@ -14,8 +14,11 @@ public record GameRegisteredEvent(
     String gameServiceUrl,
     int minPlayers,
     int maxPlayers,
+    String bannerImage,
     String displayImage,
-    String[] screenshots
+    String[] screenshots,
+    String[] requirements,
+    String[] features
 
 ) implements GameEvent {
 

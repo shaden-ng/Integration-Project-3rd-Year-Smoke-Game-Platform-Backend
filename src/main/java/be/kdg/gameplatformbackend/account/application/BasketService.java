@@ -32,7 +32,6 @@ public class BasketService {
         this.libraryItemService = libraryItemService;
     }
 
-
     public void addToBasket(PlayerId playerId, GameId gameId) {
         List<LibraryItem> items = libraryItemService.getPlayerLibrary(playerId);
         Set<GameId> ownedGames = items.stream().map(LibraryItem::getGameId).collect(Collectors.toSet());
@@ -61,8 +60,11 @@ public class BasketService {
                         info.price(),
                         info.minPlayers(),
                         info.maxPlayers(),
+                        info.bannerImage(),
                         info.displayImage(),
-                        info.screenshots()
+                        info.screenshots(),
+                        info.requirements(),
+                        info.features()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(
@@ -83,8 +85,11 @@ public class BasketService {
                         info.price(),
                         info.minPlayers(),
                         info.maxPlayers(),
+                        info.bannerImage(),
                         info.displayImage(),
-                        info.screenshots()
+                        info.screenshots(),
+                        info.requirements(),
+                        info.features()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(
@@ -97,11 +102,9 @@ public class BasketService {
     public void checkout(BasketId basketId) {
         Basket basket = basketRepository.findById(basketId);
 
-        // Let the basket raise events
         List<DomainEvent> events = basket.checkout();
 
         basketRepository.save(basket);
-        // Handle domain events
         for (DomainEvent event : events) {
             if (event instanceof BasketCheckedOut checkoutEvent) {
                 checkoutEvent.purchasedGames().forEach(gameId ->

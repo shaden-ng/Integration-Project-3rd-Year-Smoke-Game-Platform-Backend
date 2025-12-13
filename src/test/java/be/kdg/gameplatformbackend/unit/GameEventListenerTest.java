@@ -33,7 +33,7 @@ class GameEventListenerTest {
 
     @BeforeEach
     void setUp() {
-        gameEventListener = new GameEventListener(gameService,lobbyService);
+        gameEventListener = new GameEventListener(gameService, lobbyService);
     }
 
     @Test
@@ -43,23 +43,25 @@ class GameEventListenerTest {
         GameRegisteredEvent event = new GameRegisteredEvent(
                 UUID.randomUUID(),
                 LocalDateTime.now(),
-                gameId,
-            "Tic-Tac-Toe",
-            "Classic Tic-Tac-Toe game",
+                UUID.randomUUID(),
+                "Tic-Tac-Toe",
+                "Classic Tic-Tac-Toe game",
                 BigDecimal.ZERO,
-            "http://localhost:8080",
-            2,
-            2,
+                "http://localhost:8080",
+                2,
+                2,
+                "tic-tac-toe-banner-image-random",
                 "tic-tac-toe-image-random",
-                new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin2"}
-
+                new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
+                new String[]{"req1", "req2", "req3"},
+                new String[]{"x", "x", "x"}
         );
 
         // When
         gameEventListener.handleGameRegistered(event);
 
         // Then
-            verify(gameService).registerGame(
+        verify(gameService).registerGame(
                 eq(new GameId(gameId)),
                 eq("Tic-Tac-Toe"),
                 eq("Classic Tic-Tac-Toe game"),
@@ -67,9 +69,12 @@ class GameEventListenerTest {
                 eq("http://localhost:8080"),
                 eq(2),
                 eq(2),
+                eq("tic-tac-toe-banner-image-random"),
                 eq("tic-tac-toe-image-random"),
-                eq(new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin2"})
-            );
+                eq(new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin2"}),
+                eq(new String[]{"req1", "req2", "req3"}),
+                eq(new String[]{"x", "x", "x"})
+        );
     }
 
     @Test
@@ -79,23 +84,26 @@ class GameEventListenerTest {
                 UUID.randomUUID(),
                 LocalDateTime.now(),
                 UUID.randomUUID(),
-            "Tic-Tac-Toe",
-            "Classic Tic-Tac-Toe game",
+                "Tic-Tac-Toe",
+                "Classic Tic-Tac-Toe game",
                 BigDecimal.ZERO,
-            "http://localhost:8080",
-            2,
-            2,
+                "http://localhost:8080",
+                2,
+                2,
+                "tic-tac-toe-banner-image-random",
                 "tic-tac-toe-image-random",
-                new String[]{"screenshotOfGame1","ssOfTTT2","ssOfWin"}
+                new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
+                new String[]{"req1", "req2", "req3"},
+                new String[]{"x", "x", "x"}
         );
 
         doThrow(new RuntimeException("Database error"))
-            .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any());
+                .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any());
 
         // Then
         gameEventListener.handleGameRegistered(event);
 
         // And
-        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any());
+        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any());
     }
 }

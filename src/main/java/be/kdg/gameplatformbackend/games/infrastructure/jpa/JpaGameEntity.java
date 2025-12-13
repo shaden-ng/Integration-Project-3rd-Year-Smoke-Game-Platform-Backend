@@ -25,6 +25,7 @@ public class JpaGameEntity {
     private String url;
     private int minPlayers;
     private int maxPlayers;
+    private String bannerImage;
     private String displayImage;
 
     @ElementCollection
@@ -46,6 +47,7 @@ public class JpaGameEntity {
                 game.getUrl(),
                 game.getMinPlayers(),
                 game.getMaxPlayers(),
+                game.getBannerImage(),
                 game.getDisplayImage(),
                 screenshots
         );

@@ -47,8 +47,11 @@ public class GameEventListener {
                     event.gameServiceUrl(),
                     event.minPlayers(),
                     event.maxPlayers(),
+                    event.bannerImage(),
                     event.displayImage(),
-                    event.screenshots()
+                    event.screenshots(),
+                    event.requirements(),
+                    event.features()
             );
             logger.info("Successfully registered game: {}", event.gameName());
         } catch (Exception e) {

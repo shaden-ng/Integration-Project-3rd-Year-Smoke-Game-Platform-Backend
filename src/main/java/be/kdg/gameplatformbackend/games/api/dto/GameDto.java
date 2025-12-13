@@ -5,7 +5,7 @@ import be.kdg.gameplatformbackend.games.domain.Game;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-// template for our games from other services
+
 public record GameDto(
     UUID id,
     String name,
@@ -14,8 +14,11 @@ public record GameDto(
     BigDecimal price,
     int minPlayers,
     int maxPlayers,
+    String bannerImage,
     String displayImage,
-    String[] screenshots
+    String[] screenshots,
+    String[] requirements,
+    String[] features
 ) {
     public static GameDto from(Game game) {
         return new GameDto(
@@ -26,9 +29,11 @@ public record GameDto(
                 game.getPrice(),
                 game.getMinPlayers(),
                 game.getMaxPlayers(),
+                game.getBannerImage(),
                 game.getDisplayImage(),
-                game.getScreenshots()
+                game.getScreenshots(),
+                game.getRequirements(),
+                game.getFeatures()
         );
     }
 }
-//TODO validation?, later other attributes (so Registergamedto is not indentical anymore)
