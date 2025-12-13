@@ -18,9 +18,11 @@ import java.util.stream.Collectors;
 public class LobbyController {
 
     private final LobbyService lobbyService;
+    private final MatchService matchService;
 
-    public LobbyController(LobbyService lobbyService) {
+    public LobbyController(LobbyService lobbyService, MatchService matchService) {
         this.lobbyService = lobbyService;
+        this.matchService = matchService;
     }
 
     @PostMapping
@@ -167,6 +169,17 @@ public class LobbyController {
 
         lobbyService.closeLobby(lId, pId);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{lobbyId}/match")
+    public ResponseEntity<MatchResponse> getLobbyMatch(@PathVariable UUID lobbyId) {
+        LobbyId lId = new LobbyId(lobbyId);
+
+        Match match = matchService.getMatchByLobbyId(lId)
+                .orElseThrow(() -> new IllegalArgumentException("No match found for lobby: " + lobbyId));
+
+        MatchResponse response = MatchResponse.mapToResponse(match);
+        return ResponseEntity.ok(response);
     }
 
 

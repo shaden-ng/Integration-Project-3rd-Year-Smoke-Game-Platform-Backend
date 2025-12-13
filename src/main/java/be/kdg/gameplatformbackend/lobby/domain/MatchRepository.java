@@ -9,7 +9,9 @@ public interface MatchRepository {
 
     Optional<Match> getMatchById(MatchId matchId);
 
-    List<Match> findByLobbyId(LobbyId lobbyId);
+    List<Match> findAllByLobbyId(LobbyId lobbyId);
+
+    Optional<Match> findByLobbyId(LobbyId lobbyId);
 
     void deleteMatch(MatchId matchId);
 }

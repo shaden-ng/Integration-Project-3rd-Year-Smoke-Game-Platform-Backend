@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -51,6 +52,14 @@ public class MatchService {
 
     public Optional<Match> getMatchById(MatchId matchId) {
         return matchRepository.getMatchById(matchId);
+    }
+
+    public List<Match> getMatchesByLobbyId(LobbyId lobbyId) {
+        return matchRepository.findAllByLobbyId(lobbyId);
+    }
+
+    public Optional<Match> getMatchByLobbyId(LobbyId lobbyId) {
+        return matchRepository.findByLobbyId(lobbyId);
     }
 
     public Match finishMatch(MatchId matchId) {
