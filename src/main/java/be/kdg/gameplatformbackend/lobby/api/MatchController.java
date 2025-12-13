@@ -22,12 +22,13 @@ public class MatchController {
     @PostMapping
     public ResponseEntity<MatchResponse> createMatch(
             @RequestParam UUID lobbyId,
-            @RequestHeader("X-Player-Id") UUID playerId) {
+            @RequestHeader("X-Player-Id") UUID playerId,
+            @RequestParam UUID gameInstanceId) {
 
         LobbyId lId = new LobbyId(lobbyId);
         PlayerId pId = new PlayerId(playerId);
 
-        Match match = matchService.createMatch(lId, pId);
+        Match match = matchService.createMatch(lId, pId, gameInstanceId, java.time.LocalDateTime.now());
         MatchResponse response = MatchResponse.mapToResponse(match);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);

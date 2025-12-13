@@ -5,6 +5,7 @@ import be.kdg.gameplatformbackend.lobby.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,7 +21,7 @@ public class MatchService {
         this.lobbyRepository = lobbyRepository;
     }
 
-    public Match createMatch(LobbyId lobbyId, PlayerId playerId) {
+    public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
 
@@ -32,9 +33,17 @@ public class MatchService {
             throw new IllegalArgumentException("Lobby must be in progress to create a match");
         }
 
+        if (gameInstanceId == null) {
+            throw new IllegalArgumentException("Game instance ID is required to create a match");
+        }
+
         Match match = new Match(
                 new MatchId(UUID.randomUUID()),
-                lobbyId
+                lobbyId,
+                gameInstanceId,
+                GameStatus.IN_PROGRESS,
+                startTime,
+                null
         );
 
         return matchRepository.saveMatch(match);

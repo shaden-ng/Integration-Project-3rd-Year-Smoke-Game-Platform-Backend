@@ -9,6 +9,7 @@ import java.util.UUID;
 public record MatchResponse(
         UUID id,
         UUID lobbyId,
+        UUID gameInstanceId,
         GameStatus status,
         LocalDateTime startTime,
         LocalDateTime endTime,
@@ -18,6 +19,7 @@ public record MatchResponse(
         return new MatchResponse(
                 match.getId().id(),
                 match.getLobbyId().id(),
+                match.getGameInstanceId(),
                 match.getStatus(),
                 match.getStartTime(),
                 match.getEndTime(),

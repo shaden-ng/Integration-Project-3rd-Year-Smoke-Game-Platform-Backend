@@ -21,6 +21,9 @@ public class JpaMatchEntity {
     @Column(nullable = false)
     private UUID lobbyId;
 
+    @Column(nullable = false)
+    private UUID gameInstanceId;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private GameStatus status;
@@ -34,6 +37,7 @@ public class JpaMatchEntity {
         return new JpaMatchEntity(
                 match.getId().id(),
                 match.getLobbyId().id(),
+                match.getGameInstanceId(),
                 match.getStatus(),
                 match.getStartTime(),
                 match.getEndTime()
@@ -44,6 +48,7 @@ public class JpaMatchEntity {
         return new Match(
                 new MatchId(id),
                 new LobbyId(lobbyId),
+                gameInstanceId,
                 status,
                 startTime,
                 endTime
