@@ -70,14 +70,18 @@ class MatchControllerIntegrationTest {
 
     @Test
     void createMatch_ShouldReturnCreatedMatch_WhenValidRequest() throws Exception {
+        UUID gameInstanceId = UUID.randomUUID();
+
         mockMvc.perform(post("/api/matches")
                         .param("lobbyId", lobbyId.id().toString())
+                        .param("gameInstanceId", gameInstanceId.toString())
                         .header("X-Player-Id", hostPlayerId.id().toString())
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.lobbyId").value(lobbyId.id().toString()))
+                .andExpect(jsonPath("$.gameInstanceId").value(gameInstanceId.toString()))
                 .andExpect(jsonPath("$.status").value("IN_PROGRESS"))
                 .andExpect(jsonPath("$.startTime").exists())
                 .andExpect(jsonPath("$.endTime").doesNotExist());
@@ -113,8 +117,11 @@ class MatchControllerIntegrationTest {
 
     @Test
     void matchLifecycle_ShouldWorkCorrectly_FromCreationToFinish() throws Exception {
+        UUID gameInstanceId = UUID.randomUUID();
+
         String createResponse = mockMvc.perform(post("/api/matches")
                         .param("lobbyId", lobbyId.id().toString())
+                        .param("gameInstanceId", gameInstanceId.toString())
                         .header("X-Player-Id", hostPlayerId.id().toString())
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON))

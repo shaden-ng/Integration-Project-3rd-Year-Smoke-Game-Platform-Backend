@@ -1,14 +1,11 @@
 package be.kdg.gameplatformbackend.lobby.domain;
 
-import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.UUID;
 
 @AggregateRoot
 @Getter
@@ -16,6 +13,7 @@ public class Match {
 
     private final MatchId id;
     private final LobbyId lobbyId;
+    private UUID gameInstanceId;
     private GameStatus status;
     private final LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -27,9 +25,10 @@ public class Match {
         this.startTime = LocalDateTime.now();
     }
 
-    public Match(MatchId id, LobbyId lobbyId, GameStatus status, LocalDateTime startTime, LocalDateTime endTime) {
+    public Match(MatchId id, LobbyId lobbyId,UUID gameInstanceId, GameStatus status, LocalDateTime startTime, LocalDateTime endTime) {
         this.id = id;
         this.lobbyId = lobbyId;
+        this.gameInstanceId = gameInstanceId;
         this.status = status;
         this.startTime = startTime;
         this.endTime = endTime;

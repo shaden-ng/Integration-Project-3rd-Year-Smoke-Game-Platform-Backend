@@ -36,6 +36,7 @@ class MatchServiceUnitTest {
     private PlayerId nonHostId;
     private Lobby inProgressLobby;
     private Match inProgressMatch;
+    private UUID gameInstanceId;
 
     @BeforeEach
     void setUp() {
@@ -44,11 +45,13 @@ class MatchServiceUnitTest {
         hostId = new PlayerId(UUID.randomUUID());
         nonHostId = new PlayerId(UUID.randomUUID());
         GameId gameId = new GameId(UUID.randomUUID());
+        gameInstanceId = UUID.randomUUID();
+
 
         inProgressLobby = new Lobby(lobbyId, gameId, LobbyState.IN_PROGRESS, hostId,
                 List.of(new LobbyPlayer(hostId, "HostName", "pic.url", true)), LocalDateTime.now());
 
-        inProgressMatch = new Match(matchId, lobbyId, GameStatus.IN_PROGRESS, LocalDateTime.now().minusMinutes(5), null);
+        inProgressMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.IN_PROGRESS, LocalDateTime.now().minusMinutes(5), null);
     }
 
     // --- Create Match Tests ---
@@ -60,11 +63,12 @@ class MatchServiceUnitTest {
         when(matchRepository.saveMatch(any(Match.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        Match createdMatch = matchService.createMatch(lobbyId, hostId);
+        Match createdMatch = matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
 
         // Assert
         assertNotNull(createdMatch);
         assertEquals(lobbyId, createdMatch.getLobbyId());
+        assertEquals(gameInstanceId, createdMatch.getGameInstanceId());
         assertEquals(GameStatus.IN_PROGRESS, createdMatch.getStatus());
         verify(matchRepository, times(1)).saveMatch(any(Match.class));
     }
@@ -76,7 +80,7 @@ class MatchServiceUnitTest {
 
         // Act & Assert
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, hostId);
+            matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
         });
         assertTrue(thrown.getMessage().contains("Lobby not found"));
         verify(matchRepository, never()).saveMatch(any());
@@ -89,7 +93,7 @@ class MatchServiceUnitTest {
 
         // Act & Assert
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, nonHostId);
+            matchService.createMatch(lobbyId, nonHostId, gameInstanceId, LocalDateTime.now());
         });
         assertTrue(thrown.getMessage().contains("Only lobby host can create a match"));
         verify(matchRepository, never()).saveMatch(any());
@@ -103,9 +107,22 @@ class MatchServiceUnitTest {
 
         // Act & Assert
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, hostId);
+            matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
         });
         assertTrue(thrown.getMessage().contains("Lobby must be in progress to create a match"));
+        verify(matchRepository, never()).saveMatch(any());
+    }
+
+    @Test
+    void testCreateMatchNullGameInstanceId() {
+        // Arrange
+        when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
+
+        // Act & Assert
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
+            matchService.createMatch(lobbyId, hostId, null, LocalDateTime.now());
+        });
+        assertTrue(thrown.getMessage().contains("Game instance ID is required"));
         verify(matchRepository, never()).saveMatch(any());
     }
 
@@ -143,7 +160,7 @@ class MatchServiceUnitTest {
     @Test
     void testFinishMatchAlreadyFinished() {
         // Arrange
-        Match finishedMatch = new Match(matchId, lobbyId, GameStatus.FINISHED, LocalDateTime.now().minusMinutes(10), LocalDateTime.now());
+        Match finishedMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.FINISHED, LocalDateTime.now().minusMinutes(10), LocalDateTime.now());
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
 
         // Act & Assert
@@ -187,7 +204,7 @@ class MatchServiceUnitTest {
     @Test
     void testCancelMatchAlreadyFinished() {
         // Arrange
-        Match finishedMatch = new Match(matchId, lobbyId, GameStatus.FINISHED, LocalDateTime.now().minusMinutes(10), LocalDateTime.now());
+        Match finishedMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.FINISHED, LocalDateTime.now().minusMinutes(10), LocalDateTime.now());
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
 
         // Act & Assert

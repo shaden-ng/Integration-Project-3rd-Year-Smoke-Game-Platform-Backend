@@ -77,6 +77,7 @@ public class LobbyService {
         lobby.removePlayer(playerId);
 
         if (lobby.getPlayers().isEmpty()) {
+            //TODO IMPORTANT stuur naar games dat die verwijderd moeten worden
             lobbyRepository.deleteLobby(lobbyId);
             return lobby;
         }
