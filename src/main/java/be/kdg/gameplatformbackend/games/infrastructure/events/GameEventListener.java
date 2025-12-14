@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
+import be.kdg.gameplatformbackend.lobby.application.MatchService;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.*;
@@ -23,10 +24,12 @@ public class GameEventListener {
 
     private final GameService gameService;
     private final LobbyService lobbyService;
+    private final MatchService matchService;
 
-    public GameEventListener(GameService gameService, LobbyService lobbyService) {
+    public GameEventListener(GameService gameService, LobbyService lobbyService, MatchService matchService) {
         this.gameService = gameService;
         this.lobbyService = lobbyService;
+        this.matchService = matchService;
     }
 
     @RabbitListener(queues = RabbitMQTopology.GAME_REGISTRATION_QUEUE)
@@ -74,6 +77,19 @@ public class GameEventListener {
     @RabbitListener(queues = RabbitMQTopology.GAME_STARTED_QUEUE)
     public void handleGameStarted(GameStartedEvent event) {
         logger.info("Received a GameStarted event for a game instance of: {}", event.gameInstanceId());
+
+        try {
+            var lobby = lobbyService.getLobbyDetails(new LobbyId(event.lobbyId()));
+            matchService.createMatch(
+                    new LobbyId(event.lobbyId()),
+                    lobby.getHost(),
+                    event.gameInstanceId(),
+                    event.timestamp()
+            );
+            logger.info("Successfully created a match for lobby {} with game instance {}", event.lobbyId(), event.gameInstanceId());
+        } catch (Exception e) {
+            logger.error("Failed to create a match for lobby {}: {}", event.lobbyId(), e.getMessage(), e);
+        }
     }
 
     @RabbitListener(queues = RabbitMQTopology.GAME_FINISHED_QUEUE)

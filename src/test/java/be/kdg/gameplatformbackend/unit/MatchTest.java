@@ -7,17 +7,18 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
 
 public class MatchTest {
 
     private MatchId matchId;
     private LobbyId lobbyId;
+    private UUID gameInstanceId;
 
     @BeforeEach
     void setUp() {
         matchId = new MatchId(UUID.randomUUID());
         lobbyId = new LobbyId(UUID.randomUUID());
+        gameInstanceId = UUID.randomUUID();
     }
 
     @Test
@@ -49,10 +50,10 @@ public class MatchTest {
 
     @Test
     void finishMatch_throwsExceptionWhenNotInProgress() {
-        Match finishedMatch = new Match(matchId, lobbyId, GameStatus.FINISHED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
+        Match finishedMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.FINISHED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
         assertThrows(IllegalStateException.class, finishedMatch::finishMatch);
 
-        Match cancelledMatch = new Match(matchId, lobbyId, GameStatus.CANCELLED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
+        Match cancelledMatch = new Match(matchId, lobbyId, gameInstanceId , GameStatus.CANCELLED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
         assertThrows(IllegalStateException.class, cancelledMatch::finishMatch);
     }
 
@@ -69,11 +70,11 @@ public class MatchTest {
     @Test
     void cancelMatch_throwsExceptionWhenNotInProgress() {
         // FINISHED match
-        Match finishedMatch = new Match(matchId, lobbyId, GameStatus.FINISHED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
+        Match finishedMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.FINISHED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
         assertThrows(IllegalStateException.class, finishedMatch::cancelMatch);
 
         // CANCELLED match (trying to cancel again)
-        Match cancelledMatch = new Match(matchId, lobbyId, GameStatus.CANCELLED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
+        Match cancelledMatch = new Match(matchId, lobbyId, gameInstanceId,GameStatus.CANCELLED, LocalDateTime.now().minusHours(1), LocalDateTime.now());
         assertThrows(IllegalStateException.class, cancelledMatch::cancelMatch);
     }
 
@@ -83,7 +84,7 @@ public class MatchTest {
         LocalDateTime end = LocalDateTime.now();
         long expectedDurationSeconds = java.time.Duration.between(start, end).toSeconds();
 
-        Match finishedMatch = new Match(matchId, lobbyId, GameStatus.FINISHED, start, end);
+        Match finishedMatch = new Match(matchId, lobbyId, gameInstanceId,GameStatus.FINISHED, start, end);
 
         long actualDurationSeconds = finishedMatch.getPlayTime();
         assertTrue(actualDurationSeconds >= expectedDurationSeconds - 1 && actualDurationSeconds <= expectedDurationSeconds + 1);
@@ -92,7 +93,7 @@ public class MatchTest {
     @Test
     void getPlayTime_calculatesDurationFromStartTimeToNowForInProgressMatch() {
         LocalDateTime start = LocalDateTime.now().minusSeconds(5);
-        Match inProgressMatch = new Match(matchId, lobbyId, GameStatus.IN_PROGRESS, start, null);
+        Match inProgressMatch = new Match(matchId, lobbyId, gameInstanceId,GameStatus.IN_PROGRESS, start, null);
 
         long actualPlayTime = inProgressMatch.getPlayTime();
         assertTrue(actualPlayTime >= 4 && actualPlayTime <= 6);

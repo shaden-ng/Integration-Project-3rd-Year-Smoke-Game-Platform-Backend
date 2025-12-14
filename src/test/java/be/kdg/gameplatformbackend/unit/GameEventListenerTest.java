@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
+import be.kdg.gameplatformbackend.lobby.application.MatchService;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,12 +28,14 @@ class GameEventListenerTest {
     @Mock
     private LobbyService lobbyService;
 
+    @Mock
+    private MatchService matchService;
 
     private GameEventListener gameEventListener;
 
     @BeforeEach
     void setUp() {
-        gameEventListener = new GameEventListener(gameService, lobbyService);
+        gameEventListener = new GameEventListener(gameService, lobbyService, matchService);
     }
 
     @Test
