@@ -5,6 +5,16 @@ stages:
 
 variables:
   GRADLE_IMAGE_NAME: gradle:8.14.3-jdk-alpine
+  SERVER_PORT: 8080
+  SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5443/postgres?currentSchema=gameplatform
+  SPRING_DATASOURCE_USERNAME: user
+  SPRING_DATASOURCE_PASSWORD: password
+  SPRING_RABBITMQ_HOST: localhost
+  SPRING_RABBITMQ_PORT: 5672
+  SPRING_RABBITMQ_USERNAME: user
+  SPRING_RABBITMQ_PASSWORD: password
+  SPRING_SECURITY_OAUTH2_SET_URI: http://localhost:8180/realms/smoke/protocol/openid-connect/certs
+  SPRING_SECURITY_OAUTH2_ISSUER_URI: http://localhost:8180/realms/smoke
 
 compile-job:
   stage: compile
