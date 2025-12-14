@@ -14,11 +14,15 @@ public record GameRegisteredEvent(
     String gameServiceUrl,
     int minPlayers,
     int maxPlayers,
+    String bannerImage,
     String displayImage,
-    String[] screenshots
+    String[] screenshots,
+    String[] requirements,
+    String[] features,
+    String developer,
+    LocalDateTime releaseDate
 
 ) implements GameEvent {
-
     @Override
     public GameEventType eventType() {
         return GameEventType.GAME_REGISTERED;

@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -16,7 +17,6 @@ import java.util.UUID;
 @Getter
 @AllArgsConstructor
 public class JpaGameEntity {
-
     @Id
     private UUID id;
     private String name;
@@ -25,6 +25,7 @@ public class JpaGameEntity {
     private String url;
     private int minPlayers;
     private int maxPlayers;
+    private String bannerImage;
     private String displayImage;
 
     @ElementCollection
@@ -32,11 +33,30 @@ public class JpaGameEntity {
     @Column(name = "screenshot_url")
     private List<String> screenshots;
 
-    protected JpaGameEntity() {}
+    @ElementCollection
+    @CollectionTable(name = "game_requirements", joinColumns = @JoinColumn(name = "game_id"))
+    @Column(name = "requirement")
+    private List<String> requirements;
+
+    @ElementCollection
+    @CollectionTable(name = "game_features", joinColumns = @JoinColumn(name = "game_id"))
+    @Column(name = "feature")
+    private List<String> features;
+
+    private String developer;
+    private LocalDateTime releaseDate;
+
+
+    protected JpaGameEntity() {
+    }
 
     public static JpaGameEntity fromDomain(Game game) {
         List<String> screenshots = game.getScreenshots() != null ?
                 List.of(game.getScreenshots()) : new ArrayList<>();
+        List<String> requirements = game.getRequirements() != null ?
+                List.of(game.getRequirements()) : new ArrayList<>();
+        List<String> features = game.getFeatures() != null ?
+                List.of(game.getFeatures()) : new ArrayList<>();
 
         return new JpaGameEntity(
                 game.getGameId().id(),
@@ -46,14 +66,23 @@ public class JpaGameEntity {
                 game.getUrl(),
                 game.getMinPlayers(),
                 game.getMaxPlayers(),
+                game.getBannerImage(),
                 game.getDisplayImage(),
-                screenshots
+                screenshots,
+                requirements,
+                features,
+                game.getDeveloper(),
+                game.getReleaseDate()
         );
     }
 
     public Game toDomain() {
         String[] screenshotsArray = screenshots != null ?
                 screenshots.toArray(new String[0]) : new String[0];
+        String[] requirementsArray = requirements != null ?
+                requirements.toArray(new String[0]) : new String[0];
+        String[] featuresArray = features != null ?
+                features.toArray(new String[0]) : new String[0];
 
         return new Game(
                 new GameId(id),
@@ -63,8 +92,13 @@ public class JpaGameEntity {
                 url,
                 minPlayers,
                 maxPlayers,
+                bannerImage,
                 displayImage,
-                screenshotsArray
+                screenshotsArray,
+                requirementsArray,
+                featuresArray,
+                developer,
+                releaseDate
         );
     }
 }

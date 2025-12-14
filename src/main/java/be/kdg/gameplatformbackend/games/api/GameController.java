@@ -31,8 +31,13 @@ public class GameController {
                 request.gameServiceUrl(),
                 request.minPlayers(),
                 request.maxPlayers(),
+                request.bannerImage(),
                 request.displayImage(),
-                request.screenshots()
+                request.screenshots(),
+                request.requirements(),
+                request.features(),
+                request.developer(),
+                request.releaseDate()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.from(game));

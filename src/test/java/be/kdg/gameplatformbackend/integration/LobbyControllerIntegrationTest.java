@@ -24,8 +24,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.*;
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -68,9 +68,6 @@ class LobbyControllerIntegrationTest {
     private PlayerId player1Id;
     private PlayerId player2Id;
     private GameId gameId;
-    private Player player1;
-    private Player player2;
-    private Game game;
 
     @BeforeEach
     void setUp() {
@@ -78,9 +75,7 @@ class LobbyControllerIntegrationTest {
         player2Id = new PlayerId(UUID.randomUUID());
         gameId = new GameId(UUID.randomUUID());
 
-        player1 = createMockPlayer(player1Id, "Player1", "player1.png");
-        player2 = createMockPlayer(player2Id, "Player2", "player2.png");
-        game = createMockGame(gameId);
+        Game game = createMockGame(gameId);
 
         when(playerApi.getPlayerInfo(player1Id))
                 .thenReturn(new PlayerInfo("Player1", "player1.png"));
@@ -117,8 +112,13 @@ class LobbyControllerIntegrationTest {
                 "image.png",
                 1,
                 4,
-                "https://example.com/testgame.jpg",
-                new String[]{"https://example.com/testgame-screen1.jpg"}
+                "https://example.com/tictactoe.jpg",
+                "https://example.com/tttdiplay.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"},
+                new String[]{"Requirement1"},
+                new String[]{"Feature1"},
+                "",
+                LocalDateTime.now()
         );
     }
 
