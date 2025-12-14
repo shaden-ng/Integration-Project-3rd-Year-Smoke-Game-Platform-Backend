@@ -14,13 +14,13 @@ VALUES
 /*
  Games
 */
-INSERT INTO games (id, name, description, price, url, min_players, max_players, display_image)
+INSERT INTO games (id, name, description, price, url, min_players, max_players, banner_image, display_image)
 VALUES
-    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario', 1, 1, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'),
-    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'),
-    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://static.wikia.nocookie.net/minecraft_gamepedia/images/2/2d/Plains_Banner.png'),
-    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg'),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://cdn2.unrealengine.com/fortnite-logo-1920x1080-a88a3e5e7b8f.jpg');
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario', 1, 1, 'https://images.alphacoders.com/138/thumb-1920-1383813.webp','https://images7.alphacoders.com/136/thumb-1920-1367207.jpeg'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png','https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png');
 
 /*
  Game Screenshots
@@ -81,4 +81,61 @@ UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, gs.screenshot_url
 
 INSERT INTO baskets (id, player_id)
 VALUES ('22222222-0000-1111-0000-222222222200',
-        '11111111-1111-1111-1111-111111111111')
+        '11111111-1111-1111-1111-111111111111');
+
+/*
+ Game Features
+*/
+INSERT INTO game_features (game_id, feature)
+VALUES
+    -- Super Mario
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Classic platforming'),
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Single-player gameplay'),
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Iconic characters'),
+
+    -- Zelda
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Open-world exploration'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Puzzle-solving'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Epic storyline'),
+
+    -- Minecraft
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Sandbox gameplay'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Multiplayer support'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Creative and survival modes'),
+
+    -- Among Us
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Social deduction'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Online multiplayer'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Voice chat friendly'),
+
+    -- Fortnite
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Battle royale'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Cross-platform play'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Regular live events');
+
+
+/*
+ Game Requirements
+*/
+INSERT INTO game_requirements (game_id, requirement)
+VALUES
+    -- Super Mario
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Nintendo-compatible controller'),
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', '2 GB RAM'),
+
+    -- Zelda
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', '4 GB RAM'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Dedicated GPU recommended'),
+
+    -- Minecraft
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Java Runtime Environment'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', '4 GB RAM minimum'),
+
+    -- Among Us
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Internet connection'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', '2 GB RAM'),
+
+    -- Fortnite
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Windows 10 / Console / Mobile'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', '8 GB RAM recommended'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Stable internet connection');

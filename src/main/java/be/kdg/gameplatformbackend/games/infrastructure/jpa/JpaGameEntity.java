@@ -16,7 +16,6 @@ import java.util.UUID;
 @Getter
 @AllArgsConstructor
 public class JpaGameEntity {
-
     @Id
     private UUID id;
     private String name;
@@ -33,11 +32,27 @@ public class JpaGameEntity {
     @Column(name = "screenshot_url")
     private List<String> screenshots;
 
-    protected JpaGameEntity() {}
+    @ElementCollection
+    @CollectionTable(name = "game_requirements", joinColumns = @JoinColumn(name = "game_id"))
+    @Column(name = "requirement")
+    private List<String> requirements;
+
+    @ElementCollection
+    @CollectionTable(name = "game_features", joinColumns = @JoinColumn(name = "game_id"))
+    @Column(name = "feature")
+    private List<String> features;
+
+
+    protected JpaGameEntity() {
+    }
 
     public static JpaGameEntity fromDomain(Game game) {
         List<String> screenshots = game.getScreenshots() != null ?
                 List.of(game.getScreenshots()) : new ArrayList<>();
+        List<String> requirements = game.getRequirements() != null ?
+                List.of(game.getRequirements()) : new ArrayList<>();
+        List<String> features = game.getFeatures() != null ?
+                List.of(game.getFeatures()) : new ArrayList<>();
 
         return new JpaGameEntity(
                 game.getGameId().id(),
@@ -49,13 +64,19 @@ public class JpaGameEntity {
                 game.getMaxPlayers(),
                 game.getBannerImage(),
                 game.getDisplayImage(),
-                screenshots
+                screenshots,
+                requirements,
+                features
         );
     }
 
     public Game toDomain() {
         String[] screenshotsArray = screenshots != null ?
                 screenshots.toArray(new String[0]) : new String[0];
+        String[] requirementsArray = requirements != null ?
+                requirements.toArray(new String[0]) : new String[0];
+        String[] featuresArray = features != null ?
+                features.toArray(new String[0]) : new String[0];
 
         return new Game(
                 new GameId(id),
@@ -65,8 +86,11 @@ public class JpaGameEntity {
                 url,
                 minPlayers,
                 maxPlayers,
+                bannerImage,
                 displayImage,
-                screenshotsArray
+                screenshotsArray,
+                requirementsArray,
+                featuresArray
         );
     }
 }
