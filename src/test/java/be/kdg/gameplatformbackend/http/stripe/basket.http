@@ -1,0 +1,4 @@
+@adminId=1a756c7e-a404-4b59-a07b-c291d9c58c3f
+
+### GET BASKET
+GET http://localhost:8080/api/players/{{adminId}}/basket
