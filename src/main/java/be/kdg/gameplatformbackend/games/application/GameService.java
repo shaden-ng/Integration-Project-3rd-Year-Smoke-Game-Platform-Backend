@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -26,7 +27,9 @@ public class GameService {
     public Game registerGame(GameId gameId, String name, String description, BigDecimal price,
                              String gameServiceUrl, int minPlayers, int maxPlayers, String displayImage, String bannerImage,
                              String[] screenshots,
-                             String[] requirements, String[] features) {
+                             String[] requirements, String[] features,
+                             String developer,
+                             LocalDateTime releaseDate) {
 
         logger.info("Registering game {} with ID: {}", name, gameId);
 
@@ -36,7 +39,8 @@ public class GameService {
 
         Game game = new Game(gameId, name, description, price, gameServiceUrl,
                 minPlayers, maxPlayers, displayImage, bannerImage, screenshots,
-                requirements, features);
+                requirements, features,
+                developer, releaseDate);
 
         gameRepository.addGame(game);
         logger.info("Game registered successfully: {}", name);

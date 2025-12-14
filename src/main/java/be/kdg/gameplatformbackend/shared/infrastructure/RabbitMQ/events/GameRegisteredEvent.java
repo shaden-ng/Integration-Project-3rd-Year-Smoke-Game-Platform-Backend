@@ -18,10 +18,11 @@ public record GameRegisteredEvent(
     String displayImage,
     String[] screenshots,
     String[] requirements,
-    String[] features
+    String[] features,
+    String developer,
+    LocalDateTime releaseDate
 
 ) implements GameEvent {
-
     @Override
     public GameEventType eventType() {
         return GameEventType.GAME_REGISTERED;

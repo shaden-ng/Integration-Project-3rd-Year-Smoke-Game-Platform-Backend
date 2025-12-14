@@ -141,7 +141,7 @@ class StripeServiceUnitTest {
 
 
     @Test
-    void shouldFail_WhenStripeApiThrowsException() throws Exception {
+    void shouldFail_WhenStripeApiThrowsException() {
         var basketId = new BasketId(UUID.randomUUID());
         List<GamePurchaseItemRequest> order = List.of(
                 new GamePurchaseItemRequest(
@@ -161,7 +161,7 @@ class StripeServiceUnitTest {
 
             assertNotNull(exception.getCause());
             assertTrue(exception.getMessage().contains("Stripe session creation failed"));
-            assertTrue(exception.getCause() instanceof InvalidRequestException);
+            assertInstanceOf(InvalidRequestException.class, exception.getCause());
         }
     }
 
@@ -169,8 +169,10 @@ class StripeServiceUnitTest {
     void shouldCreateSession_WhenRequestMatchesBasket() {
         var basketId = new BasketId(UUID.randomUUID());
         UUID playerId = UUID.randomUUID();
-        
+
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         GameDto game = new GameDto(
                 UUID.randomUUID(),
                 "Test Game",
@@ -180,7 +182,10 @@ class StripeServiceUnitTest {
                 1,
                 4,
                 "",
-                screenshots
+                "",
+                screenshots,requirements,features,
+                "",
+                LocalDateTime.now()
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
@@ -220,6 +225,8 @@ class StripeServiceUnitTest {
         var basketId = new BasketId(UUID.randomUUID());
         UUID playerId = UUID.randomUUID();
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         GameDto game = new GameDto(
                 UUID.randomUUID(),
                 "Test Game",
@@ -229,7 +236,10 @@ class StripeServiceUnitTest {
                 1,
                 4,
                 "",
-                screenshots
+                "",
+                screenshots,requirements,features,
+                "",
+                LocalDateTime.now()
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
@@ -252,7 +262,7 @@ class StripeServiceUnitTest {
     }
 
     @Test
-    void shouldProcessCheckoutSessionCompletedEvent() throws Exception {
+    void shouldProcessCheckoutSessionCompletedEvent() {
         // Arrange
         UUID basketId = UUID.randomUUID();
         String payload = "{}";

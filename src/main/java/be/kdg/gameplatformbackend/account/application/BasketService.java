@@ -64,7 +64,9 @@ public class BasketService {
                         info.displayImage(),
                         info.screenshots(),
                         info.requirements(),
-                        info.features()
+                        info.features(),
+                        info.developer(),
+                        info.releaseDate()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(
@@ -89,7 +91,9 @@ public class BasketService {
                         info.displayImage(),
                         info.screenshots(),
                         info.requirements(),
-                        info.features()
+                        info.features(),
+                        info.developer(),
+                        info.releaseDate()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(
@@ -106,9 +110,9 @@ public class BasketService {
 
         basketRepository.save(basket);
         for (DomainEvent event : events) {
-            if (event instanceof BasketCheckedOut checkoutEvent) {
-                checkoutEvent.purchasedGames().forEach(gameId ->
-                        libraryItemService.addGameToLibrary(checkoutEvent.playerId(), gameId)
+            if (event instanceof BasketCheckedOut(PlayerId playerId, List<GameId> purchasedGames)) {
+                purchasedGames.forEach(gameId ->
+                        libraryItemService.addGameToLibrary(playerId, gameId)
                 );
             }
         }

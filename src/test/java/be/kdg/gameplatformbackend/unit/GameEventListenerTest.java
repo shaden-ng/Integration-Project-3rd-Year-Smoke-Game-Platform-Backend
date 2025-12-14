@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -43,7 +42,7 @@ class GameEventListenerTest {
         GameRegisteredEvent event = new GameRegisteredEvent(
                 UUID.randomUUID(),
                 LocalDateTime.now(),
-                UUID.randomUUID(),
+                gameId,
                 "Tic-Tac-Toe",
                 "Classic Tic-Tac-Toe game",
                 BigDecimal.ZERO,
@@ -54,7 +53,9 @@ class GameEventListenerTest {
                 "tic-tac-toe-image-random",
                 new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
                 new String[]{"req1", "req2", "req3"},
-                new String[]{"x", "x", "x"}
+                new String[]{"x", "x", "x"},
+                "TestTeam",
+                LocalDateTime.now()
         );
 
         // When
@@ -71,9 +72,11 @@ class GameEventListenerTest {
                 eq(2),
                 eq("tic-tac-toe-banner-image-random"),
                 eq("tic-tac-toe-image-random"),
-                eq(new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin2"}),
+                eq(new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"}),
                 eq(new String[]{"req1", "req2", "req3"}),
-                eq(new String[]{"x", "x", "x"})
+                eq(new String[]{"x", "x", "x"}),
+                eq("TestTeam"),
+                any(LocalDateTime.class)
         );
     }
 
@@ -94,16 +97,18 @@ class GameEventListenerTest {
                 "tic-tac-toe-image-random",
                 new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
                 new String[]{"req1", "req2", "req3"},
-                new String[]{"x", "x", "x"}
+                new String[]{"x", "x", "x"},
+                "TestTeam",
+                LocalDateTime.now()
         );
 
         doThrow(new RuntimeException("Database error"))
-                .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any());
+                .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
 
         // Then
         gameEventListener.handleGameRegistered(event);
 
         // And
-        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any());
+        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
     }
 }

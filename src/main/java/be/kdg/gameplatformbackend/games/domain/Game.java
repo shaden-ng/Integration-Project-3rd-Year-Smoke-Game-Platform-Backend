@@ -5,6 +5,7 @@ import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @AggregateRoot
 @Getter
@@ -22,4 +23,6 @@ public class Game {
     private final String[] screenshots;
     private final String[] requirements;
     private final String[] features;
+    private final String developer;
+    private final LocalDateTime releaseDate;
 }

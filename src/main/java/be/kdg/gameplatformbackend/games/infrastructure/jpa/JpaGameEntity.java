@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -42,6 +43,9 @@ public class JpaGameEntity {
     @Column(name = "feature")
     private List<String> features;
 
+    private String developer;
+    private LocalDateTime releaseDate;
+
 
     protected JpaGameEntity() {
     }
@@ -66,7 +70,9 @@ public class JpaGameEntity {
                 game.getDisplayImage(),
                 screenshots,
                 requirements,
-                features
+                features,
+                game.getDeveloper(),
+                game.getReleaseDate()
         );
     }
 
@@ -90,7 +96,9 @@ public class JpaGameEntity {
                 displayImage,
                 screenshotsArray,
                 requirementsArray,
-                featuresArray
+                featuresArray,
+                developer,
+                releaseDate
         );
     }
 }

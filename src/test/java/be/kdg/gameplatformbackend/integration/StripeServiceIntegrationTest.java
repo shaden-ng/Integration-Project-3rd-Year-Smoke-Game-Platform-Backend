@@ -42,9 +42,11 @@ class StripeServiceIntegrationTest {
         UUID playerId = UUID.randomUUID();
         GameId gameId = new GameId(UUID.randomUUID());
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"",screenshots));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
 
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId), new HashSet<>());
         basket.addGame(gameId);
@@ -66,7 +68,7 @@ class StripeServiceIntegrationTest {
 
 
     @Test
-    void shouldFailWhenStripeApiThrowsException() throws Exception {
+    void shouldFailWhenStripeApiThrowsException() {
         //Arrange
         String invalidKey = "sk_test_invalid_key";
         String webhookSecret = "whsec_test";
@@ -93,9 +95,11 @@ class StripeServiceIntegrationTest {
 
         GameId gameId = new GameId(UUID.randomUUID());
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"",screenshots));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
 
 
         Set<GameId> gamesInBasket = new HashSet<>();
@@ -127,9 +131,11 @@ class StripeServiceIntegrationTest {
 
         GameId gameId = new GameId(UUID.randomUUID());
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"",screenshots));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
 
 
         Set<GameId> gamesInBasket = new HashSet<>();
@@ -156,9 +162,11 @@ class StripeServiceIntegrationTest {
 
         GameId gameId = new GameId(UUID.randomUUID());
         String[] screenshots = {};
+        String[] requirements = {};
+        String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"",screenshots));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
 
         Set<GameId> games = new HashSet<>();
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId),games);

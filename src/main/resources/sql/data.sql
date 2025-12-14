@@ -14,13 +14,13 @@ VALUES
 /*
  Games
 */
-INSERT INTO games (id, name, description, price, url, min_players, max_players, banner_image, display_image)
+INSERT INTO games (id, name, description, price, url, min_players, max_players, banner_image, display_image, developer, release_date)
 VALUES
-    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario', 1, 1, 'https://images.alphacoders.com/138/thumb-1920-1383813.webp','https://images7.alphacoders.com/136/thumb-1920-1367207.jpeg'),
-    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png','https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg'),
-    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg'),
-    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg'),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png');
+    ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99, 'https://example.com/mario', 1, 1, 'https://images.alphacoders.com/138/thumb-1920-1383813.webp','https://images7.alphacoders.com/136/thumb-1920-1367207.jpeg', 'Nintendo', '1985-09-13'),
+    ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png','https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg', 'Nintendo', '1986-02-21'),
+    ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
+    ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg', 'InnerSloth', '2018-06-15'),
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25');
 
 /*
  Game Screenshots

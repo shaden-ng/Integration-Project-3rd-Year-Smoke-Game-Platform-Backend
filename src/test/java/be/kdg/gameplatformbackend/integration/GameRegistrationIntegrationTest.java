@@ -66,7 +66,12 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                new String[]{"https://example.com/tictactoe-screen1.jpg"}
+                "https://example.com/tttdiplay.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"},
+                new String[]{"Requirement1"},
+                new String[]{"Feature1"},
+                "",
+                LocalDateTime.now()
         );
 
         // When
@@ -98,7 +103,12 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                new String[]{"https://example.com/tictactoe-screen1.jpg"}
+                "https://example.com/tttdiplay.jpg",
+                new String[]{"https://example.com/tictactoe-screen1.jpg"},
+                new String[]{"Requirement1"},
+                new String[]{"Feature1"},
+                "",
+                LocalDateTime.now()
         );
 
         rabbitTemplate.convertAndSend(
@@ -122,8 +132,13 @@ class GameRegistrationIntegrationTest {
                 event.price(),
                 event.minPlayers(),
                 event.maxPlayers(),
+                event.bannerImage(),
                 event.displayImage(),
-                event.screenshots()
+                event.screenshots(),
+                event.requirements(),
+                event.features(),
+                event.developer(),
+                event.releaseDate()
         );
 
         when(gameApi.getGameInfo(new GameId(gameId)))
@@ -142,8 +157,6 @@ class GameRegistrationIntegrationTest {
                 .uri("/api/players/{playerId}/library/games/{gameId}", playerId, gameId)
                 .exchange()
                 .expectStatus().isCreated();
-
-
     }
 
 

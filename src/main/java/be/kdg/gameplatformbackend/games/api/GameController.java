@@ -35,7 +35,9 @@ public class GameController {
                 request.displayImage(),
                 request.screenshots(),
                 request.requirements(),
-                request.features()
+                request.features(),
+                request.developer(),
+                request.releaseDate()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.from(game));

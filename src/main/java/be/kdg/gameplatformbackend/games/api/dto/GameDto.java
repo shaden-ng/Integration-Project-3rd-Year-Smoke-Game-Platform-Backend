@@ -3,6 +3,7 @@ package be.kdg.gameplatformbackend.games.api.dto;
 import be.kdg.gameplatformbackend.games.domain.Game;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 
@@ -18,7 +19,9 @@ public record GameDto(
     String displayImage,
     String[] screenshots,
     String[] requirements,
-    String[] features
+    String[] features,
+    String developer,
+    LocalDateTime releaseDate
 ) {
     public static GameDto from(Game game) {
         return new GameDto(
@@ -33,7 +36,9 @@ public record GameDto(
                 game.getDisplayImage(),
                 game.getScreenshots(),
                 game.getRequirements(),
-                game.getFeatures()
+                game.getFeatures(),
+                game.getDeveloper(),
+                game.getReleaseDate()
         );
     }
 }

@@ -51,7 +51,9 @@ public class GameEventListener {
                     event.displayImage(),
                     event.screenshots(),
                     event.requirements(),
-                    event.features()
+                    event.features(),
+                    event.developer(),
+                    event.releaseDate()
             );
             logger.info("Successfully registered game: {}", event.gameName());
         } catch (Exception e) {
