@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.events;
 
 import be.kdg.gameplatformbackend.lobby.domain.Lobby;
+import be.kdg.gameplatformbackend.lobby.domain.LobbyPlayer;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.StartGameRequestEvent;
 import org.slf4j.Logger;
@@ -20,11 +21,14 @@ public class LobbyEventPublisher {
 
     public void publishStartGameRequest(Lobby lobby) {
         StartGameRequestEvent event = new StartGameRequestEvent(
-            lobby.getId().id(),
-            lobby.getGameId().id(),
-            lobby.getPlayers().stream()
-                .map(p -> p.getPlayerId().id())
-                .toList()
+                lobby.getId().id(),
+                lobby.getGameId().id(),
+                lobby.getPlayers().stream()
+                        .map(LobbyPlayer::getUserName)
+                        .toList(),
+                lobby.getPlayers().stream()
+                        .map(p -> p.getPlayerId().id())
+                        .toList()
         );
 
         logger.info("Publishing StartGameRequest for lobbyID {} with gameID {} and {} players",
