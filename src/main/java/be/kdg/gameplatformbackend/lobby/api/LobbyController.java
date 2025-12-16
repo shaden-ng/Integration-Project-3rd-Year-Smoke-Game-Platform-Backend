@@ -183,4 +183,26 @@ public class LobbyController {
     }
 
 
+    @GetMapping("/player/active")
+    public ResponseEntity<LobbyResponse> getPlayerInProgressLobby(
+            @RequestHeader("X-Player-Id") UUID playerId) {
+
+        PlayerId pId = new PlayerId(playerId);
+
+        return lobbyService.getPlayerInProgressLobby(pId)
+                .map(lobby -> ResponseEntity.ok(LobbyResponse.mapToResponse(lobby)))
+                .orElse(ResponseEntity.ok().build());
+    }
+
+    @PostMapping("/{lobbyId}/abandon")
+    public ResponseEntity<Void> abandonMatch(
+            @PathVariable UUID lobbyId,
+            @RequestHeader("X-Player-Id") UUID playerId) {
+
+        LobbyId lId = new LobbyId(lobbyId);
+        PlayerId pId = new PlayerId(playerId);
+
+        lobbyService.abandonMatch(lId, pId);
+        return ResponseEntity.noContent().build();
+    }
 }

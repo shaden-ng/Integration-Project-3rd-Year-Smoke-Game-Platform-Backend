@@ -2,15 +2,19 @@ package be.kdg.gameplatformbackend.lobby.application;
 
 import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -18,15 +22,19 @@ import java.util.UUID;
 public class LobbyService {
 
     private final LobbyRepository lobbyRepository;
+    private final MatchService matchService;
     private final PlayerApi playerApi;
     private final GameApi gameApi;
     private final LobbyEventPublisher lobbyEventPublisher;
 
-    public LobbyService(LobbyRepository lobbyRepository,
+    private static final Logger logger = LoggerFactory.getLogger(GameEventListener.class);
+
+    public LobbyService(LobbyRepository lobbyRepository, MatchService matchService,
                         PlayerApi playerApi,
                         GameApi gameApi,
                         LobbyEventPublisher lobbyEventPublisher) {
         this.lobbyRepository = lobbyRepository;
+        this.matchService = matchService;
         this.playerApi = playerApi;
         this.gameApi = gameApi;
         this.lobbyEventPublisher = lobbyEventPublisher;
@@ -82,8 +90,15 @@ public class LobbyService {
             return lobby;
         }
 
-        return lobbyRepository.saveLobby(lobby);
-    }
+
+        if (lobby.isPlayerHost(playerId)) {
+            LobbyPlayer newHost = lobby.getPlayers().getFirst();
+            lobby.changeHost(newHost.getPlayerId());
+        }
+
+            return lobbyRepository.saveLobby(lobby);
+        }
+
 
     public Lobby setPlayerReady(LobbyId lobbyId, PlayerId playerId, boolean ready) {
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
@@ -163,6 +178,14 @@ public class LobbyService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public Optional<Lobby> getPlayerInProgressLobby(PlayerId playerId) {
+        return lobbyRepository.findByState(LobbyState.IN_PROGRESS).stream()
+                .filter(lobby -> lobby.getPlayers().stream()
+                        .anyMatch(p -> p.getPlayerId().equals(playerId)))
+                .findFirst();
+    }
+
     public void closeLobby(LobbyId lobbyId, PlayerId playerId) {
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
@@ -183,5 +206,44 @@ public class LobbyService {
         lobbyRepository.saveLobby(lobby);
 
         lobbyRepository.deleteLobby(lobbyId);
+    }
+
+
+    @Transactional
+    public void abandonMatch(LobbyId lobbyId, PlayerId playerId) {
+        Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
+                .orElseGet(() -> {
+                    logger.info("Lobby {} not found when player {} tried to leave", lobbyId, playerId);
+                    return null;
+                });
+
+        if (lobby == null) {
+            return;
+        }
+
+        boolean isHost = lobby.isPlayerHost(playerId);
+
+        lobby.removePlayer(playerId);
+
+        if (lobby.getState() == LobbyState.IN_PROGRESS) {
+            lobby.cancelGame();
+
+            try {
+                matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
+                    if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                        matchService.cancelMatch(match.getId());
+                    }
+                });
+            } catch (Exception e) {
+                logger.error("Could not cancel match {}: {}", lobbyId, e.getMessage(), e);
+            }
+
+            if (lobby.getPlayers().isEmpty() || isHost) {
+                lobbyRepository.deleteLobby(lobbyId);
+                logger.info("Lobby was {} deleted after player {} left", lobbyId, playerId);
+            } else {
+                lobbyRepository.saveLobby(lobby);
+            }
+        }
     }
 }
