@@ -16,7 +16,7 @@ public class Lobby {
     private final LobbyId id;
     private final GameId gameId;
     private LobbyState state;
-    private final PlayerId host;
+    private PlayerId host;
     private final List<LobbyPlayer> players;
     private final LocalDateTime createdAt;
 
@@ -91,5 +91,12 @@ public class Lobby {
             throw new IllegalArgumentException("Cannot cancel a finished game");
         }
         this.state = LobbyState.CANCELLED;
+    }
+
+    public void changeHost(PlayerId newHostId) {
+        if (players.stream().noneMatch(p -> p.getPlayerId().equals(newHostId))) {
+            throw new IllegalArgumentException("The new host must be a player in the lobby!");
+        }
+        this.host = newHostId;
     }
 }

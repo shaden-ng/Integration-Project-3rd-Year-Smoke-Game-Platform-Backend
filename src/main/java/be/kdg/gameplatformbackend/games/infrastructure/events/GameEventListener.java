@@ -6,6 +6,7 @@ import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
 import be.kdg.gameplatformbackend.lobby.application.MatchService;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
+import be.kdg.gameplatformbackend.lobby.domain.Match;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.*;
 import org.slf4j.Logger;
@@ -100,8 +101,14 @@ public class GameEventListener {
 
 
         try {
+
+            Match match = matchService.getMatchByLobbyId(new LobbyId(event.lobbyId()))
+                    .orElseThrow(() -> new IllegalArgumentException("No match found for lobby: " + event.lobbyId()));
+            matchService.finishMatch(match.getId());
+
             lobbyService.closeLobbyAfterGame(new LobbyId(event.lobbyId()));
             logger.info("Successfully closed lobby {} after game finished!", event.lobbyId());
+
         } catch (Exception e) {
             logger.error("Failed to close lobby with ID {{}}: {}", event.lobbyId(), e.getMessage(), e);
         }

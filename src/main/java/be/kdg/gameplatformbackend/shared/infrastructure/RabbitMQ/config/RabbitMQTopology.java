@@ -39,7 +39,6 @@ public class RabbitMQTopology {
         return QueueBuilder.durable(GAME_FINISHED_QUEUE).build();
     }
 
-    // BINDINGS - Connect queues to routing keys
     @Bean
     Binding bindGameRegistration(Queue gameRegistrationQueue, TopicExchange exchange) {
         return BindingBuilder.bind(gameRegistrationQueue)
