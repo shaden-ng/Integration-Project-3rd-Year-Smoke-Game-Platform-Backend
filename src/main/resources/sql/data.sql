@@ -8,6 +8,7 @@ VALUES
     ('22222222-2222-2222-2222-222222222222', 'AliceP', 'alice@example.com', 'alicepass', 'alice.png', 200),
     ('33333333-3333-3333-3333-333333333333', 'BobB', 'bob@example.com', 'bobpass', 'bob.png', 50),
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
+    ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
     ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'test.png', 1000);
 
 
@@ -63,7 +64,20 @@ UNION ALL SELECT '88444444-0000-1111-0000-444444444488'::uuid,
                  '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
---
+-- vonak user gets reversi
+UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
+                 '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+
+-- test user gets reversi
+UNION ALL SELECT '88444444-0000-0000-0011-444444888888'::uuid,
+                 '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+
 UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
 UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
 
@@ -98,7 +112,6 @@ UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, gs.screenshot_url
 UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
 --test_user--
 UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid;
-
 
 INSERT INTO baskets (id, player_id)
 VALUES ('22222222-0000-1111-0000-222222222200',
