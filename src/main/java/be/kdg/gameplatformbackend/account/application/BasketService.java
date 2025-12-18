@@ -16,9 +16,7 @@ import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundExceptio
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -56,12 +54,20 @@ public class BasketService {
     }
 
     public BasketDto getBasketFromPlayer(PlayerId playerId) {
-        Basket basket = basketRepository.findByPlayerId(playerId)
-                .orElseGet(() -> new Basket(
-                        new BasketId(UUID.randomUUID()),
-                        playerId,
-                        Set.of()
-                ));
+        Optional<Basket> optionalBasket = basketRepository.findByPlayerId(playerId);
+
+        Basket basket;
+        if (optionalBasket.isPresent()) {
+            basket = optionalBasket.get();
+        } else {
+            basket = new Basket(
+                    new BasketId(UUID.randomUUID()),
+                    playerId,
+                    new HashSet<>()
+            );
+            basketRepository.save(basket);
+        }
+
 
         Set<GameDto> gameDtos = basket.getGameIds().stream()
                 .map(gameApi::getGameInfo)
