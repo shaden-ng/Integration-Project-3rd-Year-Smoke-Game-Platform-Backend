@@ -30,7 +30,7 @@ test-job:
   stage: test
   image: $GRADLE_IMAGE_NAME
   services:
-    - name: docker:24-dind
+    - name: docker:27-dind
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
@@ -50,6 +50,7 @@ package-job:
   image: $GRADLE_IMAGE_NAME
   services:
     - name: docker:23.0.6-dind
+      command: [ "--image-store=overlay2" ]
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
