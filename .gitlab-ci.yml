@@ -53,10 +53,9 @@ package-job:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
-    DOCKER_API_VERSION: "1.43"
   script:
     - chmod +x gradlew
-    - ./gradlew bootBuildImage --imageName $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
+    - ./gradlew bootBuildImage --imageName $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG --pullPolicy=never
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG
   rules:
