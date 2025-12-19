@@ -49,7 +49,8 @@ package-job:
   stage: package
   image: $GRADLE_IMAGE_NAME
   services:
-    - docker:24-dind
+    - name: docker:24-dind
+      command: [ "--image-store=overlay2" ]
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
