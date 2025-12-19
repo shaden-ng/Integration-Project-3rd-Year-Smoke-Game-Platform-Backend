@@ -2,24 +2,21 @@
 ## you need to get stripe CLI for this on your computer to do stripe commands
 ## for now I am using webhooks on the LOCAL url of our app but will have to be configured differnetly
 ## when app is deployed (problemen voor later)
-
-@token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3NjU3MzkwMjEsImlhdCI6MTc2NTczODcyMSwiYXV0aF90aW1lIjoxNzY1NzM3NzYzLCJqdGkiOiJvbnJ0YWM6NTQzOTQxZTgtY2RjZS1mNjI3LTVjZjYtNzIyNTY4MWQyMzA0IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIxYTc1NmM3ZS1hNDA0LTRiNTktYTA3Yi1jMjkxZDljNThjM2YiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJzbW9rZSIsInNpZCI6IjEyNTczNTg5LWVhZWEtNDE3OC1iOTM4LTYzYjNjMGI4ZTg3OCIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo1MTczIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLXNtb2tlIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6ImFkbWluIGFkbWluIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJnaXZlbl9uYW1lIjoiYWRtaW4iLCJmYW1pbHlfbmFtZSI6ImFkbWluIiwiZW1haWwiOiJhZG1pbkBrZGcuYmUifQ.HyKm8L4zDjZdK8Nm_IH0-i6wB2uSvm99JIWtus_TewTEF7lMHVl6-6TNqt563psqEQRKRrTXupTsf7jm-3LkEu1c1BXaXIjn4FoVjuWOA-mrcKwYFNfraqWng9lZBTQSbkaJ1XbkyyLlXU-rcKZTpWCSmCFnLD-oTk1TfeUwzTQS1f0RM5RgvTWA7WXpzS9BrPz1ecbWbNVd9jJMUEkl9zK8uKchkAVdIkEkDDJn_XP-tmgr-CUYZxHH3hWtQIPmU73GxbZp8aSki5nwb3d7PLdJwtMCz9YfaIHJiJvhUPd3oLNMCHGUbf7nz-dyptFs7Sk7VvU5jES6LMQrJ3_iCw
+@adminId=1a756c7e-a404-4b59-a07b-c291d9c58c3f
+@gameId=cccc3333-3333-3333-3333-cccccccccccc
+@token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3NjYxMzYzMTQsImlhdCI6MTc2NjEzNjAxNCwiYXV0aF90aW1lIjoxNzY2MTMyMzQ0LCJqdGkiOiJvbnJ0YWM6ODcxM2U4ZDYtYzVmMC0xZjc2LWEzZTYtOGIzNmQyNjFhODg0IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIxYTc1NmM3ZS1hNDA0LTRiNTktYTA3Yi1jMjkxZDljNThjM2YiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJzbW9rZSIsInNpZCI6IjMwMGM1YTA0LTRmZDEtNGJmMi1iMzM0LTMzNWYzOTU1MjFkNyIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo1MTczIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLXNtb2tlIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6ImFkbWluIGFkbWluIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJnaXZlbl9uYW1lIjoiYWRtaW4iLCJmYW1pbHlfbmFtZSI6ImFkbWluIiwiZW1haWwiOiJhZG1pbkBrZGcuYmUifQ.g9LlqKo2VTBpOoFO0GjJz_BuNU8Fi-JWHdn4pw3wjJDnbKrozQBUeV7Z1rnEZZo3_XXwSZzn2tV1Le5dk7sdsMBdC2_cCUzCn_-bhBZQDqLmbYvWM6H06A4bKWw_ugLcO0zQCqxs6CSP0pe62k8ysW1uun4jZkBuhk-gAt6q2NngDhPaVWpRf0N9H9Jea5s-1oj8ed1cxwziB4AmIu0mvnqoRADrMl-J04INRbdqitTonkU9z0xnXrMf_Lg8cWiynNdYEbPYpmUOwuO9Rh5OIxBNgTwvhiQni70bmxCp6YDr6TTJ3w8lIvkG9J7S85A9pXwsurdRPavmrzCdfmNPsg
 
 
 ### ADD GAME TO BASKET
-POST http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
+POST http://localhost:8080/api/players/{{adminId}}/basket/{{gameId}}
 Authorization: Bearer {{token}}
 
 ### DELETE GAME FROM BASKET
-DELETE http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/cccc3333-3333-3333-3333-cccccccccccc
-Authorization: Bearer {{token}}
-
-### ADD A GAME TO BASKET THAT PLAYER ALREADY OWNS (should fail)
-POST http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+DELETE http://localhost:8080/api/players/{{adminId}}/basket/{{gameId}}
 Authorization: Bearer {{token}}
 
 ### GET BASKET
-GET http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/basket
+GET http://localhost:8080/api/players/{{adminId}}/basket
 
 
 ### CHECKOUT INVALID BASKET: fake price attempt (should fail)
@@ -40,13 +37,18 @@ Authorization: Bearer {{token}}
 }
 
 
+### GET BASKET
+GET http://localhost:8080/api/players/{{adminId}}/basket
+
+##note: pak de id uit de GET en zet dit helemaal achter deze url bij de post:
+
 ### CHECKOUT BASKET WITH CORRECT DATA
-POST http://localhost:8080/stripe/checkout/22222222-0000-1111-0000-222222222200
+POST http://localhost:8080/stripe/checkout/752503bb-408e-449b-9c41-a348286036d6
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "playerId": "11111111-1111-1111-1111-111111111111",
+  "playerId": "1a756c7e-a404-4b59-a07b-c291d9c58c3f",
   "items": [
     {
       "gameId": "cccc3333-3333-3333-3333-cccccccccccc",
@@ -54,5 +56,5 @@ Authorization: Bearer {{token}}
       "price": 19.99
     }
   ],
-  "purchaseTime": "2025-11-30T12:00:00"
+  "purchaseTime": "2025-12-30T12:00:00"
 }

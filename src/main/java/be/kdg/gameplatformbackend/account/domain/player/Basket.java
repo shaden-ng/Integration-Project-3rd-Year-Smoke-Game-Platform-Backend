@@ -2,10 +2,8 @@ package be.kdg.gameplatformbackend.account.domain.player;
 
 import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
 import be.kdg.gameplatformbackend.account.events.DomainEvent;
-import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;

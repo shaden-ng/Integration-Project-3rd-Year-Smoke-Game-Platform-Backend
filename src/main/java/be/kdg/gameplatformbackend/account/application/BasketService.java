@@ -40,7 +40,7 @@ public class BasketService {
         Basket basket = basketRepository.findByPlayerId(playerId).orElseGet(() -> new Basket(
                 new BasketId(UUID.randomUUID()),
                 playerId,
-                Set.of()
+                new HashSet<>()
         ));
 
         basket.addGame(gameId);
@@ -127,10 +127,12 @@ public class BasketService {
 
     public void checkout(BasketId basketId) {
         Basket basket = basketRepository.findById(basketId).orElseThrow(() -> new NotFoundException("Could not find basket with id: "+basketId.id()));
-
+        if (basket.getGameIds().isEmpty()) {
+            return;
+        }
         List<DomainEvent> events = basket.checkout();
-
         basketRepository.save(basket);
+
         for (DomainEvent event : events) {
             if (event instanceof BasketCheckedOut(PlayerId playerId, List<GameId> purchasedGames)) {
                 purchasedGames.forEach(gameId ->

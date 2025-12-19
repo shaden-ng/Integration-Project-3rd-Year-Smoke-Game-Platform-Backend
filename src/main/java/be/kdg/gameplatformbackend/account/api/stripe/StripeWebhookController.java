@@ -18,12 +18,12 @@ public class StripeWebhookController {
 
     @PostMapping
     public ResponseEntity<String> handleStripeEvent(@RequestBody String payload,
-                                                    @RequestHeader("stripe-signature") String sigHeader){
+                                                    @RequestHeader("stripe-signature") String sigHeader) {
         try {
-            stripeService.handleWebhook(payload,sigHeader);
+            stripeService.handleWebhook(payload, sigHeader);
             return ResponseEntity.ok("Received");
 
-        } catch (Exception e){
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
