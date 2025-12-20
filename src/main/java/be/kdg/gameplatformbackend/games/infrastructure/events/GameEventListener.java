@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.games.infrastructure.events;
 
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
 import be.kdg.gameplatformbackend.lobby.application.MatchService;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyId;

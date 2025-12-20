@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.player;
 
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.player.jpa.*;
 import org.springframework.stereotype.Repository;
 

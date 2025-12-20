@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.unit;
 
 import be.kdg.gameplatformbackend.games.application.GameService;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
 import be.kdg.gameplatformbackend.lobby.application.MatchService;

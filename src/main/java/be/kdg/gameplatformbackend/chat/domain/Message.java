@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.chat.domain;
 
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import jakarta.persistence.EmbeddedId;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
@@ -31,6 +31,7 @@ public class Message {
         this.systemMessage = false;
     }
 
+    // for system messages
     public Message(final MessageId id, final ChatRoomId chatRoomId, final PlayerId senderId,
                    String senderUsername, String content, LocalDateTime timestamp, boolean systemMessage) {
         this.id = id;
