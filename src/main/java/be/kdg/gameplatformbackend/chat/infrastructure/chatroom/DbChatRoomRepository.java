@@ -1,11 +1,13 @@
 package be.kdg.gameplatformbackend.chat.infrastructure.chatroom;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.chat.domain.*;
 import be.kdg.gameplatformbackend.chat.infrastructure.chatroom.jpa.JpaChatRoomEntity;
 import be.kdg.gameplatformbackend.chat.infrastructure.chatroom.jpa.JpaChatRoomRepository;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -46,4 +48,12 @@ public class DbChatRoomRepository implements ChatRoomRepository {
     public void deleteById(ChatRoomId id) {
         jpaRepository.deleteById(id.id());
     }
+
+    @Override
+    public List<ChatRoom> findByTypeAndParticipant(ChatRoomType type, PlayerId playerId) {
+        return jpaRepository.findByTypeAndParticipant(type,playerId).stream()
+                .map(JpaChatRoomEntity::toDomain)
+                .toList();
+    }
+
 }

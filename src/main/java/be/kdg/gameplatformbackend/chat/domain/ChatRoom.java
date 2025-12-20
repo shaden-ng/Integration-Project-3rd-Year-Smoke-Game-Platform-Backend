@@ -9,6 +9,7 @@ import org.springframework.util.Assert;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -104,6 +105,10 @@ public class ChatRoom {
 
     public void close() {
         this.closedAt = LocalDateTime.now();
+    }
+
+    public List<PlayerId> getParticipantIds() {
+        return Collections.unmodifiableList(participantIds);
     }
 
 }

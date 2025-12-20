@@ -23,8 +23,6 @@ public class JpaChatRoomEntity {
     @Enumerated(value = EnumType.STRING)
     @Column(nullable = false)
     private ChatRoomType type;
-
-    @Column(nullable = false)
     private UUID lobbyId;
 
     private UUID conversationId;
@@ -44,10 +42,11 @@ public class JpaChatRoomEntity {
         JpaChatRoomEntity entity = new JpaChatRoomEntity();
         entity.id = chatRoom.getId().id();
         entity.type = chatRoom.getType();
+        entity.lobbyId = chatRoom.getLobbyId() != null ? chatRoom.getLobbyId().id() : null;
         entity.participantIds = chatRoom.getParticipantIds().stream()
                 .map(PlayerId::id)
                 .toList();
-        entity.conversationId = chatRoom.getConversationId().id();
+        entity.conversationId = chatRoom.getConversationId() != null ? chatRoom.getConversationId().id() : null;
         entity.createdAt = chatRoom.getCreatedAt();
         entity.closedAt = chatRoom.getClosedAt();
         return entity;
@@ -61,8 +60,8 @@ public class JpaChatRoomEntity {
         return new ChatRoom(
                 new ChatRoomId(id),
                 type,
-                new LobbyId(lobbyId),
-                new ConversationId(conversationId),
+                lobbyId != null ? new LobbyId(lobbyId) : null,
+                conversationId != null ? new ConversationId(conversationId) : null,
                 playerIds,
                 createdAt,
                 closedAt
