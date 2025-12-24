@@ -28,7 +28,7 @@ compile-job:
 
 test-job:
   stage: test
-  image: docker:24
+  image: $GRADLE_IMAGE_NAME
   services:
     - name: docker:24-dind
   variables:
@@ -47,7 +47,7 @@ test-job:
 
 package-job:
   stage: package
-  image: $GRADLE_IMAGE_NAME
+  image: docker:24
   services:
     - name: docker:24-dind
   variables:
