@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.account.api;
 
 import be.kdg.gameplatformbackend.account.api.dtos.BasketDto;
 import be.kdg.gameplatformbackend.account.application.BasketService;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
