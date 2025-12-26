@@ -8,4 +8,6 @@ public interface FriendshipRepository {
     boolean existsBetween(PlayerId senderId, PlayerId receiverId);
 
     void addFriendship(Friendship friendship);
+
+    Friendship getFriendship(PlayerId senderPlayerId, PlayerId receiverPlayerId);
 }

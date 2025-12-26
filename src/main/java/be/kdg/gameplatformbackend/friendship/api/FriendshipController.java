@@ -3,7 +3,6 @@ package be.kdg.gameplatformbackend.friendship.api;
 import be.kdg.gameplatformbackend.friendship.api.dto.FriendshipDto;
 import be.kdg.gameplatformbackend.friendship.application.FriendshipService;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
-import lombok.Getter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,5 +24,12 @@ public class FriendshipController {
         return ResponseEntity.status(HttpStatus.CREATED).body(FriendshipDto.fromDomain(friendship));
     }
 
-
+    @GetMapping("{senderId}/{receiverId}")
+    public ResponseEntity<FriendshipDto> getFriendship(@PathVariable UUID senderId, @PathVariable UUID receiverId) {
+        return ResponseEntity.ok(
+                FriendshipDto.fromDomain(
+                        friendshipService.getFriendship(senderId, receiverId)
+                )
+        );
+    }
 }

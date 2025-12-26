@@ -35,4 +35,10 @@ public class FriendshipService {
         dbFriendshipRepository.addFriendship(friendship);
         return friendship;
     }
+
+    public Friendship getFriendship(UUID senderId, UUID senderId1) {
+        PlayerId senderPlayerId = new PlayerId(senderId);
+        PlayerId receiverPlayerId = new PlayerId(senderId1);
+        return dbFriendshipRepository.getFriendship(senderPlayerId, receiverPlayerId);
+    }
 }

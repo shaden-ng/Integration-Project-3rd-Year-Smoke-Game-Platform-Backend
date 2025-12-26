@@ -4,12 +4,9 @@ import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipStatus;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jmolecules.ddd.annotation.Entity;
 import java.util.UUID;
 
 @Entity
@@ -17,6 +14,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Getter
 public class JpaFriendshipEntity {
+    @Id
     private UUID id;
     private UUID sender;
     private UUID receiver;
