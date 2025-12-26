@@ -24,7 +24,7 @@ public class FriendshipService {
         PlayerId receiverPlayerId = new PlayerId(receiverId);
 
         if (dbFriendshipRepository.existsBetween(senderPlayerId, receiverPlayerId)) {
-            throw new FriendRequestException("Already pending requests");
+            throw new FriendRequestException("Already have pending request");
         }
 
         Friendship friendship = new Friendship(
@@ -36,9 +36,9 @@ public class FriendshipService {
         return friendship;
     }
 
-    public Friendship getFriendship(UUID senderId, UUID senderId1) {
+    public Friendship getFriendship(UUID senderId, UUID receiverId) {
         PlayerId senderPlayerId = new PlayerId(senderId);
-        PlayerId receiverPlayerId = new PlayerId(senderId1);
-        return dbFriendshipRepository.getFriendship(senderPlayerId, receiverPlayerId);
+        PlayerId receiverPlayerId = new PlayerId(receiverId);
+        return dbFriendshipRepository.getFriendship(senderPlayerId, receiverPlayerId).orElseThrow(() -> new FriendRequestException("Friend request not found between " + senderId + " and " + receiverId));
     }
 }

@@ -7,6 +7,8 @@ import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipEnt
 import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public class DbFriendshipRepository implements FriendshipRepository {
     private final JpaFriendshipRepository jpaFriendshipRepository;
@@ -18,11 +20,9 @@ public class DbFriendshipRepository implements FriendshipRepository {
     @Override
     public boolean existsBetween(PlayerId senderId, PlayerId receiverId) {
         return jpaFriendshipRepository
-                .existsBySenderAndReceiverOrSenderAndReceiver(
+                .existsFriendship(
                         senderId.id(),
-                        receiverId.id(),
-                        receiverId.id(),
-                        senderId.id()
+                        receiverId.id()
                 );
     }
 
@@ -33,7 +33,7 @@ public class DbFriendshipRepository implements FriendshipRepository {
     }
 
     @Override
-    public Friendship getFriendship(PlayerId senderId, PlayerId receiverId) {
-        return jpaFriendshipRepository.getBySenderAndReceiverOrSenderAndReceiver(senderId.id(), receiverId.id(), receiverId.id(), senderId.id());
+    public Optional<Friendship> getFriendship(PlayerId senderId, PlayerId receiverId) {
+        return jpaFriendshipRepository.findFriendship(senderId.id(), receiverId.id()).map(JpaFriendshipEntity::toDomain);
     }
 }
