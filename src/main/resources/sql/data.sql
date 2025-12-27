@@ -173,3 +173,35 @@ VALUES
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Windows 10 / Console / Mobile'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', '8 GB RAM recommended'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Stable internet connection');
+
+/*
+ Achievements
+*/
+INSERT INTO achievements (id, name, description, icon_url, points_reward)
+VALUES
+    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'First Steps', 'Play your first game', 'https://example.com/icons/first-steps.png', 10),
+    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'Game Collector', 'Own 5 games in your library', 'https://example.com/icons/collector.png', 25),
+    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'Victory!', 'Win your first match', 'https://example.com/icons/victory.png', 15),
+    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'Social Butterfly', 'Join 10 different lobbies', 'https://example.com/icons/social.png', 20),
+    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'Marathon Gamer', 'Play for 10 hours total', 'https://example.com/icons/marathon.png', 50),
+    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'High Scorer', 'Reach a score of 1000 or more', 'https://example.com/icons/high-score.png', 30),
+    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'Game Master', 'Win 10 matches', 'https://example.com/icons/master.png', 100);
+
+/*
+ Player Achievements
+*/
+INSERT INTO player_achievements (id, player_id, achievement_id, unlocked_at)
+VALUES
+    -- JohnDoe achievements
+    ('bbbb0001-0001-0001-0001-bbbbbbbbbb01', '11111111-1111-1111-1111-111111111111', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-15 10:30:00'),
+    ('bbbb0002-0002-0002-0002-bbbbbbbbbb02', '11111111-1111-1111-1111-111111111111', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-20 14:15:00'),
+
+    -- AliceP achievements
+    ('bbbb0003-0003-0003-0003-bbbbbbbbbb03', '22222222-2222-2222-2222-222222222222', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-10 09:00:00'),
+    ('bbbb0004-0004-0004-0004-bbbbbbbbbb04', '22222222-2222-2222-2222-222222222222', 'aaaa0003-0003-0003-0003-aaaaaaaaa003', TIMESTAMP '2025-01-22 16:45:00'),
+    ('bbbb0005-0005-0005-0005-bbbbbbbbbb05', '22222222-2222-2222-2222-222222222222', 'aaaa0005-0005-0005-0005-aaaaaaaaa005', TIMESTAMP '2025-02-01 11:20:00'),
+
+    -- Admin achievements
+    ('bbbb0006-0006-0006-0006-bbbbbbbbbb06', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-05 08:00:00'),
+    ('bbbb0007-0007-0007-0007-bbbbbbbbbb07', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-12 12:30:00'),
+    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00');
