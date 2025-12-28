@@ -5,6 +5,8 @@ import be.kdg.gameplatformbackend.friendship.application.FriendshipService;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -18,14 +20,16 @@ public class FriendshipController {
         this.friendshipService = friendshipService;
     }
 
-    @PostMapping("{senderId}/{receiverId}")
-    public ResponseEntity<FriendshipDto> addFriend(@PathVariable UUID senderId, @PathVariable UUID receiverId) {
+    @PostMapping("/{receiverId}")
+    public ResponseEntity<FriendshipDto> addFriend(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID receiverId) {
+        UUID senderId = UUID.fromString(jwt.getSubject());
         final Friendship friendship = friendshipService.addFriend(senderId, receiverId);
         return ResponseEntity.status(HttpStatus.CREATED).body(FriendshipDto.fromDomain(friendship));
     }
 
-    @GetMapping("{senderId}/{receiverId}")
-    public ResponseEntity<FriendshipDto> getFriendship(@PathVariable UUID senderId, @PathVariable UUID receiverId) {
+    @GetMapping("/{receiverId}")
+    public ResponseEntity<FriendshipDto> getFriendship(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID receiverId) {
+        UUID senderId = UUID.fromString(jwt.getSubject());
         return ResponseEntity.ok(
                 FriendshipDto.fromDomain(
                         friendshipService.getFriendship(senderId, receiverId)
