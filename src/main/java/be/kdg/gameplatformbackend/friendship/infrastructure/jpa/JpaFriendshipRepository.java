@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,4 +30,11 @@ public interface JpaFriendshipRepository extends JpaRepository<JpaFriendshipEnti
             @Param("receiver") UUID receiver
     );
 
+    @Query("""
+        SELECT f
+        FROM JpaFriendshipEntity f
+        WHERE (f.sender = :playerId OR f.receiver = :playerId)
+           AND f.status = 'ACCEPTED'
+    """)
+    List<JpaFriendshipEntity> getAllAcceptedFriendship(@Param("playerId") UUID playerId);
 }
