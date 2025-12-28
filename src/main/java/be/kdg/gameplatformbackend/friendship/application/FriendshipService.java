@@ -8,6 +8,7 @@ import be.kdg.gameplatformbackend.friendship.domain.exception.FriendRequestExcep
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -40,5 +41,27 @@ public class FriendshipService {
         PlayerId senderPlayerId = new PlayerId(senderId);
         PlayerId receiverPlayerId = new PlayerId(receiverId);
         return dbFriendshipRepository.getFriendship(senderPlayerId, receiverPlayerId).orElseThrow(() -> new FriendRequestException("Friend request not found between " + senderId + " and " + receiverId));
+    }
+
+    public Friendship acceptFriendRequest(UUID playerId, UUID senderId) {
+
+        if (playerId.equals(senderId)) throw new FriendRequestException("Only receiver can accept");
+
+        Friendship friendship = getFriendship(senderId,playerId);
+
+        friendship.accept(friendship.getSender());
+        dbFriendshipRepository.save(friendship);
+        return friendship;
+    }
+
+    public List<UUID> getFriends(UUID id) {
+        PlayerId playerId = new PlayerId(id);
+        List<Friendship> friendships = dbFriendshipRepository.getAllAcceptedFriendship(playerId);
+
+        return friendships.stream()
+                .map(f -> f.getSender().equals(playerId)
+                        ? f.getReceiver().id()
+                        : f.getSender().id())
+                .toList();
     }
 }

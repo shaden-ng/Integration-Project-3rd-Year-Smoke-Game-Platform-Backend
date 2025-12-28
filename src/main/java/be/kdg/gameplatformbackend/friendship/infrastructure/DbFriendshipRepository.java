@@ -7,6 +7,7 @@ import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipEnt
 import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -35,5 +36,15 @@ public class DbFriendshipRepository implements FriendshipRepository {
     @Override
     public Optional<Friendship> getFriendship(PlayerId senderId, PlayerId receiverId) {
         return jpaFriendshipRepository.findFriendship(senderId.id(), receiverId.id()).map(JpaFriendshipEntity::toDomain);
+    }
+
+    @Override
+    public void save(Friendship friendship) {
+        jpaFriendshipRepository.save(JpaFriendshipEntity.fromDomain(friendship));
+    }
+
+    @Override
+    public List<Friendship> getAllAcceptedFriendship(PlayerId playerId) {
+        return jpaFriendshipRepository.getAllAcceptedFriendship(playerId.id()).stream().map(JpaFriendshipEntity::toDomain).toList();
     }
 }
