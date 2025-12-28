@@ -49,7 +49,7 @@ public class FriendshipService {
 
         Friendship friendship = getFriendship(senderId,playerId);
 
-        friendship.accept(friendship.getSender()); // if not like this then sender can accept the request himself
+        friendship.accept(friendship.getSender());
         dbFriendshipRepository.save(friendship);
         return friendship;
     }
