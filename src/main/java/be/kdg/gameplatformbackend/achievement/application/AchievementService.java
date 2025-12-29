@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.achievement.application;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.domain.player.*;
 import be.kdg.gameplatformbackend.achievement.domain.*;

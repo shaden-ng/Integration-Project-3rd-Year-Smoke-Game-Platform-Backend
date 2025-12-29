@@ -1,7 +1,9 @@
 package be.kdg.gameplatformbackend.account.domain;
 
 
-import be.kdg.gameplatformbackend.account.domain.player.*;
+import be.kdg.gameplatformbackend.account.domain.player.Basket;
+import be.kdg.gameplatformbackend.account.domain.player.BasketId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 
 public interface BasketRepository {
 

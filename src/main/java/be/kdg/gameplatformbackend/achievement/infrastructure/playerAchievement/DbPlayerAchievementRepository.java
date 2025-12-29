@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.playerAchievement;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.achievement.domain.*;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.achievement.infrastructure.playerAchievement.jpa.JpaPlayerAchievementEntity;
 import be.kdg.gameplatformbackend.achievement.infrastructure.playerAchievement.jpa.JpaPlayerAchievementRepository;
 import org.springframework.stereotype.Repository;

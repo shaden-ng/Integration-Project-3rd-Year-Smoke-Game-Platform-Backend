@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.achievement.domain;
 
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 
 import java.util.List;
 import java.util.Optional;

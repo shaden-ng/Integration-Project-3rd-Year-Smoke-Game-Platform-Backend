@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.friendship.domain;
 
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.friendship.domain.exception.FriendRequestException;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
