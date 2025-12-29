@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -4,7 +4,7 @@ import be.kdg.gameplatformbackend.account.application.BasketService;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.StripeService;
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseItemRequest;
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseRequest;

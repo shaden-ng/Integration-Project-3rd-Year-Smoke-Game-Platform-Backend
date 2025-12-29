@@ -3,7 +3,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.libraryItem;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa.*;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import org.springframework.stereotype.Repository;
