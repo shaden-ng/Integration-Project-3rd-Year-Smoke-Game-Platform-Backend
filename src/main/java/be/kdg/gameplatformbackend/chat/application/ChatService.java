@@ -33,35 +33,35 @@ public class ChatService {
     
     @Transactional
     public ChatRoom createLobbyChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
-        logger.info("Creating LOBBY chat room for lobby {}", lobbyId.id());
+        logger.info("Creating lobby chat room for lobby {}", lobbyId.id());
         
         var existing = chatRoomRepository.findByTypeAndLobbyId(ChatRoomType.LOBBY, lobbyId);
         if (existing.isPresent()) {
-            logger.info("LOBBY chat room already exists for lobby {}", lobbyId.id());
+            logger.info("Lobby chat room already exists for lobby {}", lobbyId.id());
             return existing.get();
         }
 
         ChatRoom chatRoom = ChatRoom.createLobbyChat(lobbyId, participantIds);
         chatRoom = chatRoomRepository.save(chatRoom);
         
-        logger.info("Created LOBBY chat room {} for lobby {}", chatRoom.getId().id(), lobbyId.id());
+        logger.info("Created lobby chat room {} for lobby {}", chatRoom.getId().id(), lobbyId.id());
         return chatRoom;
     }
 
     @Transactional
     public ChatRoom createMatchChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
-        logger.info("Creating MATCH chat room for lobby {}", lobbyId.id());
+        logger.info("Creating match chat room for lobby {}", lobbyId.id());
         
         var existing = chatRoomRepository.findByTypeAndLobbyId(ChatRoomType.MATCH, lobbyId);
         if (existing.isPresent()) {
-            logger.info("MATCH chat room already exists for lobby {}", lobbyId.id());
+            logger.info("match chat room already exists for lobby {}", lobbyId.id());
             return existing.get();
         }
 
         ChatRoom chatRoom = ChatRoom.createMatchChat(lobbyId, participantIds);
         chatRoom = chatRoomRepository.save(chatRoom);
         
-        logger.info("Created MATCH chat room {} for lobby {}", chatRoom.getId().id(), lobbyId.id());
+        logger.info("Created match chat room {} for lobby {}", chatRoom.getId().id(), lobbyId.id());
         return chatRoom;
     }
 

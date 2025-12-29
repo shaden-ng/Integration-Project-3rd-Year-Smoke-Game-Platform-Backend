@@ -25,28 +25,32 @@ public class ChatRoom {
     private final LobbyId lobbyId;
     private final ConversationId conversationId;
 
-    private final List<PlayerId> participantIds;
+    private final List<ChatRoomParticipant> participants;
     private final LocalDateTime createdAt;
     private LocalDateTime closedAt;
 
-    public ChatRoom(ChatRoomId id, ChatRoomType type, LobbyId lobbyId, ConversationId conversationId, List<PlayerId> participants) {
+    public ChatRoom(ChatRoomId id, ChatRoomType type, LobbyId lobbyId, ConversationId conversationId, List<PlayerId> playerIds) {
         this.id = id;
         this.type = type;
         this.lobbyId = lobbyId;
         this.conversationId = conversationId;
-        this.participantIds = new ArrayList<>(participants);
         this.createdAt = LocalDateTime.now();
+        this.participants = new ArrayList<>();
+
+        for (PlayerId playerId : playerIds) {
+            this.participants.add(ChatRoomParticipant.create(id, playerId));
+        }
 
         validateContext();
     }
 
     public ChatRoom(ChatRoomId id, ChatRoomType type, LobbyId lobbyId, ConversationId conversationId,
-                    List<PlayerId> participantIds, LocalDateTime createdAt, LocalDateTime closedAt) {
+                    List<ChatRoomParticipant> participants, LocalDateTime createdAt, LocalDateTime closedAt) {
         this.id = id;
         this.type = type;
         this.lobbyId = lobbyId;
         this.conversationId = conversationId;
-        this.participantIds = new ArrayList<>(participantIds);
+        this.participants = new ArrayList<>(participants);
         this.createdAt = createdAt;
         this.closedAt = closedAt;
     }
@@ -71,17 +75,25 @@ public class ChatRoom {
     }
 
     public void addParticipant(PlayerId playerId) {
-        if (!participantIds.contains(playerId)) {
-            participantIds.add(playerId);
+
+        boolean alreadyActive = participants.stream()
+                .anyMatch(p -> p.getPlayerId().equals(playerId) && p.isActive());
+
+        if (!alreadyActive) {
+            participants.add(ChatRoomParticipant.create(this.id, playerId));
         }
     }
 
     public void removeParticipant(PlayerId playerId) {
-        participantIds.remove(playerId);
+        participants.stream()
+                .filter(p -> p.getPlayerId().equals(playerId) && p.isActive())
+                .forEach(ChatRoomParticipant::leave);
     }
 
     public boolean canUserSendMessage(PlayerId playerId) {
-        return participantIds.contains(playerId) && !isClosed();
+        boolean isActiveParticipant = participants.stream()
+                .anyMatch(p -> p.getPlayerId().equals(playerId) && p.isActive());
+        return isActiveParticipant && !isClosed();
     }
 
     private void validateContext() {
@@ -89,7 +101,7 @@ public class ChatRoom {
             if (conversationId == null) {
                 throw new IllegalArgumentException("Private chats must have conversationId");
             }
-            if (participantIds.size() != 2) {
+            if (participants.size() != 2) {
                 throw new IllegalArgumentException("Private chats must have exactly 2 participants");
             }
         } else if (type == ChatRoomType.LOBBY || type == ChatRoomType.MATCH) {
@@ -107,8 +119,15 @@ public class ChatRoom {
         this.closedAt = LocalDateTime.now();
     }
 
+    public List<ChatRoomParticipant> getParticipants() {
+        return Collections.unmodifiableList(participants);
+    }
+
     public List<PlayerId> getParticipantIds() {
-        return Collections.unmodifiableList(participantIds);
+        return participants.stream()
+                .filter(ChatRoomParticipant::isActive)
+                .map(ChatRoomParticipant::getPlayerId)
+                .toList();
     }
 
 }

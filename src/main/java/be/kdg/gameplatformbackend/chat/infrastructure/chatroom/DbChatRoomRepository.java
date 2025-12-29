@@ -51,7 +51,7 @@ public class DbChatRoomRepository implements ChatRoomRepository {
 
     @Override
     public List<ChatRoom> findByTypeAndParticipant(ChatRoomType type, PlayerId playerId) {
-        return jpaRepository.findByTypeAndParticipant(type,playerId).stream()
+        return jpaRepository.findByTypeAndParticipant(type, playerId.id()).stream()
                 .map(JpaChatRoomEntity::toDomain)
                 .toList();
     }
