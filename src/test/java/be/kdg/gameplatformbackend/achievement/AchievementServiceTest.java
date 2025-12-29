@@ -1,4 +1,3 @@
-// AchievementServiceTest.java
 package be.kdg.gameplatformbackend.achievement;
 
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
