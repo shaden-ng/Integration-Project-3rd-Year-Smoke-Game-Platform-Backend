@@ -3,7 +3,7 @@ package be.kdg.gameplatformbackend.integration;
 import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
