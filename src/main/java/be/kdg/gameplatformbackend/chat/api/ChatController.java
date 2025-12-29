@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.chat.api;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.chat.api.dtos.ChatRoomDto;
+import be.kdg.gameplatformbackend.chat.api.dtos.CreateChatroomRequest;
 import be.kdg.gameplatformbackend.chat.api.dtos.MessageDto;
 import be.kdg.gameplatformbackend.chat.api.dtos.SendMessageRequest;
 import be.kdg.gameplatformbackend.chat.application.ChatService;
@@ -22,6 +23,34 @@ public class ChatController {
 
     public ChatController(ChatService chatService) {
         this.chatService = chatService;
+    }
+
+    @PostMapping("/rooms/lobby")
+    public ResponseEntity<ChatRoomDto> createLobbyChatRoom(
+            @Valid @RequestBody CreateChatroomRequest request) {
+
+        ChatRoom chatRoom = chatService.createLobbyChatRoom(
+                new LobbyId(request.lobbyId()),
+                request.participantIds().stream()
+                        .map(PlayerId::new)
+                        .toList()
+        );
+
+        return ResponseEntity.ok(ChatRoomDto.from(chatRoom));
+    }
+
+    @PostMapping("/rooms/match")
+    public ResponseEntity<ChatRoomDto> createMatchChatRoom(
+            @Valid @RequestBody CreateChatroomRequest request) {
+
+        ChatRoom chatRoom = chatService.createMatchChatRoom(
+                new LobbyId(request.lobbyId()),
+                request.participantIds().stream()
+                        .map(PlayerId::new)
+                        .toList()
+        );
+
+        return ResponseEntity.ok(ChatRoomDto.from(chatRoom));
     }
 
     @GetMapping("/rooms/lobby/{lobbyId}")

@@ -1,0 +1,140 @@
+
+@baseUrl = http://localhost:8080/api
+@playerId1 = 1a756c7e-a404-4b59-a07b-c291d9c58c3f
+@playerId2 = 7df360d3-6bea-41c3-bacd-50b285a107a7
+@token = eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3NjcwMzE3MTQsImlhdCI6MTc2NzAzMTQxNCwiYXV0aF90aW1lIjoxNzY3MDI4MjI5LCJqdGkiOiJvbnJ0YWM6MmVkNmVmMGUtYzI2Mi0yMzc1LTE1YWYtNzBjMTdkZTY5ZmJhIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIxYTc1NmM3ZS1hNDA0LTRiNTktYTA3Yi1jMjkxZDljNThjM2YiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJzbW9rZSIsInNpZCI6ImJhNmYxZDIzLTAzZmItNDk1ZC1iY2U3LWI3ZGZmNGEwMGFiMSIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo1MTczIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLXNtb2tlIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6ImFkbWluIGFkbWluIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJnaXZlbl9uYW1lIjoiYWRtaW4iLCJmYW1pbHlfbmFtZSI6ImFkbWluIiwiZW1haWwiOiJhZG1pbkBrZGcuYmUifQ.WPWgLL03q1j3_Sa-9xeWiTOoe1OaQBzG_3aqg-nrcFLOcx430MjDUHV_RbfkR7Z09Rl4NX2O6BOTd5JmqtqtOoKD6BA2J3TIpNrylHh2fjhheFLg_9XgtK2G3W3dW2JVKGCx6YazYzKCIdzUm8bMoXoH7SRX8mGLMTSt3Qk6vcI4C_B1tpV2EeklSMNnl1xFeAnSsdYBnYBcLgnk_inuC5g7AXu9EJmClfs9JOIo2FLc5_00-e0l2Lj8FZ9G9-oEUXUwLs3wcjnPwy0VyAUjQzFSCBrM30wKHINrBTiP2ZLoZ11YvlnWSvplayrShcEtDcMnfM9eu1BEoykYRTmyuQ
+
+### Create lobby chatroom
+POST {{baseUrl}}/chat/rooms/lobby
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "lobbyId": "b1a6b1b3-3b7f-4e50-9c3b-8d8f5d8c9e2a",
+  "participantIds": [
+    "1a756c7e-a404-4b59-a07b-c291d9c58c3f",
+    "7df360d3-6bea-41c3-bacd-50b285a107a7"
+  ]
+}
+> {%
+    client.global.set("lobbyId", response.body.lobbyId);
+%}
+
+### Get lobby chatroom
+GET {{baseUrl}}/chat/rooms/lobby/{{lobbyId}}
+Accept: application/json
+
+> {%
+    client.global.set("chatRoomId", response.body.id);
+%}
+
+
+### Create match chatroom
+POST {{baseUrl}}/chat/rooms/match
+Content-Type: application/json
+
+{
+"lobbyId": "b1a6b1b3-3b7f-4e50-9c3b-8d8f5d8c9e2a",
+"participantIds": [
+"1a756c7e-a404-4b59-a07b-c291d9c58c3f",
+"22222222-2222-2222-2222-222222222222"
+]
+}
+
+### Get match chatroom
+GET {{baseUrl}}/chat/rooms/match/{{lobbyId}}
+Accept: application/json
+
+
+### Send Message to chatroom
+POST {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Player-Id: {{playerId1}}
+
+{
+  "content": "Howdy lobby!"
+}
+
+### Send Another Message
+POST {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Player-Id: {{playerId2}}
+
+{
+"content": "Hey, let's play some valo?"
+}
+
+### Get All Messages
+GET {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages/all
+Accept: application/json
+
+### Get Messages with Page
+GET {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages?page=0&size=10
+Accept: application/json
+
+### Get Specific Chat Room
+GET {{baseUrl}}/chat/rooms/{{chatRoomId}}
+Accept: application/json
+
+### Create Private Chat
+POST {{baseUrl}}/chat/rooms/private?otherPlayerId={{playerId2}}
+X-Player-Id: {{playerId1}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+> {%
+    client.global.set("privateChatId", response.body.id);
+    client.log("Private Chat ID: " + response.body.id);
+%}
+
+### Send Message to Private Chat
+POST {{baseUrl}}/chat/rooms/{{privateChatId}}/messages
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Player-Id: {{playerId1}}
+
+{
+  "content": "Hey, want to play peak?"
+}
+
+### Get my private chats
+GET {{baseUrl}}/chat/rooms/private
+X-Player-Id: {{playerId1}}
+Accept: application/json
+
+### Get private chat with a specific player
+GET {{baseUrl}}/chat/rooms/private/with/{{playerId2}}
+X-Player-Id: {{playerId1}}
+Accept: application/json
+
+### Close chatroom
+POST {{baseUrl}}/chat/rooms/{{chatRoomId}}/close
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Verify chatroom is closed
+GET {{baseUrl}}/chat/rooms/{{chatRoomId}}
+Accept: application/json
+
+
+### Send empty message (should fail)
+POST {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Player-Id: {{playerId1}}
+
+{
+  "content": ""
+}
+
+### Send Message as non-participant (should fail)
+POST {{baseUrl}}/chat/rooms/{{privateChatId}}/messages
+Content-Type: application/json
+Authorization: Bearer {{token}}
+X-Player-Id: 99999999-9999-9999-9999-999999999999
+
+{
+  "content": "I'm not in this chat!"
+}
