@@ -8,6 +8,6 @@ import java.util.*;
 @ValueObject
 public record PlayerId(UUID id) {
     public PlayerId {
-        Assert.notNull(id, "value must not be null");
+        Assert.notNull(id, "PlayerId must not be null");
     }
 }

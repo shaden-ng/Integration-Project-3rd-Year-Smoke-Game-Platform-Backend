@@ -6,6 +6,6 @@ import java.util.UUID;
 
 public record BasketId(UUID id) {
     public BasketId {
-        Assert.notNull(id, "value must not be null");
+        Assert.notNull(id, "BasketId must not be null");
     }
 }

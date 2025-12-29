@@ -4,11 +4,9 @@
 */
 INSERT INTO players (id, user_name, email, password, profile_picture, points)
 VALUES
-    ('11111111-1111-1111-1111-111111111111', 'JohnDoe', 'john@example.com', 'password123', 'john.png', 150),
-    ('22222222-2222-2222-2222-222222222222', 'AliceP', 'alice@example.com', 'alicepass', 'alice.png', 200),
-    ('33333333-3333-3333-3333-333333333333', 'BobB', 'bob@example.com', 'bobpass', 'bob.png', 50),
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
-    ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'test.png', 1000);
+    ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
+    ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
 
 
 /*
@@ -42,16 +40,16 @@ VALUES
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-119.jpg');
 
 /*
- Library Items
-*/
-INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
-SELECT '11111111-0000-1111-0000-111111111111'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-01-01 12:00:00', '1000', 120, TRUE, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
-
-/*
  TODO normally persist from TTT service when ran but I will keep it for testing purposes for now
 */
+
+/*
+Library Items
+*/
+
 -- admin user gets TTT
-UNION ALL SELECT '99444444-0000-1111-0000-444444444499'::uuid,
+INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
+SELECT '99444444-0000-1111-0000-444444444499'::uuid,
                  '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid,
                  '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
@@ -63,28 +61,40 @@ UNION ALL SELECT '88444444-0000-1111-0000-444444444488'::uuid,
                  '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+-- -- vonak user gets reversi
+-- UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
+--                  '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
+--                  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+--                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+--                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 --
-UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '11111111-1111-1111-1111-111111111111'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
-UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
+-- -- test user gets reversi
+-- UNION ALL SELECT '88444444-0000-0000-0011-444444888888'::uuid,
+--                  '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
+--                  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+--                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+--                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
-UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
-UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
-UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, '33333333-3333-3333-3333-333333333333'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
+UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
+
+UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
+UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
+UNION ALL SELECT '64444444-0000-1111-0000-444444444446'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
 
 UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
 UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid, TIMESTAMP '2025-05-10 13:40:00', '1100', 100, TRUE, 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
 UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
 UNION ALL SELECT '86444444-0000-1111-0000-444444444468'::uuid, '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3002', 0, FALSE, 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cmiyqyj665uz207ojo1hsaapw'
 
-UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-10 12:25:00', '3000', 200, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-05-01 09:15:00', '800', 100, TRUE, g.display_image FROM games g WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
 
-UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, '22222222-2222-2222-2222-222222222222'::uuid, 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid, TIMESTAMP '2025-05-01 09:15:00', '800', 100, TRUE, g.display_image FROM games g WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
+
 
 INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
--- a random_user's Mario library item screenshot
-SELECT '11111111-0000-1111-0000-111111111111'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
+
 -- more random user's library item screenshot
-UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
+SELECT '22222222-0000-1111-0000-222222222222'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
 UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
 UNION ALL SELECT '54444444-0000-1111-0000-444444444445'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
@@ -95,14 +105,11 @@ UNION ALL SELECT '55555555-0000-1111-0000-555555555555'::uuid, gs.screenshot_url
 --admin_user--
 UNION ALL SELECT '66444444-0000-1111-0000-444444444466'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid
 UNION ALL SELECT '43444444-0000-1111-0000-444444444434'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
-UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid
---test_user--
-UNION ALL SELECT '76444444-0000-1111-0000-444444444467'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid;
-
+UNION ALL SELECT '55444444-0000-1111-0000-444444444455'::uuid, gs.screenshot_url FROM game_screenshots gs WHERE gs.game_id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'::uuid;
 
 INSERT INTO baskets (id, player_id)
 VALUES ('22222222-0000-1111-0000-222222222200',
-        '11111111-1111-1111-1111-111111111111');
+        '8ec605f8-b724-405c-91fc-599f5e5b90b5');
 
 /*
  Game Features
@@ -160,3 +167,35 @@ VALUES
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Windows 10 / Console / Mobile'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', '8 GB RAM recommended'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Stable internet connection');
+
+/*
+ Achievements
+*/
+INSERT INTO achievements (id, name, description, icon_url, points_reward)
+VALUES
+    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'First Steps', 'Play your first game', 'https://example.com/icons/first-steps.png', 10),
+    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'Game Collector', 'Own 5 games in your library', 'https://example.com/icons/collector.png', 25),
+    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'Victory!', 'Win your first match', 'https://example.com/icons/victory.png', 15),
+    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'Social Butterfly', 'Join 10 different lobbies', 'https://example.com/icons/social.png', 20),
+    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'Marathon Gamer', 'Play for 10 hours total', 'https://example.com/icons/marathon.png', 50),
+    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'High Scorer', 'Reach a score of 1000 or more', 'https://example.com/icons/high-score.png', 30),
+    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'Game Master', 'Win 10 matches', 'https://example.com/icons/master.png', 100);
+
+/*
+ Player Achievements
+*/
+INSERT INTO player_achievements (id, player_id, achievement_id, unlocked_at)
+VALUES
+    -- JohnDoe achievements
+    ('bbbb0001-0001-0001-0001-bbbbbbbbbb01', '11111111-1111-1111-1111-111111111111', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-15 10:30:00'),
+    ('bbbb0002-0002-0002-0002-bbbbbbbbbb02', '11111111-1111-1111-1111-111111111111', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-20 14:15:00'),
+
+    -- AliceP achievements
+    ('bbbb0003-0003-0003-0003-bbbbbbbbbb03', '22222222-2222-2222-2222-222222222222', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-10 09:00:00'),
+    ('bbbb0004-0004-0004-0004-bbbbbbbbbb04', '22222222-2222-2222-2222-222222222222', 'aaaa0003-0003-0003-0003-aaaaaaaaa003', TIMESTAMP '2025-01-22 16:45:00'),
+    ('bbbb0005-0005-0005-0005-bbbbbbbbbb05', '22222222-2222-2222-2222-222222222222', 'aaaa0005-0005-0005-0005-aaaaaaaaa005', TIMESTAMP '2025-02-01 11:20:00'),
+
+    -- Admin achievements
+    ('bbbb0006-0006-0006-0006-bbbbbbbbbb06', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-05 08:00:00'),
+    ('bbbb0007-0007-0007-0007-bbbbbbbbbb07', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-12 12:30:00'),
+    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00');
