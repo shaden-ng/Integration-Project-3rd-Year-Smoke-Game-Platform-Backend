@@ -26,7 +26,7 @@ import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
-class AchievementServiceTest {
+class AchievementServiceUnitTest {
 
     @Mock
     private AchievementRepository achievementRepository;
