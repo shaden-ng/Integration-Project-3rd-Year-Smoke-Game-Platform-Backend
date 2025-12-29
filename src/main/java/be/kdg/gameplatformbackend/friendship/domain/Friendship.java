@@ -26,7 +26,7 @@ public class Friendship {
     }
 
     public void accept(PlayerId sender) {
-        if (!sender.equals(receiver)) {
+        if (sender.equals(receiver)) {
             throw new FriendRequestException("Only receiver can accept");
         }
         this.status = FriendshipStatus.ACCEPTED;

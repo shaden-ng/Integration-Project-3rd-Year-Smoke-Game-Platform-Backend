@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.friendship.infrastructure;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
+import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
 import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipEntity;
 import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipRepository;
@@ -46,5 +47,10 @@ public class DbFriendshipRepository implements FriendshipRepository {
     @Override
     public List<Friendship> getAllAcceptedFriendship(PlayerId playerId) {
         return jpaFriendshipRepository.getAllAcceptedFriendship(playerId.id()).stream().map(JpaFriendshipEntity::toDomain).toList();
+    }
+
+    @Override
+    public void deleteFriendship(FriendshipId friendshipId) {
+        jpaFriendshipRepository.deleteById(friendshipId.id());
     }
 }

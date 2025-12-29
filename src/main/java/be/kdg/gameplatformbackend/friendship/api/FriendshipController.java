@@ -55,4 +55,11 @@ public class FriendshipController {
         UUID playerId = UUID.fromString(jwt.getSubject());
         return ResponseEntity.ok(friendshipService.getFriends(playerId));
     }
+
+    @DeleteMapping("/{senderId}")
+    public ResponseEntity<Void> removeFriendRequest(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID senderId) {
+        UUID playerId = UUID.fromString(jwt.getSubject());
+        friendshipService.rejectFriendRequest(playerId, senderId);
+        return ResponseEntity.noContent().build();
+    }
 }

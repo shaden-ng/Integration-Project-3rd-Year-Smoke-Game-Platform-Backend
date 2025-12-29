@@ -17,4 +17,6 @@ public interface FriendshipRepository {
     void save(Friendship friendship);
 
     List<Friendship> getAllAcceptedFriendship(PlayerId playerId);
+
+    void deleteFriendship(FriendshipId id);
 }
