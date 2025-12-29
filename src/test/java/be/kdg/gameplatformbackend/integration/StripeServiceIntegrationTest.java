@@ -39,7 +39,6 @@ class StripeServiceIntegrationTest {
     @Autowired
     private GameRepository gameRepository;
 
-
     @Test
     void shouldCreatePaymentSession() {
         // Arrange

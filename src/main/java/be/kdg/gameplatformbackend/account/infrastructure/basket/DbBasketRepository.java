@@ -6,12 +6,8 @@ import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketEntity;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketRepository;
-import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.springframework.stereotype.Repository;
-
 import java.util.Optional;
-import java.util.UUID;
-
 @Repository
 public class DbBasketRepository implements BasketRepository {
     private final JpaBasketRepository jpaBasketRepository;
