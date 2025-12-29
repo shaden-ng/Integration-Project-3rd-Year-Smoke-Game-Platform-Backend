@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.account.domain.library;
 
 import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.account.domain.player;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
 import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.domain.GameId;
