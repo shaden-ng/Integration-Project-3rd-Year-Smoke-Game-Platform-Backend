@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.lobbyPlayer.jpa;
 
 import be.kdg.gameplatformbackend.lobby.domain.LobbyPlayer;
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

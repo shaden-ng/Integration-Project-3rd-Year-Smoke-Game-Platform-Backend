@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.lobby.domain;
 
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;

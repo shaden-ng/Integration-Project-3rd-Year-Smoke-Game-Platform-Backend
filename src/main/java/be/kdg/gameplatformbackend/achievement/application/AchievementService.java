@@ -1,9 +1,8 @@
 package be.kdg.gameplatformbackend.achievement.application;
 
+import be.kdg.gameplatformbackend.account.domain.*;
+import be.kdg.gameplatformbackend.account.domain.player.*;
 import be.kdg.gameplatformbackend.achievement.domain.*;
-import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
-import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import org.springframework.stereotype.Service;

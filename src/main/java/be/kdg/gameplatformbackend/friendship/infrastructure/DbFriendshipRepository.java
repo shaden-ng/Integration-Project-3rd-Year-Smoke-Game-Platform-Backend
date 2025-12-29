@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.friendship.infrastructure;
 
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
 import be.kdg.gameplatformbackend.friendship.infrastructure.jpa.JpaFriendshipEntity;

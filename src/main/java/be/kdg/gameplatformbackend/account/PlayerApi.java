@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.account;
 
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
+import be.kdg.gameplatformbackend.account.domain.player.*;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 
 public interface PlayerApi {

@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.basket.jpa;
 
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.GameId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

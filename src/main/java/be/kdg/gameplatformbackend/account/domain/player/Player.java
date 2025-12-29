@@ -1,6 +1,5 @@
 package be.kdg.gameplatformbackend.account.domain.player;
 
-import be.kdg.gameplatformbackend.account.PlayerId;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
