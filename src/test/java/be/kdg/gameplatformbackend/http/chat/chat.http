@@ -66,13 +66,6 @@ X-Player-Id: {{playerId2}}
 "content": "Hey, let's play some valo?"
 }
 
-### Get All Messages
-GET {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages/all
-Accept: application/json
-
-### Get Messages with Page
-GET {{baseUrl}}/chat/rooms/{{chatRoomId}}/messages?page=0&size=10
-Accept: application/json
 
 ### Get Specific Chat Room
 GET {{baseUrl}}/chat/rooms/{{chatRoomId}}
