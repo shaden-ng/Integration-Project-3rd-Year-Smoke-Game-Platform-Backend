@@ -22,7 +22,7 @@ PUT http://localhost:8080/api/friends/8ec605f8-b724-405c-91fc-599f5e5b90b5
 Accept: application/json
 Authorization: Bearer {{tokenReceiver}}
 
-### REJECT FRIEND REQUEST AND/OR REMOVE FRIEND
+### REJECT FRIEND REQUEST AND/OR REMOVE FRIEND (might need another explicit endpoint for removing friends since with this sender cannot remove friend)
 DELETE http://localhost:8080/api/friends/8ec605f8-b724-405c-91fc-599f5e5b90b5
 Accept: application/json
 Authorization: Bearer {{tokenReceiver}}
