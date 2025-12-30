@@ -199,3 +199,61 @@ VALUES
     ('bbbb0006-0006-0006-0006-bbbbbbbbbb06', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-05 08:00:00'),
     ('bbbb0007-0007-0007-0007-bbbbbbbbbb07', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-12 12:30:00'),
     ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00');
+
+/*
+ Notifications
+*/
+
+INSERT INTO notifications (
+    id,
+    recipient_id,
+    title,
+    description,
+    type,
+    is_read,
+    created_at
+)
+VALUES
+-- New achievement (unread)
+(
+    '00000001-0000-0000-0000-000000000001',
+    '8ec605f8-b724-405c-91fc-599f5e5b90b5',
+    'Achievement unlocked!',
+    'You unlocked the \"First Steps\" achievement.',
+    'NEW_ACHIEVEMENT',
+    FALSE,
+    NOW() - INTERVAL '5 minutes'
+),
+
+-- Friend request (unread)
+(
+    '00000002-0000-0000-0000-000000000002',
+    '8ec605f8-b724-405c-91fc-599f5e5b90b5',
+    'New friend request',
+    'vonak sent you a friend request.',
+    'FRIEND_REQUEST',
+    FALSE,
+    NOW() - INTERVAL '1 hour'
+),
+
+-- Purchase confirmation (read)
+(
+    '00000003-0000-0000-0000-000000000003',
+    '8ec605f8-b724-405c-91fc-599f5e5b90b5',
+    'Purchase successful',
+    'You purchased Minecraft.',
+    'PURCHASE_CONFIRMATION',
+    TRUE,
+    NOW() - INTERVAL '2 days'
+),
+
+-- Turn change (read)
+(
+    '00000004-0000-0000-0000-000000000004',
+    '8ec605f8-b724-405c-91fc-599f5e5b90b5',
+    'Your turn!',
+    'It is your turn in Tic-Tac-Toe.',
+    'TURN_CHANGE',
+    TRUE,
+    NOW() - INTERVAL '3 days'
+);
