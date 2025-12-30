@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.lobby.domain;
 
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import java.util.List;
 import java.util.Optional;
 

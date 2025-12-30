@@ -4,7 +4,7 @@ import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.domain.Game;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import org.springframework.stereotype.Component;
 
 @Component

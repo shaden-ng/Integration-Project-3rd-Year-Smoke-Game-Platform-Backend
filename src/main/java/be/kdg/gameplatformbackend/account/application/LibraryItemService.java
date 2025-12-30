@@ -8,7 +8,7 @@ import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.statistic.Statistic;
 import be.kdg.gameplatformbackend.account.domain.statistic.StatisticId;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import org.springframework.stereotype.Service;

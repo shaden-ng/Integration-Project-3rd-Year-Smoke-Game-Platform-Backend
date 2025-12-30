@@ -10,7 +10,7 @@ import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchas
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.GamePurchaseRequest;
 import be.kdg.gameplatformbackend.account.infrastructure.stripe.dtos.StripeResponse;
 import be.kdg.gameplatformbackend.games.domain.Game;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import org.junit.jupiter.api.Test;

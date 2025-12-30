@@ -5,7 +5,7 @@ import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.libraryItem.jpa.*;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
