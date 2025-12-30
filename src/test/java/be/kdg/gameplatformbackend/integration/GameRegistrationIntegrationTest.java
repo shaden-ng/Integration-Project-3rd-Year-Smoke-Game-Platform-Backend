@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.account.PlayerApi;

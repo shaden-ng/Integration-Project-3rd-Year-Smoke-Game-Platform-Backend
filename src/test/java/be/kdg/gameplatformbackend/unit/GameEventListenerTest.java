@@ -1,7 +1,8 @@
 package be.kdg.gameplatformbackend.unit;
 
+import be.kdg.gameplatformbackend.chat.ChatApi;
 import be.kdg.gameplatformbackend.games.application.GameService;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
 import be.kdg.gameplatformbackend.lobby.application.MatchService;
@@ -31,11 +32,14 @@ class GameEventListenerTest {
     @Mock
     private MatchService matchService;
 
+    @Mock
+    private ChatApi chatApi;
+
     private GameEventListener gameEventListener;
 
     @BeforeEach
     void setUp() {
-        gameEventListener = new GameEventListener(gameService, lobbyService, matchService);
+        gameEventListener = new GameEventListener(gameService, lobbyService, matchService, chatApi);
     }
 
     @Test

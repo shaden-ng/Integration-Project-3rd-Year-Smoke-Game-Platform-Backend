@@ -1,9 +1,9 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.playerAchievement.jpa;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.achievement.domain.AchievementId;
 import be.kdg.gameplatformbackend.achievement.domain.PlayerAchievement;
 import be.kdg.gameplatformbackend.achievement.domain.PlayerAchievementId;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -2,8 +2,8 @@ package be.kdg.gameplatformbackend.account.domain;
 
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItem;
 import be.kdg.gameplatformbackend.account.domain.library.LibraryItemId;
-import be.kdg.gameplatformbackend.account.domain.player.*;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.games.GameId;
 
 import java.util.List;
 import java.util.Optional;

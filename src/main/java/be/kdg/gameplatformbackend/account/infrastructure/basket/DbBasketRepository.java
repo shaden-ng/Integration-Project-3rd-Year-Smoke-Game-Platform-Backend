@@ -3,7 +3,7 @@ package be.kdg.gameplatformbackend.account.infrastructure.basket;
 import be.kdg.gameplatformbackend.account.domain.BasketRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketEntity;
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketRepository;
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;

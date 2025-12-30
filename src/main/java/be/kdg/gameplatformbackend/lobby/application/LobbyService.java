@@ -1,13 +1,16 @@
 package be.kdg.gameplatformbackend.lobby.application;
 
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
-import be.kdg.gameplatformbackend.games.domain.GameId;
-import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
+import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.chat.ChatApi;
+import be.kdg.gameplatformbackend.chat.ChatInfo;
+import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -26,18 +29,20 @@ public class LobbyService {
     private final PlayerApi playerApi;
     private final GameApi gameApi;
     private final LobbyEventPublisher lobbyEventPublisher;
+    private final ChatApi chatApi;
 
-    private static final Logger logger = LoggerFactory.getLogger(GameEventListener.class);
+    private static final Logger logger = LoggerFactory.getLogger(LobbyService.class);
 
     public LobbyService(LobbyRepository lobbyRepository, MatchService matchService,
                         PlayerApi playerApi,
                         GameApi gameApi,
-                        LobbyEventPublisher lobbyEventPublisher) {
+                        LobbyEventPublisher lobbyEventPublisher, ChatApi chatApi) {
         this.lobbyRepository = lobbyRepository;
         this.matchService = matchService;
         this.playerApi = playerApi;
         this.gameApi = gameApi;
         this.lobbyEventPublisher = lobbyEventPublisher;
+        this.chatApi = chatApi;
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
@@ -57,11 +62,19 @@ public class LobbyService {
                 playerInfo.profilePicture()
         );
 
+        chatApi.createLobbyChatRoom(
+                lobby.getId(),
+                List.of(playerId)
+        );
+
         return lobbyRepository.createLobby(lobby);
     }
 
     public Lobby joinLobby(LobbyId lobbyId, PlayerId playerId) {
+
         PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
+
+        ChatInfo chatInfo = chatApi.getChatRoomByLobbyId(lobbyId);
 
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
@@ -75,14 +88,30 @@ public class LobbyService {
         }
 
         lobby.addPlayer(playerId, playerInfo.userName(), playerInfo.profilePicture());
+
+        chatApi.addParticipant(new ChatRoomId(chatInfo.chatRoomId()),playerId);
+
+        chatApi.sendSystemMessage(
+                lobbyId,
+                playerInfo.userName() + " joined the lobby"
+        );
+
         return lobbyRepository.saveLobby(lobby);
     }
 
     public Lobby leaveLobby(LobbyId lobbyId, PlayerId playerId) {
+
+        PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
+
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
 
         lobby.removePlayer(playerId);
+
+        chatApi.sendSystemMessage(
+               lobbyId,
+                playerInfo.userName() + " left the lobby"
+        );
 
         if (lobby.getPlayers().isEmpty()) {
             //TODO IMPORTANT stuur naar games dat die verwijderd moeten worden
@@ -204,6 +233,19 @@ public class LobbyService {
 
         lobby.finishGame();
         lobbyRepository.saveLobby(lobby);
+
+        try {
+            ChatInfo chatInfo = chatApi.getChatRoomByLobbyId(lobbyId);
+            chatApi.closeChatRoom(new ChatRoomId(chatInfo.chatRoomId()));
+        } catch (NotFoundException e) {
+            logger.warn("No lobby chat room found for lobby {}", lobbyId.id());
+        }
+
+        try {
+            chatApi.closeMatchChatRoom(lobbyId);
+        } catch (NotFoundException e) {
+            logger.warn("No match chat room found for lobby {}", lobbyId.id());
+        }
 
         lobbyRepository.deleteLobby(lobbyId);
     }

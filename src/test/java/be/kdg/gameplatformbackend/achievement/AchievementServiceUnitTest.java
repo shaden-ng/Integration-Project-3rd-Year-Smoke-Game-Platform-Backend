@@ -1,10 +1,10 @@
 package be.kdg.gameplatformbackend.achievement;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.*;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,7 +46,7 @@ class AchievementServiceUnitTest {
     private PlayerId playerId;
     private AchievementId achievementId;
     private Achievement testAchievement;
-    private Player testPlayer;
+    private Player testPlayer; //TODO voor Sky. Ik denk da we beter playerinfo gebruiken en niet player (Bounded context)
 
     @BeforeEach
     void setUp() {
@@ -189,7 +189,7 @@ class AchievementServiceUnitTest {
         List<PlayerAchievement> result = achievementService.getPlayerAchievements(playerId);
 
         assertThat(result).hasSize(1);
-        assertThat(result.get(0).getPlayerId()).isEqualTo(playerId);
+        assertThat(result.getFirst().getPlayerId()).isEqualTo(playerId);
         verify(playerAchievementRepository).findByPlayerId(playerId);
     }
 

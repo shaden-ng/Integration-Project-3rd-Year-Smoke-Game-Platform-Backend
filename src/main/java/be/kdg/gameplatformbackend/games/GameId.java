@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.games.domain;
+package be.kdg.gameplatformbackend.games;
 
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.jmolecules.ddd.annotation.*;

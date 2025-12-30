@@ -4,8 +4,8 @@ import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.application.LibraryItemService;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.account.domain.player.PlayerId;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import org.springframework.stereotype.Component;
 
