@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.unit;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

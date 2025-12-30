@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.domain;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import java.time.LocalDateTime;

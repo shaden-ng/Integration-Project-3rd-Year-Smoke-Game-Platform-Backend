@@ -5,14 +5,18 @@ import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.Game;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.api.dto.*;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
+import be.kdg.gameplatformbackend.chat.ChatApi;
+import be.kdg.gameplatformbackend.chat.ChatInfo;
+import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +34,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -55,6 +60,8 @@ class LobbyControllerIntegrationTest {
     @MockitoBean
     private GameApi gameApi;
 
+    @MockitoBean
+    private ChatApi chatApi;
 
     @MockitoBean
     private GameRepository gameRepository;
@@ -88,6 +95,11 @@ class LobbyControllerIntegrationTest {
 
         when(gameRepository.getGameById(gameId)).thenReturn(Optional.of(game));
         when(libraryItemRepository.existsByPlayerIdAndGameId(any(), any())).thenReturn(true);
+
+        when(chatApi.getChatRoomByLobbyId(any(LobbyId.class)))
+                .thenReturn(new ChatInfo(UUID.randomUUID(), List.of(), LocalDateTime.now(), false));
+        doNothing().when(chatApi).addParticipant(any(ChatRoomId.class), any(PlayerId.class));
+        doNothing().when(chatApi).sendSystemMessage(any(LobbyId.class), anyString());
     }
 
     private Player createMockPlayer(PlayerId id, String userName, String profilePicture) {

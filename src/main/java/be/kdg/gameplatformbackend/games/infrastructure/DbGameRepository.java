@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.games.infrastructure;
 
 import be.kdg.gameplatformbackend.games.domain.Game;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
 import be.kdg.gameplatformbackend.games.infrastructure.jpa.*;
 import org.springframework.stereotype.Repository;

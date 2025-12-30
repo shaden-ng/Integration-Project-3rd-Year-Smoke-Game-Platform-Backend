@@ -9,7 +9,7 @@ import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.events.BasketCheckedOut;
 import be.kdg.gameplatformbackend.account.events.DomainEvent;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;

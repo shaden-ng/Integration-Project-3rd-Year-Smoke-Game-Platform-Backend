@@ -1,6 +1,6 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.lobby;
 
-import be.kdg.gameplatformbackend.games.domain.GameId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.lobby.infrastructure.lobby.jpa.*;
 import org.springframework.stereotype.Repository;
