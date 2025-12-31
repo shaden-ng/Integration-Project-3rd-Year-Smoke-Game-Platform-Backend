@@ -296,7 +296,7 @@ class StripeServiceUnitTest {
 
 
     @Test
-    void shouldFailWhenSessionCannotBeParsed() {
+    void shouldLogWarningWhenSessionCannotBeParsed() {
         // Arrange
         String payload = "{}";
         String sig = "valid_signature";
@@ -311,15 +311,16 @@ class StripeServiceUnitTest {
         Mockito.when(deserializer.getObject()).thenReturn(Optional.empty());
         Mockito.when(deserializer.getRawJson()).thenReturn("{invalid json}");
 
-        //Act - Assert
         try (MockedStatic<Webhook> mockedWebhook = Mockito.mockStatic(Webhook.class)) {
             mockedWebhook.when(() -> Webhook.constructEvent(payload, sig, "test_secret"))
                     .thenReturn(event);
 
-            RuntimeException exception = assertThrows(RuntimeException.class,
-                    () -> stripeService.handleWebhook(payload, sig));
+            // Act
+            stripeService.handleWebhook(payload, sig);
 
-            assertTrue(exception.getMessage().contains("Unable to parse session from raw JSON"));
+            // Assert
+            Mockito.verifyNoInteractions(basketService);
         }
     }
+
 }
