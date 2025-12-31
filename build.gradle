@@ -49,7 +49,7 @@ dependencies {
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-	implementation 'com.stripe:stripe-java:24.3.0-beta.1'
+	implementation 'com.stripe:stripe-java:30.1.0'
 
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'

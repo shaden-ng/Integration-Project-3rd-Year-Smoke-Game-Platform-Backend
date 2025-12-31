@@ -5,10 +5,12 @@ import be.kdg.gameplatformbackend.account.domain.player.Basket;
 import be.kdg.gameplatformbackend.account.domain.player.BasketId;
 import be.kdg.gameplatformbackend.account.PlayerId;
 
+import java.util.Optional;
+
 public interface BasketRepository {
 
-    Basket findByPlayerId(PlayerId playerId);
+    Optional<Basket> findByPlayerId(PlayerId playerId);
     void save(Basket basket);
 
-    Basket findById(BasketId basketId);
+    Optional<Basket> findById(BasketId basketId);
 }
