@@ -19,7 +19,7 @@ VALUES
     ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
     ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg', 'InnerSloth', '2018-06-15'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25'),
-    ('550e8400-e29b-41d4-a716-446655440000', 'Tic-Tac-Toe', 'Classic 3x3 Tic-Tac-Toe game', 100, 'http://localhost:8081', 2, 2, 'https://m.media-amazon.com/images/I/81t1JR00lDL.png','https://m.media-amazon.com/images/I/81t1JR00lDL.png', 'TTT', '2017-07-25');
+    ('550e8400-e29b-41d4-a716-446655440000', 'Tic-Tac-Toe', 'Classic 3x3 Tic-Tac-Toe game', 100, 'http://localhost:5174', 2, 2, 'https://m.media-amazon.com/images/I/81t1JR00lDL.png','https://m.media-amazon.com/images/I/81t1JR00lDL.png', 'TTT', '2017-07-25');
 /*
  TODO remove
 */
