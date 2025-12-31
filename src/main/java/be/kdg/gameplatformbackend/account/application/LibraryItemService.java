@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -26,12 +27,20 @@ public class LibraryItemService {
     private final GameApi gameApi;
     private final LibraryItemRepository libraryItemRepository;
 
+    private static final Map<String, String> CUSTOM_LIBRARY_IMAGES = Map.of(
+            "bbbb2222-2222-2222-2222-bbbbbbbbbbbb", "https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg",
+            "aaaa1111-1111-1111-1111-aaaaaaaaaaaa", "https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1",
+            "eeee5555-5555-5555-5555-eeeeeeeeeeee", "https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cmiyqyj665uz207ojo1hsaapw"
+    );
+
+
     public LibraryItemService(PlayerRepository playerRepository, GameApi gameApi,
                               LibraryItemRepository libraryItemRepository) {
         this.playerRepository = playerRepository;
         this.gameApi = gameApi;
         this.libraryItemRepository = libraryItemRepository;
     }
+
 
     public LibraryItem addGameToLibrary(PlayerId playerId, GameId gameId) {
         Player player = playerRepository.getPlayerById(playerId)
@@ -54,21 +63,25 @@ public class LibraryItemService {
                 0, 0, 0
         );
 
+        String libraryImage = CUSTOM_LIBRARY_IMAGES.getOrDefault(
+                gameId.id().toString(),
+                gameInfo.displayImage()
+        );
+
         LibraryItem libraryItem = new LibraryItem(
                 libraryItemId,
                 gameId,
                 playerId,
                 LocalDateTime.now(),
                 "0",
-                gameInfo.displayImage(),
+                libraryImage,
                 gameInfo.screenshots(),
                 0L,
                 false,
                 statistics
         );
 
-        LibraryItem savedItem = libraryItemRepository.addLibraryItem(libraryItem);
-        return savedItem;
+        return libraryItemRepository.addLibraryItem(libraryItem);
     }
 
     @Transactional(readOnly = true)
