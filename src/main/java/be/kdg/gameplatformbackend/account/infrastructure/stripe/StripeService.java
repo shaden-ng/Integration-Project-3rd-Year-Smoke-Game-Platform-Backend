@@ -12,11 +12,9 @@ import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
 import com.stripe.model.EventDataObjectDeserializer;
-import com.stripe.model.LineItemCollection;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 import com.stripe.param.checkout.SessionCreateParams;
-import com.stripe.param.checkout.SessionListLineItemsParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -148,33 +146,32 @@ public class StripeService {
         }
     }
 
+    //todo, fix deze methode want die is kapot apparently.
     private void handleCheckoutSessionCompleted(Event event) {
         EventDataObjectDeserializer deserializer = event.getDataObjectDeserializer();
-        Session session;
 
-        if (deserializer.getObject().isPresent()) {
-            session = (Session) deserializer.getObject().get();
-        } else {
-            String rawJson = deserializer.getRawJson();
-            try {
-                ObjectMapper mapper = new ObjectMapper();
-                session = mapper.readValue(rawJson, Session.class);
-            } catch (Exception e) {
-                throw new RuntimeException("Unable to parse session from raw JSON", e);
-            }
+        if (deserializer.getObject().isEmpty()) {
+            logger.warn("Stripe event object could not be deserialized, skipping event {}", event.getId());
+            return;
         }
+
+        Session session = (Session) deserializer.getObject().get();
+
+        logger.info("Checkout session completed: {}", session.getId());
+        logger.info("Metadata: {}", session.getMetadata());
 
         String basketIdStr = session.getMetadata().get("basketId");
+
+        if (basketIdStr == null) {
+            logger.error("Missing basketId metadata on session {}", session.getId());
+            return;
+        }
         BasketId basketId = new BasketId(UUID.fromString(basketIdStr));
 
-        try {
-            LineItemCollection lineItems = session.listLineItems(
-                    SessionListLineItemsParams.builder().setLimit(100L).build()
-            );
-        } catch (StripeException e) {
-            throw new RuntimeException("Failed to fetch line items", e);
-        }
+        logger.info("Basket ID: " + basketId.id());
 
         basketService.checkout(basketId);
+        logger.info("Basket checked out successfully");
+
     }
 }

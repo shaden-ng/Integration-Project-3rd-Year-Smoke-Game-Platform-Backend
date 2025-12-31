@@ -12,11 +12,11 @@ import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.shared.application.exceptions.BusinessRuleViolation;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -37,19 +37,38 @@ public class BasketService {
         Set<GameId> ownedGames = items.stream().map(LibraryItem::getGameId).collect(Collectors.toSet());
         if(ownedGames.contains(gameId)) throw new BusinessRuleViolation("You already have this game in your library.");
 
-        Basket basket = basketRepository.findByPlayerId(playerId);
+        Basket basket = basketRepository.findByPlayerId(playerId).orElseGet(() -> new Basket(
+                new BasketId(UUID.randomUUID()),
+                playerId,
+                new HashSet<>()
+        ));
+
         basket.addGame(gameId);
         basketRepository.save(basket);
     }
 
     public void removeFromBasket(PlayerId playerId, GameId gameId) {
-        Basket basket = basketRepository.findByPlayerId(playerId);
+        Basket basket = basketRepository.findByPlayerId(playerId).orElseThrow(() -> new NotFoundException("Could not find basket for player with id: "+playerId.id()));
         basket.removeGame(gameId);
         basketRepository.save(basket);
     }
 
     public BasketDto getBasketFromPlayer(PlayerId playerId) {
-        Basket basket = basketRepository.findByPlayerId(playerId);
+        Optional<Basket> optionalBasket = basketRepository.findByPlayerId(playerId);
+
+        Basket basket;
+        if (optionalBasket.isPresent()) {
+            basket = optionalBasket.get();
+        } else {
+            basket = new Basket(
+                    new BasketId(UUID.randomUUID()),
+                    playerId,
+                    new HashSet<>()
+            );
+            basketRepository.save(basket);
+        }
+
+
         Set<GameDto> gameDtos = basket.getGameIds().stream()
                 .map(gameApi::getGameInfo)
                 .map(info -> new GameDto(
@@ -76,7 +95,10 @@ public class BasketService {
         );
     }
     public BasketDto getBasketById(BasketId basketId){
-        Basket basket = basketRepository.findById(basketId);
+        Basket basket = basketRepository.findById(basketId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Basket not found with id: " + basketId.id()
+                ));
         Set<GameDto> gameDtos = basket.getGameIds().stream()
                 .map(gameApi::getGameInfo)
                 .map(info -> new GameDto(
@@ -104,11 +126,13 @@ public class BasketService {
     }
 
     public void checkout(BasketId basketId) {
-        Basket basket = basketRepository.findById(basketId);
-
+        Basket basket = basketRepository.findById(basketId).orElseThrow(() -> new NotFoundException("Could not find basket with id: "+basketId.id()));
+        if (basket.getGameIds().isEmpty()) {
+            return;
+        }
         List<DomainEvent> events = basket.checkout();
-
         basketRepository.save(basket);
+
         for (DomainEvent event : events) {
             if (event instanceof BasketCheckedOut(PlayerId playerId, List<GameId> purchasedGames)) {
                 purchasedGames.forEach(gameId ->

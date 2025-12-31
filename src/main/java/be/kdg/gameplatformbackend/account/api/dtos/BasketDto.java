@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.UUID;
 
 public record BasketDto(
-        UUID basketId,
+        UUID id,
         UUID playerId,
         Set<GameDto> games
 ) {

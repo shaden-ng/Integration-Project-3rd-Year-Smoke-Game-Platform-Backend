@@ -41,7 +41,7 @@ class StripeServiceIntegrationTest {
 
     @Test
     void shouldCreatePaymentSession() {
-        // Arrange
+        // Arrange e
         UUID playerId = UUID.randomUUID();
         GameId gameId = new GameId(UUID.randomUUID());
         String[] screenshots = {};
