@@ -11,9 +11,6 @@ public record GameId(UUID id) {
     public GameId {
         Assert.notNull(id, "value must not be null");
     }
-    public NotFoundException notFound() {
-        return new NotFoundException("Game [" + id + "] not found");
-    }
 
     @Override
     public boolean equals(Object o) {
