@@ -78,9 +78,7 @@ class MatchServiceUnitTest {
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now()));
         assertTrue(thrown.getMessage().contains("Lobby not found"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -91,9 +89,7 @@ class MatchServiceUnitTest {
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, nonHostId, gameInstanceId, LocalDateTime.now());
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.createMatch(lobbyId, nonHostId, gameInstanceId, LocalDateTime.now()));
         assertTrue(thrown.getMessage().contains("Only lobby host can create a match"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -105,9 +101,7 @@ class MatchServiceUnitTest {
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(waitingLobby));
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now()));
         assertTrue(thrown.getMessage().contains("Lobby must be in progress to create a match"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -118,9 +112,7 @@ class MatchServiceUnitTest {
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.createMatch(lobbyId, hostId, null, LocalDateTime.now());
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.createMatch(lobbyId, hostId, null, LocalDateTime.now()));
         assertTrue(thrown.getMessage().contains("Game instance ID is required"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -149,9 +141,7 @@ class MatchServiceUnitTest {
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.finishMatch(matchId);
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.finishMatch(matchId));
         assertTrue(thrown.getMessage().contains("Match not found"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -163,9 +153,7 @@ class MatchServiceUnitTest {
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> {
-            matchService.finishMatch(matchId);
-        });
+        assertThrows(IllegalStateException.class, () -> matchService.finishMatch(matchId));
         verify(matchRepository, never()).saveMatch(any());
     }
 
@@ -193,9 +181,7 @@ class MatchServiceUnitTest {
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> {
-            matchService.cancelMatch(matchId);
-        });
+        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, () -> matchService.cancelMatch(matchId));
         assertTrue(thrown.getMessage().contains("Match not found"));
         verify(matchRepository, never()).saveMatch(any());
     }
@@ -207,9 +193,7 @@ class MatchServiceUnitTest {
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
 
         // Act & Assert
-        assertThrows(IllegalStateException.class, () -> {
-            matchService.cancelMatch(matchId);
-        });
+        assertThrows(IllegalStateException.class, () -> matchService.cancelMatch(matchId));
         verify(matchRepository, never()).saveMatch(any());
     }
 }
