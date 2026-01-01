@@ -5,7 +5,7 @@ import java.util.Optional;
 
 public interface MatchRepository {
 
-    Match saveMatch(Match match);
+    void saveMatch(Match match);
 
     Optional<Match> getMatchById(MatchId matchId);
 
@@ -14,4 +14,6 @@ public interface MatchRepository {
     Optional<Match> findByLobbyId(LobbyId lobbyId);
 
     void deleteMatch(MatchId matchId);
+
+    boolean existsByLobbyId(LobbyId lobbyId);
 }

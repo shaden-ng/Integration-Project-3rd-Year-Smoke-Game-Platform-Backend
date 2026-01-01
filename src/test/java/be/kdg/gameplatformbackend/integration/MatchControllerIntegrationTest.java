@@ -87,13 +87,14 @@ class MatchControllerIntegrationTest {
 
     @Test
     void getMatch_ShouldReturnMatch_WhenMatchExists() throws Exception {
-        Match match = new Match(new MatchId(UUID.randomUUID()), lobbyId);
-        Match savedMatch = matchRepository.saveMatch(match);
+        MatchId matchId = new MatchId(UUID.randomUUID());
+        Match match = new Match(matchId, lobbyId);
+        matchRepository.saveMatch(match);
 
-        mockMvc.perform(get("/api/matches/{matchId}", savedMatch.getId().id())
+        mockMvc.perform(get("/api/matches/{matchId}", matchId.id())
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(savedMatch.getId().id().toString()))
+                .andExpect(jsonPath("$.id").value(matchId.id().toString()))
                 .andExpect(jsonPath("$.lobbyId").value(lobbyId.id().toString()))
                 .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
     }
@@ -101,13 +102,14 @@ class MatchControllerIntegrationTest {
 
     @Test
     void cancelMatch_ShouldUpdateMatchStatus_WhenMatchIsInProgress() throws Exception {
-        Match match = new Match(new MatchId(UUID.randomUUID()), lobbyId);
-        Match savedMatch = matchRepository.saveMatch(match);
+        MatchId matchId = new MatchId(UUID.randomUUID());
+        Match match = new Match(matchId, lobbyId);
+        matchRepository.saveMatch(match);
 
-        mockMvc.perform(post("/api/matches/{matchId}/cancel", savedMatch.getId().id())
+        mockMvc.perform(post("/api/matches/{matchId}/cancel", matchId.id())
                         .contentType(MediaType.APPLICATION_JSON).with(csrf()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(savedMatch.getId().id().toString()))
+                .andExpect(jsonPath("$.id").value(matchId.id().toString()))
                 .andExpect(jsonPath("$.status").value("CANCELLED"))
                 .andExpect(jsonPath("$.endTime").exists());
     }

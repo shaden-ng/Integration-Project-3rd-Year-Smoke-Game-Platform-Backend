@@ -60,7 +60,6 @@ class MatchServiceUnitTest {
     void testCreateMatchSuccess() {
         // Arrange
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
-        when(matchRepository.saveMatch(any(Match.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
         Match createdMatch = matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
@@ -133,7 +132,7 @@ class MatchServiceUnitTest {
         // Arrange
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(inProgressMatch));
         ArgumentCaptor<Match> matchCaptor = ArgumentCaptor.forClass(Match.class);
-        when(matchRepository.saveMatch(matchCaptor.capture())).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(matchRepository).saveMatch(matchCaptor.capture());
 
         // Act
         Match finishedMatch = matchService.finishMatch(matchId);
@@ -177,7 +176,7 @@ class MatchServiceUnitTest {
         // Arrange
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(inProgressMatch));
         ArgumentCaptor<Match> matchCaptor = ArgumentCaptor.forClass(Match.class);
-        when(matchRepository.saveMatch(matchCaptor.capture())).thenAnswer(invocation -> invocation.getArgument(0));
+        doNothing().when(matchRepository).saveMatch(matchCaptor.capture());
 
         // Act
         Match cancelledMatch = matchService.cancelMatch(matchId);

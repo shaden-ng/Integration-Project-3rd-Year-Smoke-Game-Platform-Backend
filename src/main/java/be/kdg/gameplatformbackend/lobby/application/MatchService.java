@@ -23,6 +23,11 @@ public class MatchService {
     }
 
     public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {
+        if (matchRepository.existsByLobbyId(lobbyId)) {
+            return matchRepository.findByLobbyId(lobbyId)
+                    .orElseThrow();
+        }
+
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
 
@@ -47,7 +52,8 @@ public class MatchService {
                 null
         );
 
-        return matchRepository.saveMatch(match);
+        matchRepository.saveMatch(match);
+        return match;
     }
 
     public Optional<Match> getMatchById(MatchId matchId) {
@@ -67,7 +73,8 @@ public class MatchService {
                 .orElseThrow(() -> new IllegalArgumentException("Match not found: " + matchId));
 
         match.finishMatch();
-        return matchRepository.saveMatch(match);
+        matchRepository.saveMatch(match);
+        return match;
     }
 
     public Match cancelMatch(MatchId matchId) {
@@ -75,6 +82,7 @@ public class MatchService {
                 .orElseThrow(() -> new IllegalArgumentException("Match not found: " + matchId));
 
         match.cancelMatch();
-        return matchRepository.saveMatch(match);
+        matchRepository.saveMatch(match);
+        return match;
     }
 }

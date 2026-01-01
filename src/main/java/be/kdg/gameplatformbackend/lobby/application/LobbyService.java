@@ -149,6 +149,8 @@ public class LobbyService {
             throw new IllegalArgumentException("Not all players are ready");
         }
 
+        //TODO bug is here maybe
+
         lobby.startGame();
 
         Lobby savedLobby = lobbyRepository.saveLobby(lobby);
