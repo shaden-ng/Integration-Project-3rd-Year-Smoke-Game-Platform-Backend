@@ -5,6 +5,8 @@ import be.kdg.gameplatformbackend.achievement.domain.AchievementId;
 import be.kdg.gameplatformbackend.achievement.domain.AchievementRepository;
 import be.kdg.gameplatformbackend.achievement.infrastructure.achievement.jpa.JpaAchievementEntity;
 import be.kdg.gameplatformbackend.achievement.infrastructure.achievement.jpa.JpaAchievementRepository;
+import be.kdg.gameplatformbackend.games.*;
+import be.kdg.gameplatformbackend.games.domain.*;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -30,6 +32,13 @@ public class DbAchievementRepository implements AchievementRepository {
     public Optional<Achievement> getAchievementById(AchievementId achievementId) {
         return jpaRepository.findById(achievementId.id())
                 .map(JpaAchievementEntity::toDomain);
+    }
+
+    @Override
+    public List<Achievement> getAchievementsByGameId(GameId gameId) {
+        return jpaRepository.findByGameId(gameId.id()).stream()
+                .map(JpaAchievementEntity::toDomain)
+                .collect(Collectors.toList());
     }
 
     @Override

@@ -6,7 +6,8 @@ INSERT INTO players (id, user_name, email, password, profile_picture, points)
 VALUES
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
     ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
-    ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
+    ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100),
+('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
 
 
 /*
@@ -167,20 +168,6 @@ VALUES
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Windows 10 / Console / Mobile'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', '8 GB RAM recommended'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Stable internet connection');
-
-/*
- Achievements
-*/
-INSERT INTO achievements (id, name, description, icon_url, points_reward)
-VALUES
-    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'First Steps', 'Play your first game', 'https://example.com/icons/first-steps.png', 10),
-    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'Game Collector', 'Own 5 games in your library', 'https://example.com/icons/collector.png', 25),
-    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'Victory!', 'Win your first match', 'https://example.com/icons/victory.png', 15),
-    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'Social Butterfly', 'Join 10 different lobbies', 'https://example.com/icons/social.png', 20),
-    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'Marathon Gamer', 'Play for 10 hours total', 'https://example.com/icons/marathon.png', 50),
-    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'High Scorer', 'Reach a score of 1000 or more', 'https://example.com/icons/high-score.png', 30),
-    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'Game Master', 'Win 10 matches', 'https://example.com/icons/master.png', 100);
-
 /*
  Player Achievements
 */
@@ -257,3 +244,32 @@ VALUES
     TRUE,
     NOW() - INTERVAL '3 days'
 );
+
+/*
+ Achievements (Linked to Games)
+*/
+INSERT INTO achievements (id, game_id, name, description, icon_url, points_reward)
+VALUES
+    -- Achievements for Super Mario (aaaa1111...)
+    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
+     'First Steps', 'Complete your first level in Super Mario', 'https://example.com/icons/mario-steps.png', 10),
+
+    -- Achievements for Zelda (bbbb2222...)
+    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+     'Victory!', 'Defeat your first boss in Zelda', 'https://example.com/icons/zelda-victory.png', 15),
+    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+     'Game Master', 'Complete the main quest in Zelda', 'https://example.com/icons/master.png', 100),
+
+    -- Achievements for Minecraft (cccc3333...)
+    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',
+     'Game Collector', 'Mine 1000 blocks in Minecraft', 'https://example.com/icons/minecraft-mine.png', 25),
+    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'cccc3333-3333-3333-3333-cccccccccccc',
+     'High Scorer', 'Build a structure at the height limit', 'https://example.com/icons/high-score.png', 30),
+
+    -- Achievements for Among Us (dddd4444...)
+    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'dddd4444-4444-4444-4444-dddddddddddd',
+     'Social Butterfly', 'Complete all tasks as a crewmate', 'https://example.com/icons/social.png', 20),
+
+    -- Achievements for Fortnite (eeee5555...)
+    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'eeee5555-5555-5555-5555-eeeeeeeeeeee',
+     'Marathon Gamer', 'Survive until the final circle 10 times', 'https://example.com/icons/marathon.png', 50);

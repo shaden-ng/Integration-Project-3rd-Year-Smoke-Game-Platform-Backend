@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.*;
 import be.kdg.gameplatformbackend.account.domain.player.*;
 import be.kdg.gameplatformbackend.achievement.domain.*;
+import be.kdg.gameplatformbackend.games.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import org.springframework.stereotype.Service;
@@ -31,9 +32,10 @@ public class AchievementService {
         this.notificationService = notificationService;
     }
 
-    public Achievement createAchievement(String name, String description, String iconUrl, int pointsReward) {
+    public Achievement createAchievement(String name, GameId gameId, String description, String iconUrl, int pointsReward) {
         Achievement achievement = new Achievement(
                 new AchievementId(UUID.randomUUID()),
+                gameId,
                 name,
                 description,
                 iconUrl,
