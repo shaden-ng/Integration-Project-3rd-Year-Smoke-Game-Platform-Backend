@@ -3,6 +3,7 @@ package be.kdg.gameplatformbackend.achievement.api;
 import be.kdg.gameplatformbackend.achievement.api.dto.*;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.*;
+import be.kdg.gameplatformbackend.games.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +25,7 @@ public class AchievementController {
     public ResponseEntity<AchievementDto> createAchievement(@RequestBody CreateAchievementRequest request) {
         Achievement achievement = achievementService.createAchievement(
                 request.name(),
+                new GameId(request.gameId()),
                 request.description(),
                 request.iconUrl(),
                 request.pointsReward()
