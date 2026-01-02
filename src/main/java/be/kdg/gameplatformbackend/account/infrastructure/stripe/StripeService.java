@@ -32,6 +32,8 @@ public class StripeService {
     private String webhookSecret;
     private final BasketService basketService;
     private static final Logger logger = LoggerFactory.getLogger(StripeService.class);
+    @Value("${gameplatform.frontend}")
+    private String url;
 
     public StripeService(BasketService basketService,
                          @Value("${stripe.secretKey}") String secretKey,
@@ -67,19 +69,16 @@ public class StripeService {
                             .build();
                 }).toList();
 
-        //todo: frontend succes page for order
-        String successUrl = String.format(
-                "http://localhost:8888/example/orderTracking.html?orderId=%s", basketId.id()
-        );
-        //todo: frontend cancel page for order
+        String successUrl = url+"/succes";
+        String cancelUrl = url+"/cancelled";
+
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl(successUrl)
-                .setCancelUrl("http://localhost:8888/example/ordercancel.html")
+                .setCancelUrl(cancelUrl)
                 .addAllLineItem(lineItems)
                 .putMetadata("basketId", basketId.id().toString())
                 .build();
-
 
         Session session;
         try {
