@@ -2,6 +2,7 @@ package be.kdg.gameplatformbackend.achievement.infrastructure.achievement.jpa;
 
 import be.kdg.gameplatformbackend.achievement.domain.Achievement;
 import be.kdg.gameplatformbackend.achievement.domain.AchievementId;
+import be.kdg.gameplatformbackend.games.*;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,6 +16,7 @@ import java.util.UUID;
 public class JpaAchievementEntity {
     @Id
     private UUID id;
+    private UUID gameId;
     private String name;
     private String description;
     private String iconUrl;
@@ -25,6 +27,7 @@ public class JpaAchievementEntity {
     public static JpaAchievementEntity fromDomain(Achievement achievement) {
         return new JpaAchievementEntity(
                 achievement.getId().id(),
+                achievement.getGameId().id(),
                 achievement.getName(),
                 achievement.getDescription(),
                 achievement.getIconUrl(),
@@ -35,6 +38,7 @@ public class JpaAchievementEntity {
     public Achievement toDomain() {
         return new Achievement(
                 new AchievementId(id),
+                new GameId(gameId),
                 name,
                 description,
                 iconUrl,

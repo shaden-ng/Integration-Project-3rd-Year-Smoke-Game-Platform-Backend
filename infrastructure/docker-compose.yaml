@@ -10,7 +10,7 @@ services:
       POSTGRES_DB: 'postgres'
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - '5443:5432'
+      - '5446:5432'
     networks:
       - backend
     volumes:
@@ -23,8 +23,8 @@ services:
       RABBITMQ_DEFAULT_USER: 'user'
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
-      - "5672:5672" #AMQP
-      - "15672:15672" #MGMT
+      - "5675:5672" #AMQP
+      - "15675:15672" #MGMT
     networks:
       - backend
     volumes:
@@ -70,7 +70,6 @@ services:
 networks:
   kc:
     name: kc-network
-    external: true
   backend:
     name: back-network
     external: true
