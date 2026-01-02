@@ -27,7 +27,6 @@ services:
       - "15675:15672" #MGMT
     networks:
       - backend
-      - kdg-back-network
     volumes:
       - ./rabbitmq/data/:/var/lib/rabbitmq/
       - ./rabbitmq/log/:/var/log/rabbitmq/
@@ -73,8 +72,6 @@ networks:
     name: kc-network
   backend:
     name: back-network
-    external: true
-  kdg-back-network:
     external: true
 
 #  frontend: TODO
