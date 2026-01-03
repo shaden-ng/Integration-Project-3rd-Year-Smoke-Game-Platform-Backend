@@ -45,7 +45,7 @@ public class FriendshipService {
 
     public Friendship acceptFriendRequest(UUID playerId, UUID senderId) {
 
-        if (playerId.equals(senderId)) throw new FriendRequestException("Only receiver can accept");
+        if (playerId.equals(senderId)) throw new FriendRequestException("Only receiver can accept friend request");
 
         Friendship friendship = getFriendship(senderId,playerId);
 
@@ -63,5 +63,11 @@ public class FriendshipService {
                         ? f.getReceiver().id()
                         : f.getSender().id())
                 .toList();
+    }
+
+    public void rejectFriendRequest(UUID playerId, UUID senderId) {
+        if (playerId.equals(senderId)) throw new FriendRequestException("Only receiver can reject friend request");
+        Friendship friendship = getFriendship(senderId,playerId);
+        dbFriendshipRepository.deleteFriendship(friendship.getId());
     }
 }

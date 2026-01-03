@@ -44,21 +44,35 @@ Library Items
 
 INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
 
--- -- vonak user gets reversi
--- UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
---                  '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
---                  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
---                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
---                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
---
--- -- test user gets reversi
--- UNION ALL SELECT '88444444-0000-0000-0011-444444888888'::uuid,
---                  '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
---                  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
---                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
---                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+-- test user gets TTT
+SELECT '88444444-0000-1111-0000-444444444488'::uuid,
+                 '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
+                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
-SELECT '22222222-0000-1111-0000-222222222222'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
+-- vonak user gets TTT
+UNION ALL SELECT '88444444-1111-0000-1111-444444888888'::uuid,
+                 '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
+                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+
+-- vonak user gets reversi
+UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
+                 '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://plays.org/screenshots/play-reversi-number-of-players.png'
+
+-- test user gets reversi
+UNION ALL SELECT '88444444-0000-0000-0011-444444888888'::uuid,
+                 '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- Reversi Game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://plays.org/screenshots/play-reversi-number-of-players.png'
+
+UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
 UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
 
 UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid

@@ -21,11 +21,10 @@ public class DbMatchRepository implements MatchRepository {
     }
 
     @Override
-    public Match saveMatch(Match match) {
+    public void saveMatch(Match match) {
         logger.debug("Saving match: {}", match.getId().id());
         JpaMatchEntity entity = JpaMatchEntity.fromDomain(match);
-        JpaMatchEntity saved = jpaRepository.save(entity);
-        return saved.toDomain();
+        jpaRepository.save(entity);
     }
 
     @Override
@@ -54,5 +53,11 @@ public class DbMatchRepository implements MatchRepository {
     public void deleteMatch(MatchId matchId) {
         logger.debug("Deleting match: {}", matchId.id());
         jpaRepository.deleteById(matchId.id());
+    }
+
+    @Override
+    public boolean existsByLobbyId(LobbyId lobbyId) {
+        logger.debug("Checking existence of match for lobby: {}", lobbyId.id());
+        return jpaRepository.findByLobbyId(lobbyId.id()).isPresent();
     }
 }
