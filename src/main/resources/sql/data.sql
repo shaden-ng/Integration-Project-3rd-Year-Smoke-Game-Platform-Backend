@@ -19,11 +19,8 @@ VALUES
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png','https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg', 'Nintendo', '1986-02-21'),
     ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
     ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg', 'InnerSloth', '2018-06-15'),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25'),
-    ('550e8400-e29b-41d4-a716-446655440000', 'Tic-Tac-Toe', 'Classic 3x3 Tic-Tac-Toe game', 100, 'http://localhost:5174', 2, 2, 'https://m.media-amazon.com/images/I/81t1JR00lDL.png','https://m.media-amazon.com/images/I/81t1JR00lDL.png', 'TTT', '2017-07-25');
-/*
- TODO remove
-*/
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25');
+
 
 /*
  Game Screenshots
@@ -41,23 +38,14 @@ VALUES
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-119.jpg');
 
 /*
- TODO normally persist from TTT service when ran but I will keep it for testing purposes for now
-*/
-
-/*
 Library Items
 */
 
--- admin user gets TTT
+
 INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
-SELECT '99444444-0000-1111-0000-444444444499'::uuid,
-                 '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid,
-                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
-                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
-                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
 -- test user gets TTT
-UNION ALL SELECT '88444444-0000-1111-0000-444444444488'::uuid,
+SELECT '88444444-0000-1111-0000-444444444488'::uuid,
                  '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
                  '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
@@ -193,7 +181,8 @@ VALUES
     -- Admin achievements
     ('bbbb0006-0006-0006-0006-bbbbbbbbbb06', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-05 08:00:00'),
     ('bbbb0007-0007-0007-0007-bbbbbbbbbb07', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-12 12:30:00'),
-    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00');
+    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00'),
+    ('bbbb0009-0009-0009-0009-bbbbbbbbbb09', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0007-0007-0007-0007-aaaaaaaaa007', TIMESTAMP '2025-01-26 00:00:00');
 
 /*
  Notifications
@@ -254,30 +243,30 @@ VALUES
 );
 
 /*
- Achievements (Linked to Games)
+ Achievements
 */
 INSERT INTO achievements (id, game_id, name, description, icon_url, points_reward)
 VALUES
-    -- Achievements for Super Mario (aaaa1111...)
+    -- Achievements for Super Mario
     ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
      'First Steps', 'Complete your first level in Super Mario', 'https://example.com/icons/mario-steps.png', 10),
 
-    -- Achievements for Zelda (bbbb2222...)
+    -- Achievements for Zelda
     ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Victory!', 'Defeat your first boss in Zelda', 'https://example.com/icons/zelda-victory.png', 15),
+     'Victory!', 'Defeat your first boss in Zelda', 'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463', 15),
     ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Game Master', 'Complete the main quest in Zelda', 'https://example.com/icons/master.png', 100),
+     'Game Master', 'Complete the main quest in Zelda', 'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop', 100),
 
-    -- Achievements for Minecraft (cccc3333...)
+    -- Achievements for Minecraft
     ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',
      'Game Collector', 'Mine 1000 blocks in Minecraft', 'https://example.com/icons/minecraft-mine.png', 25),
     ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'cccc3333-3333-3333-3333-cccccccccccc',
      'High Scorer', 'Build a structure at the height limit', 'https://example.com/icons/high-score.png', 30),
 
-    -- Achievements for Among Us (dddd4444...)
+    -- Achievements for Among Us
     ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'dddd4444-4444-4444-4444-dddddddddddd',
      'Social Butterfly', 'Complete all tasks as a crewmate', 'https://example.com/icons/social.png', 20),
 
-    -- Achievements for Fortnite (eeee5555...)
+    -- Achievements for Fortnite
     ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'eeee5555-5555-5555-5555-eeeeeeeeeeee',
      'Marathon Gamer', 'Survive until the final circle 10 times', 'https://example.com/icons/marathon.png', 50);

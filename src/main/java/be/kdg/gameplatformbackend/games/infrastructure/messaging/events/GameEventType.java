@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events;
+package be.kdg.gameplatformbackend.games.infrastructure.messaging.events;
 
 public enum GameEventType {
     GAME_REGISTERED,

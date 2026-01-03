@@ -15,6 +15,7 @@ variables:
   SPRING_RABBITMQ_PASSWORD: password
   SPRING_SECURITY_OAUTH2_SET_URI: http://localhost:8180/realms/smoke/protocol/openid-connect/certs
   SPRING_SECURITY_OAUTH2_ISSUER_URI: http://localhost:8180/realms/smoke
+  GAMEPLATFORM_FRONTEND: http://localhost:1573
 
 compile-job:
   stage: compile

@@ -1,12 +1,13 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
+import be.kdg.gameplatformbackend.achievement.AchievementRegistrationDto;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import static org.awaitility.Awaitility.await;
@@ -66,12 +68,25 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                "https://example.com/tttdiplay.jpg",
+                "https://example.com/tictactoe-display.jpg",
                 new String[]{"https://example.com/tictactoe-screen1.jpg"},
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
-                "",
-                LocalDateTime.now()
+                "Developer Team",
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         // When
@@ -103,12 +118,25 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                "https://example.com/tttdiplay.jpg",
+                "https://example.com/tictactoe-display.jpg",
                 new String[]{"https://example.com/tictactoe-screen1.jpg"},
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
-                "",
-                LocalDateTime.now()
+                "Developer Team",
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         rabbitTemplate.convertAndSend(
