@@ -7,7 +7,7 @@ VALUES
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
     ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
     ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100),
-('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
+    ('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
 
 
 /*
