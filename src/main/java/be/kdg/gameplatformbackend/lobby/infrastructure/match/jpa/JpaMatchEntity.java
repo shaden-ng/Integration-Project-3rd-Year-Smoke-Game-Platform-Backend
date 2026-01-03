@@ -18,7 +18,6 @@ public class JpaMatchEntity {
     @Id
     private UUID id;
 
-    @Column(nullable = false)
     private UUID lobbyId;
 
     @Column(nullable = false)
@@ -36,7 +35,7 @@ public class JpaMatchEntity {
     public static JpaMatchEntity fromDomain(Match match) {
         return new JpaMatchEntity(
                 match.getId().id(),
-                match.getLobbyId().id(),
+                match.getLobbyId() != null ? match.getLobbyId().id() : null,
                 match.getGameInstanceId(),
                 match.getStatus(),
                 match.getStartTime(),
@@ -47,7 +46,7 @@ public class JpaMatchEntity {
     public Match toDomain() {
         return new Match(
                 new MatchId(id),
-                new LobbyId(lobbyId),
+                lobbyId != null ? new LobbyId(lobbyId) : null,
                 gameInstanceId,
                 status,
                 startTime,

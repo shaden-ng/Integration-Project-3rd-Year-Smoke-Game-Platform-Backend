@@ -86,6 +86,14 @@ public class GameEventListener {
     public void handleGameStarted(GameStartedEvent event) {
         logger.info("Received a GameStarted event for a game instance of: {}", event.gameInstanceId());
 
+        if (event.lobbyId() == null) {
+            matchService.createMatchWithoutLobby(
+                    event.gameInstanceId(),
+                    event.timestamp()
+            );
+            return;
+        }
+
         try {
             var lobby = lobbyService.getLobbyDetails(new LobbyId(event.lobbyId()));
             matchService.createMatch(
@@ -94,6 +102,8 @@ public class GameEventListener {
                     event.gameInstanceId(),
                     event.timestamp()
             );
+
+
 
             List<PlayerId> playerIds = event.playerIds().stream()
                     .map(PlayerId::new)

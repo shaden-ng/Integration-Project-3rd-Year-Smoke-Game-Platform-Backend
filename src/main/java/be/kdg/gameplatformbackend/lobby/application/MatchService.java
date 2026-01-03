@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -54,10 +53,6 @@ public class MatchService {
         return matchRepository.getMatchById(matchId);
     }
 
-    public List<Match> getMatchesByLobbyId(LobbyId lobbyId) {
-        return matchRepository.findAllByLobbyId(lobbyId);
-    }
-
     public Optional<Match> getMatchByLobbyId(LobbyId lobbyId) {
         return matchRepository.findByLobbyId(lobbyId);
     }
@@ -76,5 +71,22 @@ public class MatchService {
 
         match.cancelMatch();
         return matchRepository.saveMatch(match);
+    }
+
+    public void createMatchWithoutLobby(UUID gameInstanceId, LocalDateTime startTime) {
+        if (gameInstanceId == null) {
+            throw new IllegalArgumentException("Game instance ID is required to create a match");
+        }
+
+        Match match = new Match(
+                new MatchId(UUID.randomUUID()),
+                null,
+                gameInstanceId,
+                GameStatus.IN_PROGRESS,
+                startTime,
+                null
+        );
+
+        matchRepository.saveMatch(match);
     }
 }
