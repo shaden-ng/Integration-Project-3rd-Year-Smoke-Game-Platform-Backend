@@ -6,7 +6,7 @@ import be.kdg.gameplatformbackend.chat.ChatInfo;
 import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
-import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
+import be.kdg.gameplatformbackend.lobby.infrastructure.messaging.LobbyEventPublisher;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;

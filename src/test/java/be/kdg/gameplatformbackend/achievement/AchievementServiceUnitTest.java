@@ -5,6 +5,7 @@ import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.*;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -55,6 +56,7 @@ class AchievementServiceUnitTest {
 
         testAchievement = new Achievement(
                 achievementId,
+                new GameId(UUID.randomUUID()),
                 "First Victory",
                 "Win your first match",
                 "icon.png",
@@ -79,6 +81,7 @@ class AchievementServiceUnitTest {
 
         Achievement result = achievementService.createAchievement(
                 "Test Achievement",
+                new GameId(UUID.randomUUID()),
                 "Description",
                 "icon.png",
                 25
@@ -94,6 +97,7 @@ class AchievementServiceUnitTest {
     void getAllAchievements_ShouldReturnAllAchievements() {
         Achievement achievement2 = new Achievement(
                 new AchievementId(UUID.randomUUID()),
+                new GameId(UUID.randomUUID()),
                 "Second Achievement",
                 "Description 2",
                 "icon2.png",
