@@ -7,7 +7,7 @@ VALUES
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
     ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
     ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100),
-('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
+    ('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
 
 
 /*
@@ -19,11 +19,8 @@ VALUES
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1, 1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png','https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg', 'Nintendo', '1986-02-21'),
     ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
     ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg', 'InnerSloth', '2018-06-15'),
-    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25'),
-    ('550e8400-e29b-41d4-a716-446655440000', 'Tic-Tac-Toe', 'Classic 3x3 Tic-Tac-Toe game', 100, 'http://localhost:8081', 2, 2, 'https://m.media-amazon.com/images/I/81t1JR00lDL.png','https://m.media-amazon.com/images/I/81t1JR00lDL.png', 'TTT', '2017-07-25');
-/*
- TODO remove
-*/
+    ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25');
+
 
 /*
  Game Screenshots
@@ -41,27 +38,12 @@ VALUES
     ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'https://www.rpgfan.com/wp-content/uploads/2020/07/The-Legend-of-Zelda-Breath-of-the-Wild-Screenshot-119.jpg');
 
 /*
- TODO normally persist from TTT service when ran but I will keep it for testing purposes for now
-*/
-
-/*
 Library Items
 */
 
--- admin user gets TTT
-INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
-SELECT '99444444-0000-1111-0000-444444444499'::uuid,
-                 '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid,
-                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
-                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
-                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
--- test user gets TTT
-UNION ALL SELECT '88444444-0000-1111-0000-444444444488'::uuid,
-                 '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
-                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
-                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
-                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
+
 -- -- vonak user gets reversi
 -- UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
 --                  '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
@@ -76,7 +58,7 @@ UNION ALL SELECT '88444444-0000-1111-0000-444444444488'::uuid,
 --                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
 --                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
-UNION ALL SELECT '22222222-0000-1111-0000-222222222222'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
+SELECT '22222222-0000-1111-0000-222222222222'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'::uuid, TIMESTAMP '2025-02-15 15:30:00', '500', 90, FALSE, 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
 UNION ALL SELECT '33333333-0000-1111-0000-333333333333'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'cccc3333-3333-3333-3333-cccccccccccc'::uuid, TIMESTAMP '2025-03-10 10:20:00', '1200', 200, TRUE, g.display_image FROM games g WHERE g.id = 'cccc3333-3333-3333-3333-cccccccccccc'::uuid
 
 UNION ALL SELECT '44444444-0000-1111-0000-444444444444'::uuid, '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid, 'dddd4444-4444-4444-4444-dddddddddddd'::uuid, TIMESTAMP '2025-04-05 14:45:00', '300', 50, FALSE, g.display_image FROM games g WHERE g.id = 'dddd4444-4444-4444-4444-dddddddddddd'::uuid
