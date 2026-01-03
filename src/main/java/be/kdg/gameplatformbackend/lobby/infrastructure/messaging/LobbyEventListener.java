@@ -20,14 +20,14 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class GameLifecycleListener {
-    private static final Logger logger = LoggerFactory.getLogger(GameLifecycleListener.class);
+public class LobbyEventListener {
+    private static final Logger logger = LoggerFactory.getLogger(LobbyEventListener.class);
 
     private final LobbyService lobbyService;
     private final MatchService matchService;
     private final ChatApi chatApi;
 
-    public GameLifecycleListener(LobbyService lobbyService, MatchService matchService, ChatApi chatApi) {
+    public LobbyEventListener(LobbyService lobbyService, MatchService matchService, ChatApi chatApi) {
         this.lobbyService = lobbyService;
         this.matchService = matchService;
         this.chatApi = chatApi;

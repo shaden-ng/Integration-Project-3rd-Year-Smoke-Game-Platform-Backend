@@ -3,7 +3,7 @@ package be.kdg.gameplatformbackend.lobby.infrastructure.messaging;
 import be.kdg.gameplatformbackend.lobby.domain.Lobby;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyPlayer;
 import be.kdg.gameplatformbackend.lobby.infrastructure.messaging.config.LobbyRabbitMQTopology;
-import be.kdg.gameplatformbackend.shared.infrastructure.messaging.config.RabbitMQTopology;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.StartGameRequestEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.messaging.config;
+package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config;
 
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.context.annotation.Bean;
