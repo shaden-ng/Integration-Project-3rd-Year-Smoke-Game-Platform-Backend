@@ -7,8 +7,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class LobbyRabbitMQTopology {
 
-    public static final String EXCHANGE = "game-platform-exchange";
-
     public static final String GAME_STARTED_QUEUE = "platform.game.started";
     public static final String GAME_FINISHED_QUEUE = "platform.game.finished";
 

@@ -7,9 +7,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AchievementRabbitMQTopology {
 
-    //TODO
-    public static final String EXCHANGE = "game-platform-exchange";
-
     public static final String GAME_REGISTRATION_FOR_ACHIEVEMENTS_QUEUE = "achievement.game.registration";
 
     public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
