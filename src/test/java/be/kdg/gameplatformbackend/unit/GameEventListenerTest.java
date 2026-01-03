@@ -66,7 +66,7 @@ class GameEventListenerTest {
                 eq(2),
                 eq(2),
                 eq("tic-tac-toe-banner-image-random"),
-                eq("tic-tac-toe-image-random"),
+                eq("tic-tac-toe-display-image-random"),
                 eq(new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"}),
                 eq(new String[]{"req1", "req2", "req3"}),
                 eq(new String[]{"x", "x", "x"}),
