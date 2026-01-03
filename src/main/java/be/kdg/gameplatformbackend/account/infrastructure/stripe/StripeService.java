@@ -69,7 +69,7 @@ public class StripeService {
                             .build();
                 }).toList();
 
-        String successUrl = url+"/succes";
+        String successUrl = url+"/success";
         String cancelUrl = url+"/cancelled";
 
         SessionCreateParams params = SessionCreateParams.builder()

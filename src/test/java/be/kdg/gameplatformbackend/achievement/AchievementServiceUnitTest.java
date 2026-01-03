@@ -5,7 +5,7 @@ import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.*;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.account.domain.player.Player;
-import be.kdg.gameplatformbackend.games.GameId;
+import be.kdg.gameplatformbackend.games.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,16 +47,18 @@ class AchievementServiceUnitTest {
     private PlayerId playerId;
     private AchievementId achievementId;
     private Achievement testAchievement;
-    private Player testPlayer; //TODO voor Sky. Ik denk da we beter playerinfo gebruiken en niet player (Bounded context)
+    private Player testPlayer;
+    private GameId gameId;
 
     @BeforeEach
     void setUp() {
         playerId = new PlayerId(UUID.randomUUID());
         achievementId = new AchievementId(UUID.randomUUID());
+        gameId = new GameId(UUID.randomUUID());
 
         testAchievement = new Achievement(
                 achievementId,
-                new GameId(UUID.randomUUID()),
+                gameId,
                 "First Victory",
                 "Win your first match",
                 "icon.png",
@@ -81,7 +83,7 @@ class AchievementServiceUnitTest {
 
         Achievement result = achievementService.createAchievement(
                 "Test Achievement",
-                new GameId(UUID.randomUUID()),
+                gameId,
                 "Description",
                 "icon.png",
                 25
@@ -97,7 +99,7 @@ class AchievementServiceUnitTest {
     void getAllAchievements_ShouldReturnAllAchievements() {
         Achievement achievement2 = new Achievement(
                 new AchievementId(UUID.randomUUID()),
-                new GameId(UUID.randomUUID()),
+                gameId,
                 "Second Achievement",
                 "Description 2",
                 "icon2.png",
