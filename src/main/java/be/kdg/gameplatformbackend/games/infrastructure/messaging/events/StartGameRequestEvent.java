@@ -1,4 +1,4 @@
-package be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events;
+package be.kdg.gameplatformbackend.games.infrastructure.messaging.events;
 
 import java.util.List;
 import java.util.UUID;

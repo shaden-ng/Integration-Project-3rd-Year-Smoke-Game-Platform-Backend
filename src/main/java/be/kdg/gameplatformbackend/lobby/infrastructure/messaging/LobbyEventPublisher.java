@@ -1,9 +1,10 @@
-package be.kdg.gameplatformbackend.lobby.infrastructure.events;
+package be.kdg.gameplatformbackend.lobby.infrastructure.messaging;
 
 import be.kdg.gameplatformbackend.lobby.domain.Lobby;
 import be.kdg.gameplatformbackend.lobby.domain.LobbyPlayer;
+import be.kdg.gameplatformbackend.lobby.infrastructure.messaging.config.LobbyRabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.StartGameRequestEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.StartGameRequestEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -36,7 +37,7 @@ public class LobbyEventPublisher {
 
         rabbitTemplate.convertAndSend(
             RabbitMQTopology.EXCHANGE,
-            RabbitMQTopology.START_GAME_REQUEST_ROUTING_KEY,
+            LobbyRabbitMQTopology.START_GAME_REQUEST_ROUTING_KEY,
             event
         );
 

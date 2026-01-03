@@ -1,12 +1,9 @@
 package be.kdg.gameplatformbackend.unit;
 
-import be.kdg.gameplatformbackend.chat.ChatApi;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.GameId;
-import be.kdg.gameplatformbackend.games.infrastructure.events.GameEventListener;
-import be.kdg.gameplatformbackend.lobby.application.LobbyService;
-import be.kdg.gameplatformbackend.lobby.application.MatchService;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.listeners.GameRegistrationListener;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,20 +23,11 @@ class GameEventListenerTest {
     @Mock
     private GameService gameService;
 
-    @Mock
-    private LobbyService lobbyService;
-
-    @Mock
-    private MatchService matchService;
-
-    @Mock
-    private ChatApi chatApi;
-
-    private GameEventListener gameEventListener;
+    private GameRegistrationListener gameRegistrationListener;
 
     @BeforeEach
     void setUp() {
-        gameEventListener = new GameEventListener(gameService, lobbyService, matchService, chatApi);
+        gameRegistrationListener = new GameRegistrationListener(gameService);
     }
 
     @Test
@@ -57,7 +45,7 @@ class GameEventListenerTest {
                 2,
                 2,
                 "tic-tac-toe-banner-image-random",
-                "tic-tac-toe-image-random",
+                "tic-tac-toe-display-image-random",
                 new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
                 new String[]{"req1", "req2", "req3"},
                 new String[]{"x", "x", "x"},
@@ -66,7 +54,7 @@ class GameEventListenerTest {
         );
 
         // When
-        gameEventListener.handleGameRegistered(event);
+        gameRegistrationListener.handleGameRegistered(event);
 
         // Then
         verify(gameService).registerGame(
@@ -78,7 +66,7 @@ class GameEventListenerTest {
                 eq(2),
                 eq(2),
                 eq("tic-tac-toe-banner-image-random"),
-                eq("tic-tac-toe-image-random"),
+                eq("tic-tac-toe-display-image-random"),
                 eq(new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"}),
                 eq(new String[]{"req1", "req2", "req3"}),
                 eq(new String[]{"x", "x", "x"}),
@@ -101,7 +89,7 @@ class GameEventListenerTest {
                 2,
                 2,
                 "tic-tac-toe-banner-image-random",
-                "tic-tac-toe-image-random",
+                "tic-tac-toe-display-image-random",
                 new String[]{"screenshotOfGame1", "ssOfTTT2", "ssOfWin"},
                 new String[]{"req1", "req2", "req3"},
                 new String[]{"x", "x", "x"},
@@ -113,7 +101,7 @@ class GameEventListenerTest {
                 .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
 
         // Then
-        gameEventListener.handleGameRegistered(event);
+        gameRegistrationListener.handleGameRegistered(event);
 
         // And
         verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
