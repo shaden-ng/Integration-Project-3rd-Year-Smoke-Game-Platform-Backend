@@ -228,30 +228,30 @@ VALUES
 );
 
 /*
- Achievements (Linked to Games)
+ Achievements
 */
 INSERT INTO achievements (id, game_id, name, description, icon_url, points_reward)
 VALUES
-    -- Achievements for Super Mario (aaaa1111...)
+    -- Achievements for Super Mario
     ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
      'First Steps', 'Complete your first level in Super Mario', 'https://example.com/icons/mario-steps.png', 10),
 
-    -- Achievements for Zelda (bbbb2222...)
+    -- Achievements for Zelda
     ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
      'Victory!', 'Defeat your first boss in Zelda', 'https://example.com/icons/zelda-victory.png', 15),
     ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
      'Game Master', 'Complete the main quest in Zelda', 'https://example.com/icons/master.png', 100),
 
-    -- Achievements for Minecraft (cccc3333...)
+    -- Achievements for Minecraft
     ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',
      'Game Collector', 'Mine 1000 blocks in Minecraft', 'https://example.com/icons/minecraft-mine.png', 25),
     ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'cccc3333-3333-3333-3333-cccccccccccc',
      'High Scorer', 'Build a structure at the height limit', 'https://example.com/icons/high-score.png', 30),
 
-    -- Achievements for Among Us (dddd4444...)
+    -- Achievements for Among Us
     ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'dddd4444-4444-4444-4444-dddddddddddd',
      'Social Butterfly', 'Complete all tasks as a crewmate', 'https://example.com/icons/social.png', 20),
 
-    -- Achievements for Fortnite (eeee5555...)
+    -- Achievements for Fortnite
     ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'eeee5555-5555-5555-5555-eeeeeeeeeeee',
      'Marathon Gamer', 'Survive until the final circle 10 times', 'https://example.com/icons/marathon.png', 50);
