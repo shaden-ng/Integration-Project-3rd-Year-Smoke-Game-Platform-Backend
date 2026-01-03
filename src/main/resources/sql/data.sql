@@ -167,7 +167,8 @@ VALUES
     -- Admin achievements
     ('bbbb0006-0006-0006-0006-bbbbbbbbbb06', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0001-0001-0001-0001-aaaaaaaaa001', TIMESTAMP '2025-01-05 08:00:00'),
     ('bbbb0007-0007-0007-0007-bbbbbbbbbb07', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0002-0002-0002-0002-aaaaaaaaa002', TIMESTAMP '2025-01-12 12:30:00'),
-    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00');
+    ('bbbb0008-0008-0008-0008-bbbbbbbbbb08', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0006-0006-0006-0006-aaaaaaaaa006', TIMESTAMP '2025-01-25 15:00:00'),
+    ('bbbb0009-0009-0009-0009-bbbbbbbbbb09', '1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'aaaa0007-0007-0007-0007-aaaaaaaaa007', TIMESTAMP '2025-01-26 00:00:00');
 
 /*
  Notifications
@@ -238,9 +239,9 @@ VALUES
 
     -- Achievements for Zelda
     ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Victory!', 'Defeat your first boss in Zelda', 'https://example.com/icons/zelda-victory.png', 15),
+     'Victory!', 'Defeat your first boss in Zelda', 'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463', 15),
     ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Game Master', 'Complete the main quest in Zelda', 'https://example.com/icons/master.png', 100),
+     'Game Master', 'Complete the main quest in Zelda', 'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop', 100),
 
     -- Achievements for Minecraft
     ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',

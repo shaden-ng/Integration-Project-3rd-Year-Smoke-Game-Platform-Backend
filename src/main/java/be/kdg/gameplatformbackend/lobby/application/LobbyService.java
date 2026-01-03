@@ -6,7 +6,7 @@ import be.kdg.gameplatformbackend.chat.ChatInfo;
 import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.lobby.domain.*;
-import be.kdg.gameplatformbackend.lobby.infrastructure.events.LobbyEventPublisher;
+import be.kdg.gameplatformbackend.lobby.infrastructure.messaging.LobbyEventPublisher;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
@@ -99,7 +99,7 @@ public class LobbyService {
         return lobbyRepository.saveLobby(lobby);
     }
 
-    public Lobby leaveLobby(LobbyId lobbyId, PlayerId playerId) {
+    public void leaveLobby(LobbyId lobbyId, PlayerId playerId) {
 
         PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
 
@@ -116,7 +116,7 @@ public class LobbyService {
         if (lobby.getPlayers().isEmpty()) {
             //TODO IMPORTANT stuur naar games dat die verwijderd moeten worden
             lobbyRepository.deleteLobby(lobbyId);
-            return lobby;
+            return;
         }
 
 
@@ -125,8 +125,8 @@ public class LobbyService {
             lobby.changeHost(newHost.getPlayerId());
         }
 
-            return lobbyRepository.saveLobby(lobby);
-        }
+        lobbyRepository.saveLobby(lobby);
+    }
 
 
     public Lobby setPlayerReady(LobbyId lobbyId, PlayerId playerId, boolean ready) {

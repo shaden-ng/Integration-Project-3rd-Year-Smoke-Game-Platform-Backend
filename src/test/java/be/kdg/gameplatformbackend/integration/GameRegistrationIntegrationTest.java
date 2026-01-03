@@ -6,7 +6,7 @@ import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
 import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
-import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,11 +66,11 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                "https://example.com/tttdiplay.jpg",
+                "https://example.com/tictactoe-display.jpg",
                 new String[]{"https://example.com/tictactoe-screen1.jpg"},
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
-                "",
+                "Developer Team",
                 LocalDateTime.now()
         );
 
@@ -103,11 +103,11 @@ class GameRegistrationIntegrationTest {
                 2,
                 2,
                 "https://example.com/tictactoe.jpg",
-                "https://example.com/tttdiplay.jpg",
+                "https://example.com/tictactoe-display.jpg",
                 new String[]{"https://example.com/tictactoe-screen1.jpg"},
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
-                "",
+                "Developer Team",
                 LocalDateTime.now()
         );
 
