@@ -1,25 +1,25 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config;
 
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import org.springframework.amqp.core.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+
 @Configuration
 public class AchievementRabbitMQTopology {
 
-    public static final String GAME_REGISTRATION_FOR_ACHIEVEMENTS_QUEUE = "achievement.game.registration";
-
-    public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
+    public static final String ACHIEVEMENT_REGISTRATION_QUEUE = "achievement.registration";
 
     @Bean
-    Queue achievementGameRegistrationQueue() {
-        return QueueBuilder.durable(GAME_REGISTRATION_FOR_ACHIEVEMENTS_QUEUE).build();
+    Queue achievementRegistrationQueue() {
+        return QueueBuilder.durable(ACHIEVEMENT_REGISTRATION_QUEUE).build();
     }
 
     @Bean
-    Binding bindGameRegistrationToAchievements(Queue achievementGameRegistrationQueue, TopicExchange gamePlatformExchange) {
-        return BindingBuilder.bind(achievementGameRegistrationQueue)
+    Binding bindAchievementRegistration(Queue achievementRegistrationQueue, TopicExchange gamePlatformExchange) {
+        return BindingBuilder.bind(achievementRegistrationQueue)
                 .to(gamePlatformExchange)
-                .with(GAME_REGISTERED_ROUTING_KEY);
+                .with(RabbitMQTopology.ACHIEVEMENT_REGISTRATION_ROUTING_KEY);
     }
 }

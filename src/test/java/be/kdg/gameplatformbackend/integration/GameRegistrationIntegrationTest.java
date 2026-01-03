@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
+import be.kdg.gameplatformbackend.achievement.AchievementRegistrationDto;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
@@ -21,6 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import static org.awaitility.Awaitility.await;
@@ -71,7 +73,20 @@ class GameRegistrationIntegrationTest {
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
                 "Developer Team",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         // When
@@ -108,7 +123,20 @@ class GameRegistrationIntegrationTest {
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
                 "Developer Team",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         rabbitTemplate.convertAndSend(

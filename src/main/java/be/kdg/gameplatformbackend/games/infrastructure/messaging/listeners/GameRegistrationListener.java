@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.config.GameRabbitMQTopology;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.publisher.GameEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -14,9 +15,11 @@ public class GameRegistrationListener {
     private static final Logger logger = LoggerFactory.getLogger(GameRegistrationListener.class);
 
     private final GameService gameService;
+    private final GameEventPublisher gameEventPublisher;
 
-    public GameRegistrationListener(GameService gameService) {
+    public GameRegistrationListener(GameService gameService, GameEventPublisher gameEventPublisher) {
         this.gameService = gameService;
+        this.gameEventPublisher = gameEventPublisher;
     }
 
     @RabbitListener(queues = GameRabbitMQTopology.GAME_REGISTRATION_QUEUE)
@@ -46,8 +49,14 @@ public class GameRegistrationListener {
                     event.releaseDate()
             );
             logger.info("Successfully registered game: {}", event.gameName());
+
+            if (event.achievements() != null && !event.achievements().isEmpty()) {
+                gameEventPublisher.publishAchievementRegistration(event);
+            }
+
         } catch (Exception e) {
             logger.error("Failed to register game: {}", e.getMessage(), e);
         }
     }
+
 }

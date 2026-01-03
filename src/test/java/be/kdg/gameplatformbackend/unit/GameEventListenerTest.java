@@ -1,16 +1,20 @@
 package be.kdg.gameplatformbackend.unit;
 
+import be.kdg.gameplatformbackend.achievement.AchievementRegistrationDto;
 import be.kdg.gameplatformbackend.games.application.GameService;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.listeners.GameRegistrationListener;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.publisher.GameEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -23,11 +27,14 @@ class GameEventListenerTest {
     @Mock
     private GameService gameService;
 
+    @Mock
+    private GameEventPublisher gameEventPublisherr;
+
     private GameRegistrationListener gameRegistrationListener;
 
     @BeforeEach
     void setUp() {
-        gameRegistrationListener = new GameRegistrationListener(gameService);
+        gameRegistrationListener = new GameRegistrationListener(gameService, gameEventPublisherr);
     }
 
     @Test
@@ -50,7 +57,20 @@ class GameEventListenerTest {
                 new String[]{"req1", "req2", "req3"},
                 new String[]{"x", "x", "x"},
                 "TestTeam",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         // When
@@ -94,7 +114,20 @@ class GameEventListenerTest {
                 new String[]{"req1", "req2", "req3"},
                 new String[]{"x", "x", "x"},
                 "TestTeam",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                List.of(
+                        new AchievementRegistrationDto(
+                                "First Victory",
+                                "Win your first Tic-Tac-Toe game",
+                                "https://example.com/icons/first-win.png",
+                                100
+                        )
+                        , new AchievementRegistrationDto(
+                                "Perfect Game",
+                                "Win without your opponent scoring",
+                                "https://example.com/icons/perfect.png",
+                                250
+                        ))
         );
 
         doThrow(new RuntimeException("Database error"))

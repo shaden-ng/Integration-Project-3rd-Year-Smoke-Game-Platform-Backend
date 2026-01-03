@@ -1,7 +1,10 @@
 package be.kdg.gameplatformbackend.games.infrastructure.messaging.events;
 
+import be.kdg.gameplatformbackend.achievement.AchievementRegistrationDto;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public record GameRegisteredEvent(
@@ -20,7 +23,8 @@ public record GameRegisteredEvent(
         String[] requirements,
         String[] features,
         String developer,
-        LocalDateTime releaseDate
+        LocalDateTime releaseDate,
+        List<AchievementRegistrationDto> achievements
 
 ) implements GameEvent {
     @Override
