@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.messaging;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.chat.ChatApi;
 import be.kdg.gameplatformbackend.chat.ChatInfo;
 import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
@@ -26,11 +27,13 @@ public class LobbyEventListener {
     private final LobbyService lobbyService;
     private final MatchService matchService;
     private final ChatApi chatApi;
+    private final AchievementService achievementService;
 
-    public LobbyEventListener(LobbyService lobbyService, MatchService matchService, ChatApi chatApi) {
+    public LobbyEventListener(LobbyService lobbyService, MatchService matchService, ChatApi chatApi, AchievementService achievementService) {
         this.lobbyService = lobbyService;
         this.matchService = matchService;
         this.chatApi = chatApi;
+        this.achievementService = achievementService;
     }
 
     @RabbitListener(queues = LobbyRabbitMQTopology.GAME_STARTED_QUEUE)
@@ -75,6 +78,11 @@ public class LobbyEventListener {
                 event.gameInstanceId(), event.gameEndResult());
 
         try {
+
+            if (event.winnerId() != null) {
+                achievementService.evaluateGameFinishForAchievements(event);
+            }
+
             Match match = matchService.getMatchByLobbyId(new LobbyId(event.lobbyId()))
                     .orElseThrow(() -> new IllegalArgumentException("No match found for lobby: " + event.lobbyId()));
             matchService.finishMatch(match.getId());

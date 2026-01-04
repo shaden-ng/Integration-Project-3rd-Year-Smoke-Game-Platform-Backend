@@ -4,6 +4,7 @@ import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameMoveMadeEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -50,6 +51,19 @@ public class AchievementEventListener {
         } catch (Exception e) {
             logger.error("Failed to process achievements for game {}: {}",
                     event.gameName(), e.getMessage(), e);
+        }
+    }
+
+    @RabbitListener(queues = AchievementRabbitMQTopology.GAME_MOVE_MADE_QUEUE)
+    public void handleGameMoveMade(GameMoveMadeEvent event) {
+        logger.info("Received GameMoveMadeEvent for game instance: {}, player: {}, move: {}",
+                event.gameInstanceId(), event.playerId(), event.moveNumber());
+
+        try {
+            achievementService.evaluateMoveForAchievements(event);
+            logger.debug("Successfully evaluated achievements for move event");
+        } catch (Exception e) {
+            logger.error("Failed to evaluate achievements for move event: {}", e.getMessage(), e);
         }
     }
 }
