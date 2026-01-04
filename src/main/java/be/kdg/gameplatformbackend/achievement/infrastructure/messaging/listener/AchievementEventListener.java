@@ -28,7 +28,7 @@ public class AchievementEventListener {
 
         PlayerId playerId = new PlayerId(acquiredAchievement.playerId());
         AchievementId achievementId = new AchievementId(acquiredAchievement.achievementId());
-        achievementService.unlockAchievement(playerId,achievementId);
+        achievementService.unlockAchievement(playerId,achievementId, acquiredAchievement.unlockedAt());
     }
 
     @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_REGISTRATION_QUEUE)

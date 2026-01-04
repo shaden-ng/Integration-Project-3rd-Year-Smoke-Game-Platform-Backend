@@ -5,6 +5,7 @@ import java.util.UUID;
 
 public record AchievementAcquiredDto(
         UUID playerId,
-        UUID achievementId
+        UUID achievementId,
+        LocalDateTime unlockedAt
 ) {
 }

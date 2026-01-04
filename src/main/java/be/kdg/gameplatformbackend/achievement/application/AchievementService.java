@@ -55,7 +55,7 @@ public class AchievementService {
                 .orElseThrow(() -> new IllegalArgumentException("Achievement not found: " + achievementId));
     }
 
-    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId) {
+    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId, LocalDateTime unlockedAt) {
         Player player = playerRepository.getPlayerById(playerId)
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
