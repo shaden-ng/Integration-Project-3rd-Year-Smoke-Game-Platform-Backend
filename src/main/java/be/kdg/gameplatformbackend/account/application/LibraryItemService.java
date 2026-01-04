@@ -138,7 +138,7 @@ public class LibraryItemService {
                     .ifPresent(achievement -> {
                         // Check if player already has this achievement
                         if (!achievementService.hasPlayerUnlockedAchievement(playerId, achievement.getId())) {
-                            achievementService.unlockAchievement(playerId, achievement.getId());
+                            achievementService.unlockAchievement(playerId, achievement.getId(),LocalDateTime.now());
                         }
                     });
         } catch (Exception e) {
@@ -161,11 +161,9 @@ public class LibraryItemService {
         List<LibraryItem> items = libraryItemRepository.findByPlayerId(playerId);
 
         return items.stream()
-                .map(item -> {
-                    return gameApi.getGameInfoOptional(item.getGameId())
-                            .map(gameInfo -> LibraryItemResponse.mapToResponse(item, gameInfo.name()))
-                            .orElse(null);
-                })
+                .map(item -> gameApi.getGameInfoOptional(item.getGameId())
+                        .map(gameInfo -> LibraryItemResponse.mapToResponse(item, gameInfo.name()))
+                        .orElse(null))
                 .filter(Objects::nonNull)
                 .toList();
     }

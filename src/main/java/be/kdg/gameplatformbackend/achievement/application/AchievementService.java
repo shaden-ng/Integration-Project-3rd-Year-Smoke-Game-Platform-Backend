@@ -204,7 +204,7 @@ public class AchievementService {
                 int currentProgress = progress.getCurrentProgress();
 
                 if (evaluator.evaluateGameFinished(achievement, event, currentProgress)) {
-                    unlockAchievement(winnerId, achievement.getId());
+                    unlockAchievement(winnerId, achievement.getId(), LocalDateTime.now());
                     progressRepository.delete(progress);
                 } else {
                     progress.incrementProgress(1);
@@ -245,7 +245,7 @@ public class AchievementService {
         int currentProgress = progress.getCurrentProgress();
 
         if (evaluator.evaluateMove(achievement, event, currentProgress)) {
-            unlockAchievement(playerId, achievement.getId());
+            unlockAchievement(playerId, achievement.getId(),LocalDateTime.now());
             progressRepository.delete(progress);
         } else {
 
@@ -264,7 +264,7 @@ public class AchievementService {
             CriteriaEvaluator evaluator
     ) {
         if (evaluator.evaluateMove(achievement, event, 0)) {
-            unlockAchievement(playerId, achievement.getId());
+            unlockAchievement(playerId, achievement.getId(), LocalDateTime.now());
         }
     }
 
