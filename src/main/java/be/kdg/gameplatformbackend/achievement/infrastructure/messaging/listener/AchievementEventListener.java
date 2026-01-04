@@ -1,6 +1,9 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.messaging.listener;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.achievement.AchievementAcquiredDto;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
+import be.kdg.gameplatformbackend.achievement.domain.AchievementId;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
@@ -17,6 +20,15 @@ public class AchievementEventListener {
 
     public AchievementEventListener(AchievementService achievementService) {
         this.achievementService = achievementService;
+    }
+
+    @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_ACQUIRED_QUEUE)
+    public void handleAchievementAcquired(AchievementAcquiredDto acquiredAchievement){
+        logger.info("Received acquired achievement with id {} for player {}",acquiredAchievement.achievementId(), acquiredAchievement.playerId());
+
+        PlayerId playerId = new PlayerId(acquiredAchievement.playerId());
+        AchievementId achievementId = new AchievementId(acquiredAchievement.achievementId());
+        achievementService.unlockAchievement(playerId,achievementId);
     }
 
     @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_REGISTRATION_QUEUE)
