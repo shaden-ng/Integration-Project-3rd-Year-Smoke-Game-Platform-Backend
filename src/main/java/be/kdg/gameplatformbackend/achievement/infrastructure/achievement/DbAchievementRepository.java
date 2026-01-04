@@ -47,4 +47,11 @@ public class DbAchievementRepository implements AchievementRepository {
                 .map(JpaAchievementEntity::toDomain)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public Optional<Achievement> findByGameIdAndDescription(GameId gameId, String description) {
+        return jpaRepository
+                .findByGameIdAndDescriptionIgnoreCase(gameId.id(), description)
+                .map(JpaAchievementEntity::toDomain);
+    }
 }

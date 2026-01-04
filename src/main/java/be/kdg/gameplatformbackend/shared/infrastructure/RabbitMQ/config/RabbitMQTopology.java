@@ -11,6 +11,7 @@ public class RabbitMQTopology {
     public static final String EXCHANGE = "game-platform-exchange";
 
     public static final String ACHIEVEMENT_REGISTRATION_ROUTING_KEY = "achievement.registration";
+    public static final String ACHIEVEMENT_ACQCUIRED_ROUTING_KEY = "achievement.acquired";
 
     @Bean
     TopicExchange gamePlatformExchange() {

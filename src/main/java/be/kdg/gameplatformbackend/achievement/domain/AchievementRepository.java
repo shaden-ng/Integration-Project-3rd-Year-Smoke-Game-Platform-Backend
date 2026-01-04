@@ -10,4 +10,5 @@ public interface AchievementRepository {
     Optional<Achievement> getAchievementById(AchievementId achievementId);
     List<Achievement> findAll();
     List<Achievement> getAchievementsByGameId(GameId gameId);
+    Optional<Achievement> findByGameIdAndDescription(GameId gameId, String description);
 }

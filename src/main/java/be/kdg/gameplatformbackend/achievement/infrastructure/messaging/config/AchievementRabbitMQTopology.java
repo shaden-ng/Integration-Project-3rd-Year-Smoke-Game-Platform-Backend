@@ -8,12 +8,16 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AchievementRabbitMQTopology {
-
     public static final String ACHIEVEMENT_REGISTRATION_QUEUE = "achievement.registration";
+    public static final String ACHIEVEMENT_ACQUIRED_QUEUE = "achievement.acquired";
 
     @Bean
     Queue achievementRegistrationQueue() {
         return QueueBuilder.durable(ACHIEVEMENT_REGISTRATION_QUEUE).build();
+    }
+    @Bean
+    Queue achievementAcquiredQueue() {
+        return QueueBuilder.durable(ACHIEVEMENT_ACQUIRED_QUEUE).build();
     }
 
     @Bean
@@ -21,5 +25,11 @@ public class AchievementRabbitMQTopology {
         return BindingBuilder.bind(achievementRegistrationQueue)
                 .to(gamePlatformExchange)
                 .with(RabbitMQTopology.ACHIEVEMENT_REGISTRATION_ROUTING_KEY);
+    }
+    @Bean
+    Binding bindAchievementRecquired(Queue achievementAcquiredQueue, TopicExchange gamePlatformExchange) {
+        return BindingBuilder.bind(achievementAcquiredQueue)
+                .to(gamePlatformExchange)
+                .with(RabbitMQTopology.ACHIEVEMENT_ACQCUIRED_ROUTING_KEY);
     }
 }
