@@ -1,9 +1,9 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.messaging.listener;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
-import be.kdg.gameplatformbackend.achievement.AchievementAcquiredDto;
+import be.kdg.gameplatformbackend.achievement.AchievementAcquiredMessage;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
-import be.kdg.gameplatformbackend.achievement.domain.AchievementId;
+import be.kdg.gameplatformbackend.achievement.domain.Achievement;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
@@ -23,12 +23,12 @@ public class AchievementEventListener {
     }
 
     @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_ACQUIRED_QUEUE)
-    public void handleAchievementAcquired(AchievementAcquiredDto acquiredAchievement){
-        logger.info("Received acquired achievement with id {} for player {}",acquiredAchievement.achievementId(), acquiredAchievement.playerId());
+    public void handleAchievementAcquired(AchievementAcquiredMessage acquiredAchievement) {
+        logger.info("Received acquired achievement for player {}", acquiredAchievement.playerId());
 
         PlayerId playerId = new PlayerId(acquiredAchievement.playerId());
-        AchievementId achievementId = new AchievementId(acquiredAchievement.achievementId());
-        achievementService.unlockAchievement(playerId,achievementId, acquiredAchievement.unlockedAt());
+        Achievement achievement = achievementService.getAchievementFromGameByDescription(new GameId(acquiredAchievement.gameId()), acquiredAchievement.achievementDescription());
+        achievementService.unlockAchievement(playerId, achievement.getId(), acquiredAchievement.unlockedAt());
     }
 
     @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_REGISTRATION_QUEUE)
