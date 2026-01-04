@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -123,9 +124,11 @@ public class LibraryItemService {
 
         return items.stream()
                 .map(item -> {
-                    GameDto gameInfo = gameApi.getGameInfo(item.getGameId());
-                    return LibraryItemResponse.mapToResponse(item, gameInfo.name());
+                    return gameApi.getGameInfoOptional(item.getGameId())
+                            .map(gameInfo -> LibraryItemResponse.mapToResponse(item, gameInfo.name()))
+                            .orElse(null); // skip missing games
                 })
+                .filter(Objects::nonNull) // remove nulls
                 .toList();
     }
 }

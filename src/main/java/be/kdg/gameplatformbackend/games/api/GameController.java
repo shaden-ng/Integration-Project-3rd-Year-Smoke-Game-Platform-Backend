@@ -58,5 +58,4 @@ public class GameController {
         Game game = gameService.getGameById(new GameId(gameId));
         return ResponseEntity.ok(GameDto.from(game));
     }
-
 }

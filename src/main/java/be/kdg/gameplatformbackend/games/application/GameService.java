@@ -3,6 +3,7 @@ package be.kdg.gameplatformbackend.games.application;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.domain.GameRepository;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -49,10 +51,14 @@ public class GameService {
     }
 
     public Game getGameById(GameId gameId) {
-        return gameRepository.getGameById(gameId).orElseThrow(gameId::notFound);
+        return gameRepository.getGameById(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with ID " + gameId));
     }
 
     public List<Game> getAllGames() {
         return gameRepository.findAll();
+    }
+
+    public Optional<Game> getGameByIdOptional(GameId gameId) {
+        return gameRepository.getGameById(gameId);
     }
 }

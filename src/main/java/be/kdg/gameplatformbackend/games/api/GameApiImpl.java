@@ -7,6 +7,8 @@ import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.GameId;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 public class GameApiImpl implements GameApi {
 
@@ -25,5 +27,10 @@ public class GameApiImpl implements GameApi {
     @Override
     public void validateGameExists(GameId gameId) {
         gameService.getGameById(gameId);
+    }
+
+    @Override //for showing games in library
+    public Optional<GameDto> getGameInfoOptional(GameId gameId) {
+        return gameService.getGameByIdOptional(gameId).map(GameDto::from);
     }
 }
