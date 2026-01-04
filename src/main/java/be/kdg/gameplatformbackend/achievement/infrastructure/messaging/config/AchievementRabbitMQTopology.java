@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 public class AchievementRabbitMQTopology {
 
     public static final String ACHIEVEMENT_REGISTRATION_QUEUE = "achievement.registration";
+    public static final String GAME_MOVE_MADE_QUEUE = "platform.game.move.made";
 
     @Bean
     Queue achievementRegistrationQueue() {
@@ -17,9 +18,21 @@ public class AchievementRabbitMQTopology {
     }
 
     @Bean
+    Queue gameMoveQueue() {
+        return QueueBuilder.durable(GAME_MOVE_MADE_QUEUE).build();
+    }
+
+    @Bean
     Binding bindAchievementRegistration(Queue achievementRegistrationQueue, TopicExchange gamePlatformExchange) {
         return BindingBuilder.bind(achievementRegistrationQueue)
                 .to(gamePlatformExchange)
                 .with(RabbitMQTopology.ACHIEVEMENT_REGISTRATION_ROUTING_KEY);
+    }
+
+    @Bean
+    Binding bindGameMoveToAchievement(Queue gameMoveQueue, TopicExchange gamePlatformExchange) {
+        return BindingBuilder.bind(gameMoveQueue)
+                .to(gamePlatformExchange)
+                .with(RabbitMQTopology.GAME_MOVE_MADE_ROUTING_KEY);
     }
 }

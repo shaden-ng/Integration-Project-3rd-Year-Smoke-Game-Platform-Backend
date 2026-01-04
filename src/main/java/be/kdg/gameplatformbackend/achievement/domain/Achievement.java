@@ -15,4 +15,5 @@ public class Achievement {
     private final String description;
     private final String iconUrl;
     private final int pointsReward;
+    private final AchievementCriteria criteria;
 }
