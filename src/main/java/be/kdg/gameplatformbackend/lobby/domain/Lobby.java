@@ -5,9 +5,7 @@ import be.kdg.gameplatformbackend.games.GameId;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @AggregateRoot
 @Getter
@@ -37,7 +35,7 @@ public class Lobby {
         this.players = new ArrayList<>();
         this.createdAt = LocalDateTime.now();
 
-        LobbyPlayer hostPlayer = new LobbyPlayer(host, hostUserName, hostProfilePicture, false);
+        LobbyPlayer hostPlayer = new LobbyPlayer(host, hostUserName, hostProfilePicture, PlayerType.HUMAN, false);
         this.players.add(hostPlayer);
     }
 
@@ -46,7 +44,7 @@ public class Lobby {
             throw new IllegalArgumentException("Player already in lobby");
         }
 
-        LobbyPlayer newPlayer = new LobbyPlayer(playerId, userName, profilePicture, false);
+        LobbyPlayer newPlayer = new LobbyPlayer(playerId, userName, profilePicture, PlayerType.HUMAN, false);
         players.add(newPlayer);
     }
 
@@ -98,5 +96,39 @@ public class Lobby {
             throw new IllegalArgumentException("The new host must be a player in the lobby!");
         }
         this.host = newHostId;
+    }
+
+    public void fillWithAiPlayers(int minPlayers, int maxPlayers) {
+        long currentHumanPlayers = players.stream()
+                .filter(p -> p.getPlayerType() == PlayerType.HUMAN)
+                .count();
+
+        int targetPlayerCount = Math.max((int) currentHumanPlayers, minPlayers);
+        targetPlayerCount = Math.min(targetPlayerCount, maxPlayers);
+
+        int aiPlayersToAdd = targetPlayerCount - players.size();
+
+        String[] aiNames = {"Botzilla", "CyberKnight", "PixelPanda", "RoboRanger", "AlphaAI", "NeoBot", "QuantumQ"};
+        String[] aiAvatars = {"https://upload.wikimedia.org/wikipedia/en/4/41/Nightwing_Infobox.jpg", "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1500x1500/products/89093/93728/DC-Comics-Batman-Caped-Crusader-official-cardboard-cutout-buy-now-at-starstills__04189.1582849820.jpg?c=2",
+                "https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Avatar_Aang.png/250px-Avatar_Aang.png", "https://i.ytimg.com/vi/4wBkavpgIew/maxresdefault.jpg"};
+
+        Random random = new Random();
+
+        for (int i = 0; i < aiPlayersToAdd; i++) {
+            PlayerId aiPlayerId = new PlayerId(UUID.randomUUID());
+
+            String aiPlayerName = aiNames[random.nextInt(aiNames.length)] + "_" + (random.nextInt(1000));
+
+            String aiProfilePicture = aiAvatars[random.nextInt(aiAvatars.length)];
+
+            LobbyPlayer aiPlayer = new LobbyPlayer(
+                    aiPlayerId,
+                    aiPlayerName,
+                    aiProfilePicture,
+                    PlayerType.AI,
+                    true
+            );
+            players.add(aiPlayer);
+        }
     }
 }
