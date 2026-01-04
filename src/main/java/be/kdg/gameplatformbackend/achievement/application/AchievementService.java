@@ -11,6 +11,7 @@ import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameFini
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameMoveMadeEvent;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -88,7 +89,7 @@ public class AchievementService {
                 .orElseThrow(() -> new IllegalArgumentException("Achievement not found: " + achievementId));
     }
 
-    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId) {
+    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId, LocalDateTime unlockedAt) {
         Player player = playerRepository.getPlayerById(playerId)
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
@@ -103,7 +104,7 @@ public class AchievementService {
                 new PlayerAchievementId(UUID.randomUUID()),
                 playerId,
                 achievementId,
-                LocalDateTime.now()
+                unlockedAt
         );
 
         player.addPoints(achievement.getPointsReward());
@@ -129,6 +130,11 @@ public class AchievementService {
     @Transactional(readOnly = true)
     public boolean hasPlayerUnlockedAchievement(PlayerId playerId, AchievementId achievementId) {
         return playerAchievementRepository.existsByPlayerIdAndAchievementId(playerId, achievementId);
+    }
+
+    public Achievement getAchievementFromGameByDescription(GameId gameId, String description) {
+        return achievementRepository.findByGameIdAndDescription(gameId,description)
+                .orElseThrow(() -> new NotFoundException("Achievement with description not found: "));
     }
 
     // MOVE EVENT EVALUATION

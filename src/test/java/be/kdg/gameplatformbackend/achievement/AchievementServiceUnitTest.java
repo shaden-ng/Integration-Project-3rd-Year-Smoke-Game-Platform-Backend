@@ -128,7 +128,7 @@ class AchievementServiceUnitTest {
         when(playerAchievementRepository.addPlayerAchievement(any(PlayerAchievement.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        PlayerAchievement result = achievementService.unlockAchievement(playerId, achievementId);
+        PlayerAchievement result = achievementService.unlockAchievement(playerId, achievementId, LocalDateTime.now());
 
         assertThat(result).isNotNull();
         assertThat(result.getPlayerId()).isEqualTo(playerId);
@@ -144,7 +144,7 @@ class AchievementServiceUnitTest {
     void unlockAchievement_ShouldThrowException_WhenPlayerNotFound() {
         when(playerRepository.getPlayerById(playerId)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId))
+        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId, LocalDateTime.now()))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Player not found");
 
@@ -157,7 +157,7 @@ class AchievementServiceUnitTest {
         when(playerRepository.getPlayerById(playerId)).thenReturn(Optional.of(testPlayer));
         when(achievementRepository.getAchievementById(achievementId)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId))
+        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId, LocalDateTime.now()))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Achievement not found");
 
@@ -174,7 +174,7 @@ class AchievementServiceUnitTest {
         when(playerAchievementRepository.existsByPlayerIdAndAchievementId(playerId, achievementId))
                 .thenReturn(true);
 
-        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId))
+        assertThatThrownBy(() -> achievementService.unlockAchievement(playerId, achievementId,LocalDateTime.now()))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("Player already has this achievement");
 
