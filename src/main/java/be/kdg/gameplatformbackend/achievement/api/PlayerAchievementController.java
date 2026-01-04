@@ -67,4 +67,25 @@ public class PlayerAchievementController {
 
         return ResponseEntity.ok(unlocked);
     }
+
+    @GetMapping("/progress")
+    public ResponseEntity<List<AchievementProgressResponse>> getPlayerProgress(@PathVariable UUID playerId) {
+        PlayerId playerIdObj = new PlayerId(playerId);
+        List<PlayerAchievementProgress> progress = achievementService.getPlayerProgress(playerIdObj);
+
+        List<AchievementProgressResponse> response = progress.stream()
+                .map(p -> {
+                    Achievement achievement = achievementService.getAchievementById(p.getAchievementId());
+                    return new AchievementProgressResponse(
+                            p.getAchievementId().id(),
+                            achievement.getName(),
+                            p.getCurrentProgress(),
+                            p.getTargetProgress(),
+                            p.getProgressPercentage()
+                    );
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(response);
+    }
 }

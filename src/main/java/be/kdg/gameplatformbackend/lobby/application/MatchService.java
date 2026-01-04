@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.application;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +16,12 @@ public class MatchService {
 
     private final MatchRepository matchRepository;
     private final LobbyRepository lobbyRepository;
+    private final PlayerRepository playerRepository;
 
-    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository) {
+    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository) {
         this.matchRepository = matchRepository;
         this.lobbyRepository = lobbyRepository;
+        this.playerRepository = playerRepository;
     }
 
     public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {
@@ -26,6 +29,9 @@ public class MatchService {
             return matchRepository.findByLobbyId(lobbyId)
                     .orElseThrow();
         }
+
+        playerRepository.getPlayerById(playerId)
+                .orElseThrow(() -> new IllegalArgumentException("Host player not found in database: " + playerId));
 
         Lobby lobby = lobbyRepository.getLobbyById(lobbyId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + lobbyId));
