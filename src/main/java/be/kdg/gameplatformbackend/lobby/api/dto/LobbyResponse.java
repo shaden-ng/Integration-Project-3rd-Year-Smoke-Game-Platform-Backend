@@ -21,6 +21,7 @@ public record LobbyResponse(
                         player.getPlayerId().id(),
                         player.getUserName(),
                         player.getProfilePicture(),
+                        player.getPlayerType().name(),
                         player.isReady()
                 ))
                 .collect(Collectors.toList());

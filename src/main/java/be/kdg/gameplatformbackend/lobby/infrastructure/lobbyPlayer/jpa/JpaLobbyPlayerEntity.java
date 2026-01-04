@@ -1,6 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.infrastructure.lobbyPlayer.jpa;
 
 import be.kdg.gameplatformbackend.lobby.domain.LobbyPlayer;
+import be.kdg.gameplatformbackend.lobby.domain.PlayerType;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -21,6 +22,10 @@ public class JpaLobbyPlayerEntity {
 
     private String userName;
     private String profilePicture;
+
+    @Enumerated(EnumType.STRING)
+    private PlayerType playerType;
+
     private boolean isReady;
 
     protected JpaLobbyPlayerEntity() {}
@@ -31,6 +36,7 @@ public class JpaLobbyPlayerEntity {
                 lobbyId,
                 player.getUserName(),
                 player.getProfilePicture(),
+                player.getPlayerType(),
                 player.isReady()
         );
     }
@@ -40,6 +46,7 @@ public class JpaLobbyPlayerEntity {
                 new PlayerId(playerId),
                 userName,
                 profilePicture,
+                playerType != null ? playerType : PlayerType.HUMAN,
                 isReady
         );
     }

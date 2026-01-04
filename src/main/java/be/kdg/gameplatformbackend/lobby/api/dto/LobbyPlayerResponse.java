@@ -6,5 +6,6 @@ public record LobbyPlayerResponse(
         UUID playerId,
         String userName,
         String profilePicture,
+        String playerType,
         boolean isReady
 ) {}

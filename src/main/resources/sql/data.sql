@@ -1,4 +1,4 @@
-
+-- TODO eig geen hard coded users meer na merge Sky auto import branch
 /*
  Players
 */
@@ -51,6 +51,21 @@ SELECT '88444444-0000-1111-0000-444444444488'::uuid,
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
+-- TODO moet nog importen van kc
+-- sean gets TTT
+UNION ALL SELECT '99444444-1111-0000-1111-444444888899'::uuid,
+                 '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,
+                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+
+-- sean gets TTT
+UNION ALL SELECT '77444444-1111-0000-1111-444444888877'::uuid,
+                 '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,
+                 '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
+                 TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
+                 'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
+
 -- vonak user gets TTT
 UNION ALL SELECT '88444444-1111-0000-1111-444444888888'::uuid,
                  '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
@@ -61,7 +76,7 @@ UNION ALL SELECT '88444444-1111-0000-1111-444444888888'::uuid,
 -- vonak user gets reversi
 UNION ALL SELECT '88444444-0000-1111-1111-444444888888'::uuid,
                  '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
-                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- TTT game ID
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- Reversi game ID
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
                  'https://plays.org/screenshots/play-reversi-number-of-players.png'
 

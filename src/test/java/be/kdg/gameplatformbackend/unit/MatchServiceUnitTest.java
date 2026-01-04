@@ -49,7 +49,7 @@ class MatchServiceUnitTest {
 
 
         inProgressLobby = new Lobby(lobbyId, gameId, LobbyState.IN_PROGRESS, hostId,
-                List.of(new LobbyPlayer(hostId, "HostName", "pic.url", true)), LocalDateTime.now());
+                List.of(new LobbyPlayer(hostId, "HostName", "pic.url", be.kdg.gameplatformbackend.lobby.domain.PlayerType.HUMAN, true)), LocalDateTime.now());
 
         inProgressMatch = new Match(matchId, lobbyId, gameInstanceId, GameStatus.IN_PROGRESS, LocalDateTime.now().minusMinutes(5), null);
     }

@@ -45,7 +45,6 @@ class MatchControllerIntegrationTest {
 
     private PlayerId hostPlayerId;
     private LobbyId lobbyId;
-    private Lobby testLobby;
 
     @BeforeEach
     void setUp() {
@@ -53,13 +52,13 @@ class MatchControllerIntegrationTest {
         lobbyId = new LobbyId(UUID.randomUUID());
         GameId gameId = new GameId(UUID.randomUUID());
 
-        testLobby = new Lobby(
+        Lobby testLobby = new Lobby(
                 lobbyId,
                 gameId,
                 LobbyState.IN_PROGRESS,
                 hostPlayerId,
                 java.util.List.of(
-                        new LobbyPlayer(hostPlayerId, "TestHost", "host.png", true)
+                        new LobbyPlayer(hostPlayerId, "TestHost", "host.png", PlayerType.HUMAN, true)
                 ),
                 java.time.LocalDateTime.now()
         );

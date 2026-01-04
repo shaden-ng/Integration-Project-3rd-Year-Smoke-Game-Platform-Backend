@@ -2,7 +2,6 @@ package be.kdg.gameplatformbackend.integration;
 
 import be.kdg.gameplatformbackend.NoSecurityConfig;
 import be.kdg.gameplatformbackend.account.domain.LibraryItemRepository;
-import be.kdg.gameplatformbackend.account.domain.player.Player;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.games.domain.Game;
 import be.kdg.gameplatformbackend.games.GameId;
@@ -96,24 +95,14 @@ class LobbyControllerIntegrationTest {
         when(gameRepository.getGameById(gameId)).thenReturn(Optional.of(game));
         when(libraryItemRepository.existsByPlayerIdAndGameId(any(), any())).thenReturn(true);
 
+        when(gameApi.getGameInfo(any(GameId.class)))
+                .thenReturn(be.kdg.gameplatformbackend.games.api.dto.GameDto.from(game));
+
         when(chatApi.getChatRoomByLobbyId(any(LobbyId.class)))
                 .thenReturn(new ChatInfo(UUID.randomUUID(), List.of(), LocalDateTime.now(), false));
         doNothing().when(chatApi).addParticipant(any(ChatRoomId.class), any(PlayerId.class));
         doNothing().when(chatApi).sendSystemMessage(any(LobbyId.class), anyString());
     }
-
-    private Player createMockPlayer(PlayerId id, String userName, String profilePicture) {
-        return new Player(
-                id,
-                userName,
-                "email@test.com",
-                "password123",
-                profilePicture,
-                null,
-                0
-        );
-    }
-
 
     private Game createMockGame(GameId id) {
         return new Game(
@@ -259,7 +248,7 @@ class LobbyControllerIntegrationTest {
                 gameId,
                 LobbyState.IN_PROGRESS,
                 player1Id,
-                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", true)),
+                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", be.kdg.gameplatformbackend.lobby.domain.PlayerType.HUMAN, true)),
                 java.time.LocalDateTime.now()
         );
         lobbyRepository.createLobby(inProgressLobby);
@@ -294,7 +283,7 @@ class LobbyControllerIntegrationTest {
                 gameId,
                 LobbyState.IN_PROGRESS,
                 player1Id,
-                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", true)),
+                java.util.List.of(new LobbyPlayer(player1Id, "Player1", "player1.png", be.kdg.gameplatformbackend.lobby.domain.PlayerType.HUMAN, true)),
                 java.time.LocalDateTime.now()
         );
         Lobby savedLobby = lobbyRepository.createLobby(lobby);
