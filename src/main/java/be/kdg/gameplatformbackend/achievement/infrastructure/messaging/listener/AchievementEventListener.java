@@ -1,6 +1,8 @@
 package be.kdg.gameplatformbackend.achievement.infrastructure.messaging.listener;
 
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
+import be.kdg.gameplatformbackend.achievement.domain.AchievementCriteria;
+import be.kdg.gameplatformbackend.achievement.domain.CriteriaType;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
@@ -30,15 +32,24 @@ public class AchievementEventListener {
 
             event.achievements().forEach(achievementData -> {
                 try {
-                    achievementService.createAchievement(
+
+                    CriteriaType criteriaType = CriteriaType.valueOf(achievementData.criteriaType());
+                    AchievementCriteria criteria = new AchievementCriteria(
+                            criteriaType,
+                            achievementData.criteriaConfig(),
+                            achievementData.requiresProgress()
+                    );
+
+                    achievementService.createAchievementWithCriteria(
                             achievementData.name(),
                             gameId,
                             achievementData.description(),
                             achievementData.iconUrl(),
-                            achievementData.pointsReward()
+                            achievementData.pointsReward(),
+                            criteria
                     );
-                    logger.info("Successfully registered achievement '{}' for game: {}",
-                            achievementData.name(), event.gameName());
+                    logger.info("Successfully registered achievement '{}' for game: {} with criteria: {}",
+                            achievementData.name(), event.gameName(), criteriaType);
                 } catch (Exception e) {
                     logger.error("Failed to register achievement '{}' for game {}: {}",
                             achievementData.name(), event.gameName(), e.getMessage(), e);

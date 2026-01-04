@@ -260,28 +260,101 @@ VALUES
 /*
  Achievements
 */
-INSERT INTO achievements (id, game_id, name, description, icon_url, points_reward)
+INSERT INTO achievements (
+    id,
+    game_id,
+    name,
+    description,
+    icon_url,
+    points_reward,
+    criteria_type,
+    criteria_config,
+    requires_progress
+)
 VALUES
-    -- Achievements for Super Mario
-    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
-     'First Steps', 'Complete your first level in Super Mario', 'https://example.com/icons/mario-steps.png', 10),
+    -- Super Mario
+    (
+        'aaaa0001-0001-0001-0001-aaaaaaaaa001',
+        'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
+        'First Steps',
+        'Complete your first level in Super Mario',
+        'https://example.com/icons/mario-steps.png',
+        10,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
 
-    -- Achievements for Zelda
-    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Victory!', 'Defeat your first boss in Zelda', 'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463', 15),
-    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Game Master', 'Complete the main quest in Zelda', 'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop', 100),
+    -- Zelda
+    (
+        'aaaa0003-0003-0003-0003-aaaaaaaaa003',
+        'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+        'Victory!',
+        'Defeat your first boss in Zelda',
+        'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463',
+        15,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
+    (
+        'aaaa0007-0007-0007-0007-aaaaaaaaa007',
+        'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+        'Game Master',
+        'Complete the main quest in Zelda',
+        'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop',
+        100,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
 
-    -- Achievements for Minecraft
-    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',
-     'Game Collector', 'Mine 1000 blocks in Minecraft', 'https://example.com/icons/minecraft-mine.png', 25),
-    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'cccc3333-3333-3333-3333-cccccccccccc',
-     'High Scorer', 'Build a structure at the height limit', 'https://example.com/icons/high-score.png', 30),
+    -- Minecraft
+    (
+        'aaaa0002-0002-0002-0002-aaaaaaaaa002',
+        'cccc3333-3333-3333-3333-cccccccccccc',
+        'Game Collector',
+        'Mine 1000 blocks in Minecraft',
+        'https://example.com/icons/minecraft-mine.png',
+        25,
+        'MOVE_COUNT',
+        '{"targetMoveCount": 1000}',
+        true
+    ),
+    (
+        'aaaa0006-0006-0006-0006-aaaaaaaaa006',
+        'cccc3333-3333-3333-3333-cccccccccccc',
+        'High Scorer',
+        'Build a structure at the height limit',
+        'https://example.com/icons/high-score.png',
+        30,
+        'CUSTOM_PATTERN',
+        '{"condition": "HEIGHT_LIMIT"}',
+        false
+    ),
 
-    -- Achievements for Among Us
-    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'dddd4444-4444-4444-4444-dddddddddddd',
-     'Social Butterfly', 'Complete all tasks as a crewmate', 'https://example.com/icons/social.png', 20),
+    -- Among Us
+    (
+        'aaaa0004-0004-0004-0004-aaaaaaaaa004',
+        'dddd4444-4444-4444-4444-dddddddddddd',
+        'Social Butterfly',
+        'Complete all tasks as a crewmate',
+        'https://example.com/icons/social.png',
+        20,
+        'CUSTOM_PATTERN',
+        '{"role": "CREWMATE", "tasksCompleted": true}',
+        false
+    ),
 
-    -- Achievements for Fortnite
-    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'eeee5555-5555-5555-5555-eeeeeeeeeeee',
-     'Marathon Gamer', 'Survive until the final circle 10 times', 'https://example.com/icons/marathon.png', 50);
+    -- Fortnite
+    (
+        'aaaa0005-0005-0005-0005-aaaaaaaaa005',
+        'eeee5555-5555-5555-5555-eeeeeeeeeeee',
+        'Marathon Gamer',
+        'Survive until the final circle 10 times',
+        'https://example.com/icons/marathon.png',
+        50,
+        'WIN_COUNT',
+        '{"targetWinCount": 10}',
+        true
+    );
