@@ -70,7 +70,7 @@ public class AchievementService {
                 new PlayerAchievementId(UUID.randomUUID()),
                 playerId,
                 achievementId,
-                LocalDateTime.now()
+                unlockedAt
         );
 
         player.addPoints(achievement.getPointsReward());
