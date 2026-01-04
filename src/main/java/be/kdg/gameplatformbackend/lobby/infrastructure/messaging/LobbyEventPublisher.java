@@ -29,6 +29,9 @@ public class LobbyEventPublisher {
                         .toList(),
                 lobby.getPlayers().stream()
                         .map(p -> p.getPlayerId().id())
+                        .toList(),
+                lobby.getPlayers().stream()
+                        .map(p -> p.getPlayerType().name())
                         .toList()
         );
 

@@ -149,7 +149,8 @@ public class LobbyService {
             throw new IllegalArgumentException("Not all players are ready");
         }
 
-        //TODO bug is here maybe
+        var gameInfo = gameApi.getGameInfo(lobby.getGameId());
+        lobby.fillWithAiPlayers(gameInfo.minPlayers(), gameInfo.maxPlayers());
 
         lobby.startGame();
 
