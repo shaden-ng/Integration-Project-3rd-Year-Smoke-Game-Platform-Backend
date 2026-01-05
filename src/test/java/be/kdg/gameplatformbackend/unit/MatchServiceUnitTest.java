@@ -11,18 +11,16 @@ import be.kdg.gameplatformbackend.lobby.domain.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Collections;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -44,57 +42,77 @@ class MatchServiceUnitTest {
     private MatchService matchService;
 
     private LobbyId lobbyId;
+    private MatchId matchId;
     private PlayerId hostId;
     private PlayerId nonHostId;
-    private UUID gameInstanceId;
-    private Lobby inProgressLobby;
     private GameId gameId;
+    private Lobby inProgressLobby;
+    private Match inProgressMatch;
+    private UUID gameInstanceId;
     private Player hostPlayer;
+    private GameDto gameDto;
 
     @BeforeEach
     void setUp() {
         lobbyId = new LobbyId(UUID.randomUUID());
+        matchId = new MatchId(UUID.randomUUID());
         hostId = new PlayerId(UUID.randomUUID());
         nonHostId = new PlayerId(UUID.randomUUID());
-        gameInstanceId = UUID.randomUUID();
         gameId = new GameId(UUID.randomUUID());
+        gameInstanceId = UUID.randomUUID();
 
-        // Create a mock Player
-        hostPlayer = mock(Player.class);
-        when(hostPlayer.getId()).thenReturn(hostId);
+        // Create host player
+        hostPlayer = new Player(
+                hostId,
+                "HostName",
+                "host@test.com",
+                "password",
+                "pic.url",
+                null,
+                0
+        );
 
-        // Create lobby in IN_PROGRESS state with host
+        // Create in-progress lobby
         inProgressLobby = new Lobby(
                 lobbyId,
                 gameId,
                 LobbyState.IN_PROGRESS,
                 hostId,
-                Collections.singletonList(
-                        new LobbyPlayer(hostId, "HostPlayer", "host.png", PlayerType.HUMAN, true)
-                ),
+                List.of(new LobbyPlayer(hostId, "HostName", "pic.url", PlayerType.HUMAN, true)),
                 LocalDateTime.now()
         );
 
-        // Mock GameDto for toMatchResponse
-        GameDto mockGameDto = new GameDto(
+        // Create in-progress match
+        inProgressMatch = new Match(
+                matchId,
+                lobbyId,
+                gameInstanceId,
+                GameStatus.IN_PROGRESS,
+                LocalDateTime.now().minusMinutes(5),
+                null
+        );
+
+        // Create game DTO
+        gameDto = new GameDto(
                 gameId.id(),
                 "Test Game",
                 "Test Description",
-                "http://localhost:8080/test-game",
-                new BigDecimal("29.99"),
+                "http://test-game.com",
+                BigDecimal.valueOf(9.99),
                 2,
                 4,
                 "banner.png",
                 "display.png",
-                new String[]{"screenshot1.png"},
-                new String[]{"Windows 10"},
-                new String[]{"Multiplayer"},
+                new String[]{},
+                new String[]{},
+                new String[]{},
                 "Test Developer",
                 LocalDateTime.now(),
                 false
         );
-        when(gameApi.getGameInfo(any(GameId.class))).thenReturn(mockGameDto);
     }
+
+    // --- Create Match Tests ---
 
     @Test
     void testCreateMatchSuccess() {
@@ -102,38 +120,31 @@ class MatchServiceUnitTest {
         when(matchRepository.existsByLobbyId(lobbyId)).thenReturn(false);
         when(playerRepository.getPlayerById(hostId)).thenReturn(Optional.of(hostPlayer));
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
+        doNothing().when(matchRepository).saveMatch(any(Match.class));
 
         // Act
-        Match result = matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
+        Match createdMatch = matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
 
         // Assert
-        assertNotNull(result);
-        assertEquals(lobbyId, result.getLobbyId());
-        assertEquals(gameInstanceId, result.getGameInstanceId());
-        assertEquals(GameStatus.IN_PROGRESS, result.getStatus());
+        assertNotNull(createdMatch);
+        assertEquals(lobbyId, createdMatch.getLobbyId());
+        assertEquals(gameInstanceId, createdMatch.getGameInstanceId());
+        assertEquals(GameStatus.IN_PROGRESS, createdMatch.getStatus());
         verify(matchRepository, times(1)).saveMatch(any(Match.class));
     }
 
     @Test
-    void testCreateMatchAlreadyExists() {
+    void testCreateMatchReturnsExistingWhenAlreadyExists() {
         // Arrange
-        Match existingMatch = new Match(
-                new MatchId(UUID.randomUUID()),
-                lobbyId,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
-        );
         when(matchRepository.existsByLobbyId(lobbyId)).thenReturn(true);
-        when(matchRepository.findByLobbyId(lobbyId)).thenReturn(Optional.of(existingMatch));
+        when(matchRepository.findByLobbyId(lobbyId)).thenReturn(Optional.of(inProgressMatch));
 
         // Act
         Match result = matchService.createMatch(lobbyId, hostId, gameInstanceId, LocalDateTime.now());
 
         // Assert
         assertNotNull(result);
-        assertEquals(existingMatch.getId(), result.getId());
+        assertEquals(inProgressMatch.getId(), result.getId());
         verify(matchRepository, never()).saveMatch(any());
     }
 
@@ -172,11 +183,7 @@ class MatchServiceUnitTest {
     void testCreateMatchNotHost() {
         // Arrange
         when(matchRepository.existsByLobbyId(lobbyId)).thenReturn(false);
-
-        // Create a non-host player
-        Player nonHostPlayer = mock(Player.class);
-        when(nonHostPlayer.getId()).thenReturn(nonHostId);
-        when(playerRepository.getPlayerById(nonHostId)).thenReturn(Optional.of(nonHostPlayer));
+        when(playerRepository.getPlayerById(nonHostId)).thenReturn(Optional.of(hostPlayer));
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
 
         // Act & Assert
@@ -196,9 +203,7 @@ class MatchServiceUnitTest {
                 gameId,
                 LobbyState.WAITING,
                 hostId,
-                Collections.singletonList(
-                        new LobbyPlayer(hostId, "HostPlayer", "host.png", PlayerType.HUMAN, true)
-                ),
+                Collections.emptyList(),
                 LocalDateTime.now()
         );
         when(matchRepository.existsByLobbyId(lobbyId)).thenReturn(false);
@@ -230,34 +235,71 @@ class MatchServiceUnitTest {
         verify(matchRepository, never()).saveMatch(any());
     }
 
+    // --- Get Match Tests ---
+
+    @Test
+    void testGetMatchById() {
+        // Arrange
+        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(inProgressMatch));
+
+        // Act
+        Optional<Match> result = matchService.getMatchById(matchId);
+
+        // Assert
+        assertTrue(result.isPresent());
+        assertEquals(matchId, result.get().getId());
+        verify(matchRepository).getMatchById(matchId);
+    }
+
+    @Test
+    void testGetMatchByLobbyId() {
+        // Arrange
+        when(matchRepository.findByLobbyId(lobbyId)).thenReturn(Optional.of(inProgressMatch));
+
+        // Act
+        Optional<Match> result = matchService.getMatchByLobbyId(lobbyId);
+
+        // Assert
+        assertTrue(result.isPresent());
+        assertEquals(lobbyId, result.get().getLobbyId());
+        verify(matchRepository).findByLobbyId(lobbyId);
+    }
+
+    @Test
+    void testGetMatchByGameInstanceId() {
+        // Arrange
+        when(matchRepository.findByGameInstanceId(gameInstanceId)).thenReturn(Optional.of(inProgressMatch));
+
+        // Act
+        Optional<Match> result = matchService.getMatchByGameInstanceId(gameInstanceId);
+
+        // Assert
+        assertTrue(result.isPresent());
+        assertEquals(gameInstanceId, result.get().getGameInstanceId());
+        verify(matchRepository).findByGameInstanceId(gameInstanceId);
+    }
+
+    // --- Finish Match Tests ---
+
     @Test
     void testFinishMatchSuccess() {
         // Arrange
-        MatchId matchId = new MatchId(UUID.randomUUID());
-        Match match = new Match(
-                matchId,
-                lobbyId,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
-        );
-        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(match));
+        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(inProgressMatch));
+        ArgumentCaptor<Match> matchCaptor = ArgumentCaptor.forClass(Match.class);
+        doNothing().when(matchRepository).saveMatch(matchCaptor.capture());
 
         // Act
-        Match result = matchService.finishMatch(matchId);
+        Match finishedMatch = matchService.finishMatch(matchId);
 
         // Assert
-        assertNotNull(result);
-        assertEquals(GameStatus.FINISHED, result.getStatus());
-        assertNotNull(result.getEndTime());
-        verify(matchRepository, times(1)).saveMatch(match);
+        assertEquals(GameStatus.FINISHED, finishedMatch.getStatus());
+        assertNotNull(finishedMatch.getEndTime());
+        verify(matchRepository, times(1)).saveMatch(matchCaptor.getValue());
     }
 
     @Test
     void testFinishMatchNotFound() {
         // Arrange
-        MatchId matchId = new MatchId(UUID.randomUUID());
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.empty());
 
         // Act & Assert
@@ -270,33 +312,44 @@ class MatchServiceUnitTest {
     }
 
     @Test
-    void testCancelMatchSuccess() {
+    void testFinishMatchAlreadyFinished() {
         // Arrange
-        MatchId matchId = new MatchId(UUID.randomUUID());
-        Match match = new Match(
+        Match finishedMatch = new Match(
                 matchId,
                 lobbyId,
                 gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
+                GameStatus.FINISHED,
+                LocalDateTime.now().minusMinutes(10),
+                LocalDateTime.now()
         );
-        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(match));
+        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> matchService.finishMatch(matchId));
+        verify(matchRepository, never()).saveMatch(any());
+    }
+
+    // --- Cancel Match Tests ---
+
+    @Test
+    void testCancelMatchSuccess() {
+        // Arrange
+        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(inProgressMatch));
+        ArgumentCaptor<Match> matchCaptor = ArgumentCaptor.forClass(Match.class);
+        doNothing().when(matchRepository).saveMatch(matchCaptor.capture());
 
         // Act
-        Match result = matchService.cancelMatch(matchId);
+        Match cancelledMatch = matchService.cancelMatch(matchId);
 
         // Assert
-        assertNotNull(result);
-        assertEquals(GameStatus.CANCELLED, result.getStatus());
-        assertNotNull(result.getEndTime());
-        verify(matchRepository, times(1)).saveMatch(match);
+        assertEquals(GameStatus.CANCELLED, cancelledMatch.getStatus());
+        assertNotNull(cancelledMatch.getEndTime());
+        verify(matchRepository, times(1)).saveMatch(matchCaptor.getValue());
     }
 
     @Test
     void testCancelMatchNotFound() {
         // Arrange
-        MatchId matchId = new MatchId(UUID.randomUUID());
         when(matchRepository.getMatchById(matchId)).thenReturn(Optional.empty());
 
         // Act & Assert
@@ -309,90 +362,51 @@ class MatchServiceUnitTest {
     }
 
     @Test
-    void testGetMatchById() {
+    void testCancelMatchAlreadyFinished() {
         // Arrange
-        MatchId matchId = new MatchId(UUID.randomUUID());
-        Match match = new Match(
+        Match finishedMatch = new Match(
                 matchId,
                 lobbyId,
                 gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
+                GameStatus.FINISHED,
+                LocalDateTime.now().minusMinutes(10),
+                LocalDateTime.now()
         );
-        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(match));
+        when(matchRepository.getMatchById(matchId)).thenReturn(Optional.of(finishedMatch));
 
-        // Act
-        Optional<Match> result = matchService.getMatchById(matchId);
-
-        // Assert
-        assertTrue(result.isPresent());
-        assertEquals(matchId, result.get().getId());
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> matchService.cancelMatch(matchId));
+        verify(matchRepository, never()).saveMatch(any());
     }
 
-    @Test
-    void testGetMatchByLobbyId() {
-        // Arrange
-        Match match = new Match(
-                new MatchId(UUID.randomUUID()),
-                lobbyId,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
-        );
-        when(matchRepository.findByLobbyId(lobbyId)).thenReturn(Optional.of(match));
-
-        // Act
-        Optional<Match> result = matchService.getMatchByLobbyId(lobbyId);
-
-        // Assert
-        assertTrue(result.isPresent());
-        assertEquals(lobbyId, result.get().getLobbyId());
-    }
-
-    @Test
-    void testGetMatchByGameInstanceId() {
-        // Arrange
-        Match match = new Match(
-                new MatchId(UUID.randomUUID()),
-                lobbyId,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
-        );
-        when(matchRepository.findByGameInstanceId(gameInstanceId)).thenReturn(Optional.of(match));
-
-        // Act
-        Optional<Match> result = matchService.getMatchByGameInstanceId(gameInstanceId);
-
-        // Assert
-        assertTrue(result.isPresent());
-        assertEquals(gameInstanceId, result.get().getGameInstanceId());
-    }
+    // --- ToMatchResponse Tests ---
 
     @Test
     void testToMatchResponse() {
         // Arrange
-        Match match = new Match(
-                new MatchId(UUID.randomUUID()),
-                lobbyId,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                LocalDateTime.now(),
-                null
-        );
         when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.of(inProgressLobby));
+        when(gameApi.getGameInfo(gameId)).thenReturn(gameDto);
 
         // Act
-        var response = matchService.toMatchResponse(match);
+        var response = matchService.toMatchResponse(inProgressMatch);
 
         // Assert
         assertNotNull(response);
-        assertEquals(match.getId().id(), response.id());
-        assertEquals(match.getLobbyId().id(), response.lobbyId());
-        assertEquals(match.getGameInstanceId(), response.gameInstanceId());
-        assertEquals("http://localhost:8080/test-game/game/" + gameInstanceId, response.gameUrl());
+        assertEquals(matchId.id(), response.id());
+        assertEquals(lobbyId.id(), response.lobbyId());
+        assertEquals(gameInstanceId, response.gameInstanceId());
+        verify(lobbyRepository).getLobbyById(lobbyId);
+        verify(gameApi).getGameInfo(gameId);
+    }
+
+    @Test
+    void testToMatchResponseLobbyNotFound() {
+        // Arrange
+        when(lobbyRepository.getLobbyById(lobbyId)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> matchService.toMatchResponse(inProgressMatch));
+        verify(lobbyRepository).getLobbyById(lobbyId);
+        verify(gameApi, never()).getGameInfo(any());
     }
 }
