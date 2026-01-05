@@ -1,6 +1,5 @@
 package be.kdg.gameplatformbackend.notification.api;
 
-import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.notification.api.dtos.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.Notification;
