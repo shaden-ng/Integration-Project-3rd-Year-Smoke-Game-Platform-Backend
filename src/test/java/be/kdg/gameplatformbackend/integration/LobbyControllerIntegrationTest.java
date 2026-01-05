@@ -84,10 +84,10 @@ class LobbyControllerIntegrationTest {
         Game game = createMockGame(gameId);
 
         when(playerApi.getPlayerInfo(player1Id))
-                .thenReturn(new PlayerInfo("Player1", "player1.png"));
+                .thenReturn(new PlayerInfo(player1Id.id(), "Player1", "player1.png", 10));
 
         when(playerApi.getPlayerInfo(player2Id))
-                .thenReturn(new PlayerInfo("Player2", "player2.png"));
+                .thenReturn(new PlayerInfo(player1Id.id(), "Player2", "player2.png", 20));
 
         when(playerApi.playerOwnsGame(any(PlayerId.class), any(GameId.class)))
                 .thenReturn(true);
