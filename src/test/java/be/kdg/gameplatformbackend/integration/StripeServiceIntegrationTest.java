@@ -49,7 +49,7 @@ class StripeServiceIntegrationTest {
         String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now(),false));
 
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId), new HashSet<>());
         basket.addGame(gameId);
@@ -102,7 +102,7 @@ class StripeServiceIntegrationTest {
         String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now(),false));
 
 
         Set<GameId> gamesInBasket = new HashSet<>();
@@ -138,7 +138,7 @@ class StripeServiceIntegrationTest {
         String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now(),false));
 
 
         Set<GameId> gamesInBasket = new HashSet<>();
@@ -169,7 +169,7 @@ class StripeServiceIntegrationTest {
         String[] features = {};
         gameRepository.addGame(new Game(
                 gameId, "Test Game", "", BigDecimal.valueOf(19.99),
-                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now()));
+                "", 1, 4,"","",screenshots,requirements,features,"TestTeam",LocalDateTime.now(),false));
 
         Set<GameId> games = new HashSet<>();
         Basket basket = new Basket(new BasketId(UUID.randomUUID()), new PlayerId(playerId),games);

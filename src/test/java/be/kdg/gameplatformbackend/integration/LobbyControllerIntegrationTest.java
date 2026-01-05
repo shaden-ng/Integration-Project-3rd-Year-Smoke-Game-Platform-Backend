@@ -119,7 +119,8 @@ class LobbyControllerIntegrationTest {
                 new String[]{"Requirement1"},
                 new String[]{"Feature1"},
                 "",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                false
         );
     }
 
