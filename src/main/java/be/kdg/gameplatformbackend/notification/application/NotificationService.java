@@ -19,10 +19,11 @@ public class NotificationService {
         this.notificationRepository = notificationRepository;
     }
 
-    public Notification createNotification(UUID recipientId, String title, String description, NotificationType type) {
+    public Notification createNotification(UUID recipientId, String title, String description, NotificationType type, UUID senderId) {
         Notification notification = new Notification(
                 new NotificationId(UUID.randomUUID()),
                 recipientId,
+                senderId,
                 title,
                 description,
                 type,

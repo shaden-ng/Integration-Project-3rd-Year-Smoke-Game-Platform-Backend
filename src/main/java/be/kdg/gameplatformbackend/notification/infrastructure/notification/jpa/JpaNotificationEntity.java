@@ -17,6 +17,9 @@ public class JpaNotificationEntity {
     @Id
     private UUID id;
     private UUID recipientId;
+
+    @Column(nullable = true)
+    private UUID senderId;
     private String title;
     private String description;
 
@@ -32,6 +35,7 @@ public class JpaNotificationEntity {
         return new JpaNotificationEntity(
                 notification.getId().id(),
                 notification.getRecipientId(),
+                notification.getSenderId(),
                 notification.getTitle(),
                 notification.getDescription(),
                 notification.getType(),
@@ -44,6 +48,7 @@ public class JpaNotificationEntity {
         return new Notification(
                 new NotificationId(id),
                 recipientId,
+                senderId,
                 title,
                 description,
                 type,

@@ -8,6 +8,7 @@ import java.util.UUID;
 public record NotificationResponse(
         UUID id,
         UUID recipientId,
+        UUID senderId,
         String title,
         String description,
         NotificationType type,
@@ -18,6 +19,7 @@ public record NotificationResponse(
         return new NotificationResponse(
                 notification.getId().id(),
                 notification.getRecipientId(),
+                notification.getSenderId(),
                 notification.getTitle(),
                 notification.getDescription(),
                 notification.getType(),

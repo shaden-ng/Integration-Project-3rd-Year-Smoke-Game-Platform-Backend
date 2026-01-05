@@ -7,6 +7,8 @@ import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
 import be.kdg.gameplatformbackend.friendship.domain.exception.FriendRequestException;
+import be.kdg.gameplatformbackend.notification.application.NotificationService;
+import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,10 +20,12 @@ import java.util.UUID;
 public class FriendshipService {
     private final FriendshipRepository dbFriendshipRepository;
     private final PlayerApi playerApi;
+    private final NotificationService notificationService;
 
-    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi) {
+    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi, NotificationService notificationService) {
         this.dbFriendshipRepository = dbFriendshipRepository;
         this.playerApi = playerApi;
+        this.notificationService = notificationService;
     }
 
     public Friendship addFriend(UUID senderId, UUID receiverId) {
@@ -38,6 +42,7 @@ public class FriendshipService {
                 receiverPlayerId
         );
         dbFriendshipRepository.addFriendship(friendship);
+        notificationService.createNotification(receiverId, "New Friend Request", "Someone sent you a friend request", NotificationType.FRIEND_REQUEST_SENT, senderId);
         return friendship;
     }
 
@@ -55,20 +60,12 @@ public class FriendshipService {
 
         friendship.accept(friendship.getSender());
         dbFriendshipRepository.save(friendship);
+        notificationService.createNotification(senderId, "Accepted Friend Request", "You have a new friend! Play together now!", NotificationType.FRIEND_REQUEST_ACCEPTED, senderId);
         return friendship;
     }
 
     public List<PlayerInfo> getFriends(UUID id) {
         PlayerId playerId = new PlayerId(id);
-
-//        return dbFriendshipRepository.getAllAcceptedFriendship(playerId).stream()
-//                .map(f -> {
-//                    UUID friendId = f.getSender().equals(playerId)
-//                            ? f.getReceiver().id()
-//                            : f.getSender().id();
-//                    return playerApi.getPlayerInfo(new PlayerId(friendId)); // call API for each friend
-//                })
-//                .toList();
 
         List<UUID> friendIds = dbFriendshipRepository.getAllAcceptedFriendship(playerId).stream()
                 .map(f -> f.getSender().equals(playerId)

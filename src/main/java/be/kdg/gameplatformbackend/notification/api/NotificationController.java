@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.notification.api;
 
+import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.notification.api.dtos.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.Notification;
@@ -48,7 +49,8 @@ public class NotificationController {
                 playerId,
                 request.title(),
                 request.description(),
-                request.type()
+                request.type(),
+                UUID.fromString(request.senderId())
         );
 
         NotificationResponse response = NotificationResponse.mapToResponse(notification);

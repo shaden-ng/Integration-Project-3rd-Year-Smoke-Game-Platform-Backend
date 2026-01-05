@@ -80,7 +80,8 @@ public class AchievementService {
                 playerId.id(),
                 "Achievement Unlocked!",
                 "You unlocked: " + achievement.getName() + " (+" + achievement.getPointsReward() + " points)",
-                NotificationType.NEW_ACHIEVEMENT
+                NotificationType.NEW_ACHIEVEMENT,
+                null
         );
 
         return playerAchievementRepository.addPlayerAchievement(playerAchievement);
