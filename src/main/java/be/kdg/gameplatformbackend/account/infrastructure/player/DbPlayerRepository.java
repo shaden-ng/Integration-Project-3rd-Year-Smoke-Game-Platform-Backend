@@ -11,6 +11,8 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import static java.util.stream.Collectors.toList;
+
 @Repository
 public class DbPlayerRepository implements PlayerRepository {
 
@@ -41,9 +43,18 @@ public class DbPlayerRepository implements PlayerRepository {
 
     @Override
     public List<Player> findAllByIds(List<PlayerId> playerIds) {
-        List<UUID> ids = playerIds.stream().map(PlayerId::id).collect(Collectors.toList());
+        List<UUID> ids = playerIds.stream().map(PlayerId::id).collect(toList());
         List<JpaPlayerEntity> entities = jpaRepository.findAllById(ids);
-        return entities.stream().map(JpaPlayerEntity::toDomain).collect(Collectors.toList());
+        return entities.stream().map(JpaPlayerEntity::toDomain).collect(toList());
+    }
+
+    @Override
+    public List<Player> getPlayersExcluding(Player player) {
+
+        return jpaRepository.findAll().stream()
+                .filter(entity -> !entity.getId().equals(player.getId().id()))
+                .map(JpaPlayerEntity::toDomain)
+                .toList();
     }
 }
 
