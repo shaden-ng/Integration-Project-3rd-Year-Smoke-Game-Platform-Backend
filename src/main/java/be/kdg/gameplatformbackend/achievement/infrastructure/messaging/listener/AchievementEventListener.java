@@ -45,6 +45,12 @@ public class AchievementEventListener {
             event.achievements().forEach(achievementData -> {
                 try {
 
+                    if (achievementService.achievementExists(gameId, achievementData.description())) {
+                        logger.info("Achievement '{}' already exists for game: {}, skipping creation",
+                                achievementData.name(), event.gameName());
+                        return;
+                    }
+
                     CriteriaType criteriaType = CriteriaType.valueOf(achievementData.criteriaType());
                     AchievementCriteria criteria = new AchievementCriteria(
                             criteriaType,

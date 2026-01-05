@@ -51,7 +51,7 @@ public class GameRegistrationListener {
             );
             logger.info("Successfully registered game: {}", event.gameName());
 
-            if (event.achievements() != null && !event.achievements().isEmpty()) {
+            if (event.achievements() != null && !event.achievements().isEmpty() ) {
                 gameEventPublisher.publishAchievementRegistration(event);
             }
 

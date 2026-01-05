@@ -144,6 +144,11 @@ public class AchievementService {
                 .orElseThrow(() -> new NotFoundException("Achievement with description not found: "));
     }
 
+    @Transactional(readOnly = true)
+    public boolean achievementExists(GameId gameId, String description) {
+        return achievementRepository.findByGameIdAndDescription(gameId, description).isPresent();
+    }
+
     // MOVE EVENT EVALUATION
 
     public void evaluateMoveForAchievements(GameMoveMadeEvent event) {
