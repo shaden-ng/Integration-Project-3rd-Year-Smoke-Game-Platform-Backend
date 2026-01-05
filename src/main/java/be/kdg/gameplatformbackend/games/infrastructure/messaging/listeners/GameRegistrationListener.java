@@ -46,7 +46,8 @@ public class GameRegistrationListener {
                     event.requirements(),
                     event.features(),
                     event.developer(),
-                    event.releaseDate()
+                    event.releaseDate(),
+                    event.isDirectUrl()
             );
             logger.info("Successfully registered game: {}", event.gameName());
 

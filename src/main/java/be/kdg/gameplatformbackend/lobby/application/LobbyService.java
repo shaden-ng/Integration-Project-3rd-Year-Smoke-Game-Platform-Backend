@@ -156,9 +156,45 @@ public class LobbyService {
 
         Lobby savedLobby = lobbyRepository.saveLobby(lobby);
 
-        lobbyEventPublisher.publishStartGameRequest(savedLobby);
+        // this is to check if game uses direct URL (hardcoded game instance URL)
+        if (gameInfo.isDirectUrl()) {
+            // then we extract the game instance ID from URL pattern: */game/{uuid}
+            Optional<UUID> gameInstanceId = extractGameInstanceIdFromUrl(gameInfo.gameServiceUrl());
+
+            if (gameInstanceId.isPresent()) {
+                logger.info("Direct URL game detected for lobby {}. Creating match immediately with gameInstanceId: {}",
+                        lobbyId, gameInstanceId.get());
+                matchService.createMatch(lobbyId, playerId, gameInstanceId.get(), java.time.LocalDateTime.now());
+            } else {
+                logger.error("Direct URL game but failed to extract gameInstanceId from URL: {}", gameInfo.gameServiceUrl());
+                throw new IllegalArgumentException("Invalid direct URL game configuration - could not extract game instance ID");
+            }
+        } else {
+            logger.info("RabbitMQ-based game detected for lobby {}. Publishing start game request.", lobbyId);
+            lobbyEventPublisher.publishStartGameRequest(savedLobby);
+        }
 
         return savedLobby;
+    }
+
+    private Optional<UUID> extractGameInstanceIdFromUrl(String url) {
+        if (url == null || !url.contains("/game/")) {
+            return Optional.empty();
+        }
+
+        try {
+
+            int gameIndex = url.indexOf("/game/");
+            String afterGame = url.substring(gameIndex + 6);
+
+            // remove any trailing path or query parameters
+            String uuidStr = afterGame.split("[/?#]")[0];
+
+            return Optional.of(UUID.fromString(uuidStr));
+        } catch (IllegalArgumentException e) {
+            logger.warn("Failed to extract UUID from game URL: {}", url, e);
+            return Optional.empty();
+        }
     }
 
     public Lobby finishGame(LobbyId lobbyId, PlayerId playerId) {

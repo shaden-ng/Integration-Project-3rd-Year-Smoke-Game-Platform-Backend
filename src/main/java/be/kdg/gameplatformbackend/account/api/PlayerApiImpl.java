@@ -20,7 +20,6 @@ public class PlayerApiImpl implements PlayerApi {
         this.libraryItemService = libraryItemService;
     }
 
-    //TODO players from our repo or keycloak's database?
     @Override
     public PlayerInfo getPlayerInfo(PlayerId playerId) {
         Player player = playerRepository.getPlayerById(playerId)

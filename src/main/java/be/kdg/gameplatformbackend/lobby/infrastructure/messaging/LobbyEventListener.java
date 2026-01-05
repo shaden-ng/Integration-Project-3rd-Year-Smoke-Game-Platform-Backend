@@ -5,7 +5,6 @@ import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.chat.ChatApi;
 import be.kdg.gameplatformbackend.chat.ChatInfo;
 import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
-import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameFinishedEvent;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameStartedEvent;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
@@ -42,10 +41,7 @@ public class LobbyEventListener {
         logger.info("Received a GameStarted event for a game instance of: {}", event.gameInstanceId());
 
         try {
-            if (event.lobbyId() == null) {
-                lobbyService.createLobby(new PlayerId(event.playerIds().getFirst()), new GameId(event.catalogGameId()) );
-                return;
-            }
+
             var lobby = lobbyService.getLobbyDetails(new LobbyId(event.lobbyId()));
             matchService.createMatch(
                     new LobbyId(event.lobbyId()),

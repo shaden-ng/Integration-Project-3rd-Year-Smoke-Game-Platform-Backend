@@ -1,4 +1,4 @@
--- TODO eig geen hard coded users meer na merge Sky auto import branch
+
 /*
  Players
 */
@@ -7,7 +7,8 @@ VALUES
     ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
     ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 0),
     ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100),
-    ('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100);
+    ('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 100),
+    ('59521ebc-e124-481c-9a85-ff8a4bd088e1', 'sean', 'sean.imagbudu@student.kdg.be', 'secured', 'https://wallpapers.com/images/featured/miles-morales-bhbtlxz0ovcy8z8c.jpg', 100);
 
 
 /*
@@ -20,6 +21,49 @@ VALUES
     ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99, 'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png','https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
     ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99, 'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg','https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg', 'InnerSloth', '2018-06-15'),
     ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite', 1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg','https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25');
+
+
+
+/*
+ Add Chess Game
+*/
+INSERT INTO games (id, name, description, price, url, min_players, max_players, banner_image, display_image, developer, release_date)
+VALUES (
+           '8496c496-a884-48ed-9bb3-7c3aa50fb8ca',  -- Game ID
+           'Chess Game',
+           'A classic chess game implementation',
+           0.00,
+           'http://localhost:3333/game/323aada0-5bbf-430c-9f1a-1349eb4282e8',
+           2,
+           2,
+           'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg',
+           'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg',
+           'External Chess Game',
+           '2026-01-04'
+       );
+
+/*
+ Chess Game Screenshot
+*/
+INSERT INTO game_screenshots (game_id, screenshot_url)
+VALUES
+    ('8496c496-a884-48ed-9bb3-7c3aa50fb8ca', 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg');
+
+/*
+ Assign Chess to vonak and sean libraries
+*/
+INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
+VALUES
+    ('99990001-0000-1111-0000-999999999901'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg'),
+    ('99990002-0000-1111-0000-999999999902'::uuid, '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg');
+
+/*
+ Optional: Add screenshots for library items
+*/
+INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
+VALUES
+    ('99990001-0000-1111-0000-999999999901'::uuid, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg'),
+    ('99990002-0000-1111-0000-999999999902'::uuid, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg');
 
 
 /*
@@ -51,7 +95,6 @@ SELECT '88444444-0000-1111-0000-444444444488'::uuid,
                  TIMESTAMP '2025-01-15 10:00:00', '0', 0, TRUE,
                  'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
--- TODO moet nog importen van kc
 -- sean gets TTT
 UNION ALL SELECT '99444444-1111-0000-1111-444444888899'::uuid,
                  '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,

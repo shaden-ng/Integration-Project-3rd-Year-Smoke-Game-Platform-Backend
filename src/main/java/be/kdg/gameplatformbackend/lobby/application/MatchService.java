@@ -2,6 +2,8 @@ package be.kdg.gameplatformbackend.lobby.application;
 
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
+import be.kdg.gameplatformbackend.games.GameApi;
+import be.kdg.gameplatformbackend.lobby.api.dto.MatchResponse;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,11 +19,13 @@ public class MatchService {
     private final MatchRepository matchRepository;
     private final LobbyRepository lobbyRepository;
     private final PlayerRepository playerRepository;
+    private final GameApi gameApi;
 
-    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository) {
+    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository, GameApi gameApi) {
         this.matchRepository = matchRepository;
         this.lobbyRepository = lobbyRepository;
         this.playerRepository = playerRepository;
+        this.gameApi = gameApi;
     }
 
     public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {
@@ -87,20 +91,14 @@ public class MatchService {
         return match;
     }
 
-    public void createMatchWithoutLobby(UUID gameInstanceId, LocalDateTime startTime) {
-        if (gameInstanceId == null) {
-            throw new IllegalArgumentException("Game instance ID is required to create a match");
-        }
+    public MatchResponse toMatchResponse(Match match) {
 
-        Match match = new Match(
-                new MatchId(UUID.randomUUID()),
-                null,
-                gameInstanceId,
-                GameStatus.IN_PROGRESS,
-                startTime,
-                null
-        );
+        Lobby lobby = lobbyRepository.getLobbyById(match.getLobbyId())
+                .orElseThrow(() -> new IllegalArgumentException("Lobby not found: " + match.getLobbyId()));
 
-        matchRepository.saveMatch(match);
+        var gameInfo = gameApi.getGameInfo(lobby.getGameId());
+
+        return MatchResponse.mapToResponse(match, gameInfo.gameServiceUrl(), gameInfo.isDirectUrl());
     }
+
 }

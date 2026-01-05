@@ -25,7 +25,7 @@ public class Match {
         this.startTime = LocalDateTime.now();
     }
 
-    public Match(MatchId id, LobbyId lobbyId,UUID gameInstanceId, GameStatus status, LocalDateTime startTime, LocalDateTime endTime) {
+    public Match(MatchId id, LobbyId lobbyId, UUID gameInstanceId, GameStatus status, LocalDateTime startTime, LocalDateTime endTime) {
         this.id = id;
         this.lobbyId = lobbyId;
         this.gameInstanceId = gameInstanceId;

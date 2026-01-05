@@ -145,7 +145,6 @@ public class StripeService {
         }
     }
 
-    //todo, fix deze methode want die is kapot apparently.
     private void handleCheckoutSessionCompleted(Event event) {
         EventDataObjectDeserializer deserializer = event.getDataObjectDeserializer();
 

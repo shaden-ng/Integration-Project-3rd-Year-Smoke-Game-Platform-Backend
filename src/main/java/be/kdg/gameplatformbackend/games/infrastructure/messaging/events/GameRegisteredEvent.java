@@ -24,6 +24,7 @@ public record GameRegisteredEvent(
         String[] features,
         String developer,
         LocalDateTime releaseDate,
+        boolean isDirectUrl,
         List<AchievementRegistrationDto> achievements
 
 ) implements GameEvent {
