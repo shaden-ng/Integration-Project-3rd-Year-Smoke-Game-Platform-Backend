@@ -137,7 +137,7 @@ class AchievementServiceUnitTest {
 
         verify(playerRepository).savePlayer(testPlayer);
         verify(playerAchievementRepository).addPlayerAchievement(any(PlayerAchievement.class));
-        verify(notificationService).createNotification(any(), any(), any(), any());
+        verify(notificationService).createNotification(any(), any(), any(), any(), any());
     }
 
     @Test

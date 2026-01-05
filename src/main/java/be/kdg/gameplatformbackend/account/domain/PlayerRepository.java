@@ -15,5 +15,7 @@ public interface PlayerRepository {
     Player savePlayer(Player player);
 
     List<Player> findAllByIds(List<PlayerId> playerIds);
+
+    List<Player> getPlayersExcluding(Player player);
 }
 

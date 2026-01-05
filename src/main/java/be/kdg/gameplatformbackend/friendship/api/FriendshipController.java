@@ -1,5 +1,6 @@
 package be.kdg.gameplatformbackend.friendship.api;
 
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import be.kdg.gameplatformbackend.friendship.api.dto.FriendshipDto;
 import be.kdg.gameplatformbackend.friendship.application.FriendshipService;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
@@ -51,7 +52,7 @@ public class FriendshipController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UUID>> getFriendship(@AuthenticationPrincipal Jwt jwt) {
+    public ResponseEntity<List<PlayerInfo>> getFriendship(@AuthenticationPrincipal Jwt jwt) {
         UUID playerId = UUID.fromString(jwt.getSubject());
         return ResponseEntity.ok(friendshipService.getFriends(playerId));
     }

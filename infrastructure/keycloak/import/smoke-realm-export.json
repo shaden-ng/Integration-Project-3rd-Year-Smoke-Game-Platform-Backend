@@ -1,6 +1,7 @@
 {
   "id": "9836ca83-c27f-420a-8a19-568c39a4e09d",
   "realm": "smoke",
+  "loginTheme": "smoke-theme",
   "notBefore": 0,
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,

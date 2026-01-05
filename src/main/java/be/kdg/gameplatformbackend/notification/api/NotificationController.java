@@ -48,7 +48,8 @@ public class NotificationController {
                 playerId,
                 request.title(),
                 request.description(),
-                request.type()
+                request.type(),
+                UUID.fromString(request.senderId())
         );
 
         NotificationResponse response = NotificationResponse.mapToResponse(notification);
