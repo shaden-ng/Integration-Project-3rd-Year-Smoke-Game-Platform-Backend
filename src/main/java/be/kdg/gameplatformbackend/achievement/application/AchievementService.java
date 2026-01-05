@@ -7,6 +7,7 @@ import be.kdg.gameplatformbackend.achievement.domain.*;
 import be.kdg.gameplatformbackend.games.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
+import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,7 +56,7 @@ public class AchievementService {
                 .orElseThrow(() -> new IllegalArgumentException("Achievement not found: " + achievementId));
     }
 
-    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId) {
+    public PlayerAchievement unlockAchievement(PlayerId playerId, AchievementId achievementId, LocalDateTime unlockedAt) {
         Player player = playerRepository.getPlayerById(playerId)
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
@@ -70,7 +71,7 @@ public class AchievementService {
                 new PlayerAchievementId(UUID.randomUUID()),
                 playerId,
                 achievementId,
-                LocalDateTime.now()
+                unlockedAt
         );
 
         player.addPoints(achievement.getPointsReward());
@@ -97,5 +98,10 @@ public class AchievementService {
     @Transactional(readOnly = true)
     public boolean hasPlayerUnlockedAchievement(PlayerId playerId, AchievementId achievementId) {
         return playerAchievementRepository.existsByPlayerIdAndAchievementId(playerId, achievementId);
+    }
+
+    public Achievement getAchievementFromGameByDescription(GameId gameId, String description) {
+        return achievementRepository.findByGameIdAndDescription(gameId,description)
+                .orElseThrow(() -> new NotFoundException("Achievement with description not found: "));
     }
 }

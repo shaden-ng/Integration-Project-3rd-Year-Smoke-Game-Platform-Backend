@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -28,7 +29,8 @@ public class PlayerAchievementController {
 
         PlayerAchievement playerAchievement = achievementService.unlockAchievement(
                 new PlayerId(playerId),
-                new AchievementId(request.achievementId())
+                new AchievementId(request.achievementId()),
+                LocalDateTime.now()
         );
 
         Achievement achievement = achievementService.getAchievementById(playerAchievement.getAchievementId());
