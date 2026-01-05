@@ -1,6 +1,8 @@
 package be.kdg.gameplatformbackend.friendship.application;
 
+import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
@@ -15,9 +17,11 @@ import java.util.UUID;
 @Transactional
 public class FriendshipService {
     private final FriendshipRepository dbFriendshipRepository;
+    private final PlayerApi playerApi;
 
-    public FriendshipService(FriendshipRepository dbFriendshipRepository) {
+    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi) {
         this.dbFriendshipRepository = dbFriendshipRepository;
+        this.playerApi = playerApi;
     }
 
     public Friendship addFriend(UUID senderId, UUID receiverId) {
@@ -54,15 +58,27 @@ public class FriendshipService {
         return friendship;
     }
 
-    public List<UUID> getFriends(UUID id) {
+    public List<PlayerInfo> getFriends(UUID id) {
         PlayerId playerId = new PlayerId(id);
-        List<Friendship> friendships = dbFriendshipRepository.getAllAcceptedFriendship(playerId);
 
-        return friendships.stream()
+//        return dbFriendshipRepository.getAllAcceptedFriendship(playerId).stream()
+//                .map(f -> {
+//                    UUID friendId = f.getSender().equals(playerId)
+//                            ? f.getReceiver().id()
+//                            : f.getSender().id();
+//                    return playerApi.getPlayerInfo(new PlayerId(friendId)); // call API for each friend
+//                })
+//                .toList();
+
+        List<UUID> friendIds = dbFriendshipRepository.getAllAcceptedFriendship(playerId).stream()
                 .map(f -> f.getSender().equals(playerId)
                         ? f.getReceiver().id()
                         : f.getSender().id())
                 .toList();
+
+        List<PlayerId> playerIds = friendIds.stream().map(PlayerId::new).toList();
+        return playerApi.getPlayersInfo(playerIds);
+
     }
 
     public void rejectFriendRequest(UUID playerId, UUID senderId) {

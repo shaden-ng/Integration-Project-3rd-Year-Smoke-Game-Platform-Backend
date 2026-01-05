@@ -9,6 +9,9 @@ import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+import java.util.Optional;
+
 @Component
 public class PlayerApiImpl implements PlayerApi {
 
@@ -27,8 +30,10 @@ public class PlayerApiImpl implements PlayerApi {
                 .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
 
         return new PlayerInfo(
+                player.getId().id(),
                 player.getUserName(),
-                player.getProfilePicture()
+                player.getProfilePicture(),
+                player.getPoints()
         );
     }
 
@@ -37,5 +42,20 @@ public class PlayerApiImpl implements PlayerApi {
         return libraryItemService.getPlayerLibrary(playerId)
                 .stream()
                 .anyMatch(item -> item.getGameId().equals(gameId));
+    }
+
+    @Override
+    public List<PlayerInfo> getPlayersInfo(List<PlayerId> ids) {
+        return ids.stream()
+                .map(playerRepository::getPlayerById)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .map(player -> new PlayerInfo(
+                        player.getId().id(),
+                        player.getUserName(),
+                        player.getProfilePicture(),
+                        player.getPoints()
+                ))
+                .toList();
     }
 }
