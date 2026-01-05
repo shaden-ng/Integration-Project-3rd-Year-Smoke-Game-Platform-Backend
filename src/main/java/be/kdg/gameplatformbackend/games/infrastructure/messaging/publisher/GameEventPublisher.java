@@ -1,6 +1,5 @@
 package be.kdg.gameplatformbackend.games.infrastructure.messaging.publisher;
 
-import be.kdg.gameplatformbackend.achievement.AchievementRegistrationDto;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameRegisteredEvent;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
@@ -24,21 +23,13 @@ public class GameEventPublisher {
 
     public void publishAchievementRegistration(GameRegisteredEvent event) {
         try {
-            var achievementList = event.achievements().stream()
-                    .map(achievement -> new AchievementRegistrationDto(
-                            achievement.name(),
-                            achievement.description(),
-                            achievement.iconUrl(),
-                            achievement.pointsReward()
-                    ))
-                    .toList();
 
             AchievementRegistrationEvent achievementEvent = new AchievementRegistrationEvent(
                     UUID.randomUUID(),
                     LocalDateTime.now(),
                     event.catalogGameId(),
                     event.gameName(),
-                    achievementList
+                    event.achievements()
             );
 
             rabbitTemplate.convertAndSend(
@@ -48,7 +39,7 @@ public class GameEventPublisher {
             );
 
             logger.info("Published AchievementRegistrationEvent for game: {} with {} achievements",
-                    event.gameName(), achievementList.size());
+                    event.gameName(),  event.achievements().size());
 
         } catch (Exception e) {
             logger.error("Failed to publish achievement registration for game {}: {}",

@@ -6,9 +6,13 @@ import be.kdg.gameplatformbackend.account.domain.player.*;
 import be.kdg.gameplatformbackend.achievement.domain.*;
 import be.kdg.gameplatformbackend.achievement.domain.criteria.CriteriaEvaluator;
 import be.kdg.gameplatformbackend.achievement.domain.criteria.CriteriaEvaluatorFactory;
+import be.kdg.gameplatformbackend.achievement.domain.criteria.TimeBasedEvaluator;
 import be.kdg.gameplatformbackend.games.*;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameFinishedEvent;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameMoveMadeEvent;
+import be.kdg.gameplatformbackend.lobby.application.MatchService;
+import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
+import be.kdg.gameplatformbackend.lobby.domain.Match;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
@@ -33,6 +37,7 @@ public class AchievementService {
     private final PlayerRepository playerRepository;
     private final NotificationService notificationService;
     private final CriteriaEvaluatorFactory evaluatorFactory;
+    private final MatchService matchService;
     private final ObjectMapper objectMapper;
 
     public AchievementService(AchievementRepository achievementRepository,
@@ -40,13 +45,15 @@ public class AchievementService {
                               PlayerAchievementProgressRepository progressRepository,
                               PlayerRepository playerRepository,
                               NotificationService notificationService,
-                              CriteriaEvaluatorFactory evaluatorFactory) {
+                              CriteriaEvaluatorFactory evaluatorFactory,
+                              MatchService matchService) {
         this.achievementRepository = achievementRepository;
         this.playerAchievementRepository = playerAchievementRepository;
         this.progressRepository = progressRepository;
         this.playerRepository = playerRepository;
         this.notificationService = notificationService;
         this.evaluatorFactory = evaluatorFactory;
+        this.matchService = matchService;
         this.objectMapper = new ObjectMapper();
     }
 
@@ -65,7 +72,7 @@ public class AchievementService {
         return achievementRepository.addAchievement(achievement);
     }
 
-    public Achievement createAchievementWithCriteria(String name, GameId gameId, String description, String iconUrl, int pointsReward, AchievementCriteria criteria) {
+    public void createAchievementWithCriteria(String name, GameId gameId, String description, String iconUrl, int pointsReward, AchievementCriteria criteria) {
         Achievement achievement = new Achievement(
                 new AchievementId(UUID.randomUUID()),
                 gameId,
@@ -75,7 +82,7 @@ public class AchievementService {
                 pointsReward,
                 criteria
         );
-        return achievementRepository.addAchievement(achievement);
+        achievementRepository.addAchievement(achievement);
     }
 
     @Transactional(readOnly = true)
@@ -175,12 +182,13 @@ public class AchievementService {
 
         logger.debug("Evaluating game finish event for winner {} in game {}", winnerId, gameId);
 
-        List<Achievement> gameAchievements = achievementRepository.findAll().stream()
+        // Evaluate WIN_COUNT achievements
+        List<Achievement> winCountAchievements = achievementRepository.findAll().stream()
                 .filter(ach -> ach.getGameId().equals(gameId))
                 .filter(ach -> ach.getCriteria().getCriteriaType() == CriteriaType.WIN_COUNT)
                 .toList();
 
-        for (Achievement achievement : gameAchievements) {
+        for (Achievement achievement : winCountAchievements) {
             if (playerAchievementRepository.existsByPlayerIdAndAchievementId(winnerId, achievement.getId())) {
                 continue;
             }
@@ -212,6 +220,42 @@ public class AchievementService {
                 }
             } catch (Exception e) {
                 logger.error("Failed to evaluate achievement {} for game finish event: {}", achievement.getId(), e.getMessage(), e);
+            }
+        }
+
+        // Evaluate TIME_BASED achievements
+        List<Achievement> timeBasedAchievements = achievementRepository.findAll().stream()
+                .filter(ach -> ach.getGameId().equals(gameId))
+                .filter(ach -> ach.getCriteria().getCriteriaType() == CriteriaType.TIME_BASED)
+                .toList();
+
+        if (!timeBasedAchievements.isEmpty()) {
+            try {
+                Match match = matchService.getMatchByLobbyId(new LobbyId(event.lobbyId()))
+                        .orElseThrow(() -> new IllegalArgumentException("Match not found for lobby: " + event.lobbyId()));
+
+                long durationSeconds = match.getPlayTime();
+
+                for (Achievement achievement : timeBasedAchievements) {
+                    if (playerAchievementRepository.existsByPlayerIdAndAchievementId(winnerId, achievement.getId())) {
+                        continue;
+                    }
+
+                    try {
+                        TimeBasedEvaluator evaluator = (TimeBasedEvaluator) evaluatorFactory.getEvaluator(achievement);
+
+                        if (evaluator.evaluateGameDuration(achievement, durationSeconds)) {
+                            unlockAchievement(winnerId, achievement.getId(), LocalDateTime.now());
+                            logger.info("Unlocked time-based achievement {} for winner {} (duration: {}s)",
+                                    achievement.getName(), winnerId, durationSeconds);
+                        }
+                    } catch (Exception e) {
+                        logger.error("Failed to evaluate time-based achievement {} for game finish event: {}",
+                                achievement.getId(), e.getMessage(), e);
+                    }
+                }
+            } catch (Exception e) {
+                logger.error("Failed to fetch match for time-based achievement evaluation: {}", e.getMessage(), e);
             }
         }
     }

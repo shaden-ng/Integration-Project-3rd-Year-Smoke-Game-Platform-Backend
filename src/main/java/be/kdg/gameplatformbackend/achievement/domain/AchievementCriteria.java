@@ -27,6 +27,11 @@ public class AchievementCriteria {
         return new AchievementCriteria(CriteriaType.WIN_COUNT, config, true);
     }
 
+    public static AchievementCriteria timeBased(long maxDurationSeconds) {
+        String config = String.format("{\"maxDurationSeconds\": %d}", maxDurationSeconds);
+        return new AchievementCriteria(CriteriaType.TIME_BASED, config, false);
+    }
+
     public static AchievementCriteria customPattern(String jsonPattern) {
         return new AchievementCriteria(CriteriaType.CUSTOM_PATTERN, jsonPattern, false);
     }

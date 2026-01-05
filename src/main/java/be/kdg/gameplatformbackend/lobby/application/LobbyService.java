@@ -114,7 +114,22 @@ public class LobbyService {
         );
 
         if (lobby.getPlayers().isEmpty()) {
-            //TODO IMPORTANT stuur naar games dat die verwijderd moeten worden
+
+            try {
+                matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
+                    if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                        lobbyEventPublisher.publishCancelGameRequest(
+                                lobbyId.id(),
+                                match.getGameInstanceId(),
+                                "LOBBY_EMPTY"
+                        );
+                        matchService.cancelMatch(match.getId());
+                    }
+                });
+            } catch (Exception e) {
+                logger.error("Could not cancel match {}: {}", lobbyId, e.getMessage(), e);
+            }
+
             lobbyRepository.deleteLobby(lobbyId);
             return;
         }
@@ -217,6 +232,22 @@ public class LobbyService {
             throw new IllegalArgumentException("Only lobby host can cancel the game");
         }
 
+        // Send cancel request to external game if match is in progress
+        try {
+            matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
+                if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                    lobbyEventPublisher.publishCancelGameRequest(
+                            lobbyId.id(),
+                            match.getGameInstanceId(),
+                            "HOST_CANCELLED"
+                    );
+                    matchService.cancelMatch(match.getId());
+                }
+            });
+        } catch (Exception e) {
+            logger.error("Could not cancel match {}: {}", lobbyId, e.getMessage(), e);
+        }
+
         lobby.cancelGame();
         return lobbyRepository.saveLobby(lobby);
     }
@@ -312,6 +343,12 @@ public class LobbyService {
             try {
                 matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
                     if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                        // Send cancel request to external game
+                        lobbyEventPublisher.publishCancelGameRequest(
+                                lobbyId.id(),
+                                match.getGameInstanceId(),
+                                "PLAYER_ABANDONED"
+                        );
                         matchService.cancelMatch(match.getId());
                     }
                 });

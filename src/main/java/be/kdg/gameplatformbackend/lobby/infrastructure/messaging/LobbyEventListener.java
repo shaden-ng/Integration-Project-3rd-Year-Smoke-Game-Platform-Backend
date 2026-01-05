@@ -19,6 +19,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class LobbyEventListener {
@@ -42,7 +43,12 @@ public class LobbyEventListener {
 
         try {
 
-            var lobby = lobbyService.getLobbyDetails(new LobbyId(event.lobbyId()));
+            LobbyId lobbyId =
+                    event.lobbyId() != null
+                            ? new LobbyId(event.lobbyId())
+                            : new LobbyId(UUID.randomUUID());
+
+            var lobby = lobbyService.getLobbyDetails(lobbyId);
             matchService.createMatch(
                     new LobbyId(event.lobbyId()),
                     lobby.getHost(),
