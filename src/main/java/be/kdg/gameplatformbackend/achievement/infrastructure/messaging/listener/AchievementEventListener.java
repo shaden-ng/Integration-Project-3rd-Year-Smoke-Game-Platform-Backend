@@ -6,6 +6,7 @@ import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.Achievement;
 import be.kdg.gameplatformbackend.achievement.domain.AchievementCriteria;
 import be.kdg.gameplatformbackend.achievement.domain.CriteriaType;
+import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.AchievementRegistrationMapper;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
@@ -20,9 +21,11 @@ public class AchievementEventListener {
     private static final Logger logger = LoggerFactory.getLogger(AchievementEventListener.class);
 
     private final AchievementService achievementService;
+    private final AchievementRegistrationMapper mapper;
 
-    public AchievementEventListener(AchievementService achievementService) {
+    public AchievementEventListener(AchievementService achievementService, AchievementRegistrationMapper mapper) {
         this.achievementService = achievementService;
+        this.mapper = mapper;
     }
 
     @RabbitListener(queues = AchievementRabbitMQTopology.ACHIEVEMENT_ACQUIRED_QUEUE)
@@ -44,7 +47,7 @@ public class AchievementEventListener {
 
             event.achievements().forEach(achievementData -> {
                 try {
-
+                    String internalName = mapper.mapName(achievementData.name());
                     if (achievementService.achievementExists(gameId, achievementData.description())) {
                         logger.info("Achievement '{}' already exists for game: {}, skipping creation",
                                 achievementData.name(), event.gameName());
@@ -59,7 +62,7 @@ public class AchievementEventListener {
                     );
 
                     achievementService.createAchievementWithCriteria(
-                            achievementData.name(),
+                            internalName,
                             gameId,
                             achievementData.description(),
                             achievementData.iconUrl(),
@@ -67,7 +70,7 @@ public class AchievementEventListener {
                             criteria
                     );
                     logger.info("Successfully registered achievement '{}' for game: {} with criteria: {}",
-                            achievementData.name(), event.gameName(), criteriaType);
+                            internalName, event.gameName(), criteriaType);
                 } catch (Exception e) {
                     logger.error("Failed to register achievement '{}' for game {}: {}",
                             achievementData.name(), event.gameName(), e.getMessage(), e);
