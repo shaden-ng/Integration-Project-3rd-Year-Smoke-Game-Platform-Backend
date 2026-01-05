@@ -37,7 +37,8 @@ public class GameController {
                 request.requirements(),
                 request.features(),
                 request.developer(),
-                request.releaseDate()
+                request.releaseDate(),
+                request.isDirectUrl()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.from(game));

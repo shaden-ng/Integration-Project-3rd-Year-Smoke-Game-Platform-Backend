@@ -4,5 +4,6 @@ public enum GameEventType {
     GAME_REGISTERED,
     GAME_UNREGISTERED,
     GAME_STARTED,
-    GAME_FINISHED
+    GAME_FINISHED,
+    GAME_MOVE_MADE
 }

@@ -1,4 +1,4 @@
--- TODO eig geen hard coded users meer na merge Sky auto import branch
+
 /*
  Players
 */
@@ -9,7 +9,8 @@ VALUES ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secure
        ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured',
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmNXg7BoLM2DmjrQ-ruQBr7UGi_1jF3y3bw&s', 5),
        ('62174b16-912e-485f-957f-9535e3b121eb', 'sky', 'sky.leong@kdg.com', 'secured',
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMapQ7KqPCuvRURcvHj7sJ2D7YRNrryJVAQQ&s', 41);
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMapQ7KqPCuvRURcvHj7sJ2D7YRNrryJVAQQ&s', 41),
+        ('59521ebc-e124-481c-9a85-ff8a4bd088e1', 'sean', 'sean.imagbudu@student.kdg.be', 'secured', 'https://wallpapers.com/images/featured/miles-morales-bhbtlxz0ovcy8z8c.jpg', 100);
 
 
 /*
@@ -60,7 +61,6 @@ VALUES
 Library Items
 */
 
-
 INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
 
 -- test user gets TTT
@@ -73,7 +73,6 @@ SELECT '88444444-0000-1111-0000-444444444488'::uuid,
        TRUE,
        'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
--- TODO moet nog importen van kc
 -- sean gets TTT
 UNION ALL
 SELECT '99444444-1111-0000-1111-444444888899'::uuid,
@@ -85,16 +84,6 @@ SELECT '99444444-1111-0000-1111-444444888899'::uuid,
        TRUE,
        'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
--- sean gets TTT
-UNION ALL
-SELECT '77444444-1111-0000-1111-444444888877'::uuid,
-       '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,
-       '550e8400-e29b-41d4-a716-446655440000'::uuid, -- TTT game ID
-       TIMESTAMP '2025-01-15 10:00:00',
-       '0',
-       0,
-       TRUE,
-       'https://m.media-amazon.com/images/I/81t1JR00lDL.png'
 
 -- vonak user gets TTT
 UNION ALL
@@ -117,6 +106,14 @@ SELECT '88444444-0000-1111-1111-444444888888'::uuid,
        0,
        TRUE,
        'https://plays.org/screenshots/play-reversi-number-of-players.png'
+
+-- sean user gets reversi
+UNION ALL SELECT '00444444-0000-1111-1111-444444888800'::uuid,
+                 '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,
+                 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, -- Reversi game ID
+                 TIMESTAMP '2025-01-20 00:00:00', '0', 0, TRUE,
+                 'https://plays.org/screenshots/play-reversi-number-of-players.png'
+
 
 -- test user gets reversi
 UNION ALL
@@ -231,6 +228,13 @@ SELECT '55555555-0000-1111-0000-555555555555'::uuid,
 FROM games g
 WHERE g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'::uuid;
 
+/*
+ Chess to vonak and sean libraries
+*/
+INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_time, is_favourite, main_image)
+VALUES
+    ('99990001-0000-1111-0000-999999999901'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg'),
+    ('99990002-0000-1111-0000-999999999902'::uuid, '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg');
 
 
 INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
@@ -420,31 +424,101 @@ VALUES
 /*
  Achievements
 */
-INSERT INTO achievements (id, game_id, name, description, icon_url, points_reward)
+INSERT INTO achievements (
+    id,
+    game_id,
+    name,
+    description,
+    icon_url,
+    points_reward,
+    criteria_type,
+    criteria_config,
+    requires_progress
+)
 VALUES
-    -- Achievements for Super Mario
-    ('aaaa0001-0001-0001-0001-aaaaaaaaa001', 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
-     'First Steps', 'Complete your first level in Super Mario', 'https://example.com/icons/mario-steps.png', 10),
+    -- Super Mario
+    (
+        'aaaa0001-0001-0001-0001-aaaaaaaaa001',
+        'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
+        'First Steps',
+        'Complete your first level in Super Mario',
+        'https://example.com/icons/mario-steps.png',
+        10,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
 
-    -- Achievements for Zelda
-    ('aaaa0003-0003-0003-0003-aaaaaaaaa003', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Victory!', 'Defeat your first boss in Zelda',
-     'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463', 15),
-    ('aaaa0007-0007-0007-0007-aaaaaaaaa007', 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
-     'Game Master', 'Complete the main quest in Zelda',
-     'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop',
-     100),
+    -- Zelda
+    (
+        'aaaa0003-0003-0003-0003-aaaaaaaaa003',
+        'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+        'Victory!',
+        'Defeat your first boss in Zelda',
+        'https://12dimension.wordpress.com/wp-content/uploads/2020/05/botw-link-vs-lynel-2.jpg?w=1106&h=463',
+        15,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
+    (
+        'aaaa0007-0007-0007-0007-aaaaaaaaa007',
+        'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+        'Game Master',
+        'Complete the main quest in Zelda',
+        'https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/04/NintendoSwitch2_ZeldaBotWNintendoSwitch2Edition_SCRN_12.png?w=1600&h=900&fit=crop',
+        100,
+        'WIN_COUNT',
+        '{"targetWinCount": 1}',
+        true
+    ),
 
-    -- Achievements for Minecraft
-    ('aaaa0002-0002-0002-0002-aaaaaaaaa002', 'cccc3333-3333-3333-3333-cccccccccccc',
-     'Game Collector', 'Mine 1000 blocks in Minecraft', 'https://example.com/icons/minecraft-mine.png', 25),
-    ('aaaa0006-0006-0006-0006-aaaaaaaaa006', 'cccc3333-3333-3333-3333-cccccccccccc',
-     'High Scorer', 'Build a structure at the height limit', 'https://example.com/icons/high-score.png', 30),
+    -- Minecraft
+    (
+        'aaaa0002-0002-0002-0002-aaaaaaaaa002',
+        'cccc3333-3333-3333-3333-cccccccccccc',
+        'Game Collector',
+        'Mine 1000 blocks in Minecraft',
+        'https://example.com/icons/minecraft-mine.png',
+        25,
+        'MOVE_COUNT',
+        '{"targetMoveCount": 1000}',
+        true
+    ),
+    (
+        'aaaa0006-0006-0006-0006-aaaaaaaaa006',
+        'cccc3333-3333-3333-3333-cccccccccccc',
+        'High Scorer',
+        'Build a structure at the height limit',
+        'https://example.com/icons/high-score.png',
+        30,
+        'CUSTOM_PATTERN',
+        '{"condition": "HEIGHT_LIMIT"}',
+        false
+    ),
 
-    -- Achievements for Among Us
-    ('aaaa0004-0004-0004-0004-aaaaaaaaa004', 'dddd4444-4444-4444-4444-dddddddddddd',
-     'Social Butterfly', 'Complete all tasks as a crewmate', 'https://example.com/icons/social.png', 20),
+    -- Among Us
+    (
+        'aaaa0004-0004-0004-0004-aaaaaaaaa004',
+        'dddd4444-4444-4444-4444-dddddddddddd',
+        'Social Butterfly',
+        'Complete all tasks as a crewmate',
+        'https://example.com/icons/social.png',
+        20,
+        'CUSTOM_PATTERN',
+        '{"role": "CREWMATE", "tasksCompleted": true}',
+        false
+    ),
 
-    -- Achievements for Fortnite
-    ('aaaa0005-0005-0005-0005-aaaaaaaaa005', 'eeee5555-5555-5555-5555-eeeeeeeeeeee',
-     'Marathon Gamer', 'Survive until the final circle 10 times', 'https://example.com/icons/marathon.png', 50);
+    -- Fortnite
+    (
+        'aaaa0005-0005-0005-0005-aaaaaaaaa005',
+        'eeee5555-5555-5555-5555-eeeeeeeeeeee',
+        'Marathon Gamer',
+        'Survive until the final circle 10 times',
+        'https://example.com/icons/marathon.png',
+        50,
+        'WIN_COUNT',
+        '{"targetWinCount": 10}',
+        true
+    );

@@ -2,7 +2,7 @@ package be.kdg.gameplatformbackend.games.infrastructure.messaging.events;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
-//TODO maybe to remove a game from the platform (if even needed)
+
 public record GameUnregisteredEvent(
     UUID eventId,
     LocalDateTime timestamp,

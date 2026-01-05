@@ -9,4 +9,5 @@ public interface PlayerApi {
     PlayerInfo getPlayerInfo(PlayerId playerId);
     boolean playerOwnsGame(PlayerId playerId, GameId gameId);
     List<PlayerInfo> getPlayersInfo(List<PlayerId> ids);
+    boolean playerExists(PlayerId playerId);
 }

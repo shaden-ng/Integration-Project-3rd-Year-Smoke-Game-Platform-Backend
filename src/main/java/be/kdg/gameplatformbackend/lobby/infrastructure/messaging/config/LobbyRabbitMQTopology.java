@@ -13,6 +13,7 @@ public class LobbyRabbitMQTopology {
     public static final String GAME_STARTED_ROUTING_KEY = "game.started";
     public static final String GAME_FINISHED_ROUTING_KEY = "game.finished";
     public static final String START_GAME_REQUEST_ROUTING_KEY = "lobby.game.start";
+    public static final String CANCEL_GAME_REQUEST_ROUTING_KEY = "lobby.game.cancel";
 
     @Bean
     Queue gameStartedQueue() {

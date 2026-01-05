@@ -26,4 +26,5 @@ public class Game {
     private final String[] features;
     private final String developer;
     private final LocalDateTime releaseDate;
+    private final boolean isDirectUrl;
 }
