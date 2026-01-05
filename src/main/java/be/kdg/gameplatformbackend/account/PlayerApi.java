@@ -6,4 +6,5 @@ import be.kdg.gameplatformbackend.games.GameId;
 public interface PlayerApi {
     PlayerInfo getPlayerInfo(PlayerId playerId);
     boolean playerOwnsGame(PlayerId playerId, GameId gameId);
+    boolean playerExists(PlayerId playerId);
 }

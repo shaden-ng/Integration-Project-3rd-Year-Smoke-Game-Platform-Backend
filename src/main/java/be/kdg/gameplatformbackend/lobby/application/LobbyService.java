@@ -46,6 +46,12 @@ public class LobbyService {
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
+
+        if (!playerApi.playerExists(playerId)) {
+            throw new IllegalArgumentException(
+                    "Failed to create lobby: Player " + playerId.id() + " is not registered on the platform");
+        }
+
         PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
 
         gameApi.validateGameExists(gameId);
@@ -180,6 +186,19 @@ public class LobbyService {
                 logger.info("Direct URL game detected for lobby {}. Creating match immediately with gameInstanceId: {}",
                         lobbyId, gameInstanceId.get());
                 matchService.createMatch(lobbyId, playerId, gameInstanceId.get(), java.time.LocalDateTime.now());
+
+                try {
+                    List<PlayerId> playerIds = savedLobby.getPlayers().stream()
+                            .map(LobbyPlayer::getPlayerId)
+                            .toList();
+
+                    chatApi.createMatchChatRoom(lobbyId, playerIds);
+                    logger.info("Successfully created match chat room for direct URL game lobby {}", lobbyId.id());
+                } catch (Exception chatException) {
+                    logger.error("Failed to create match chat room for direct URL game lobby {}: {}",
+                            lobbyId.id(), chatException.getMessage(), chatException);
+                }
+
             } else {
                 logger.error("Direct URL game but failed to extract gameInstanceId from URL: {}", gameInfo.gameServiceUrl());
                 throw new IllegalArgumentException("Invalid direct URL game configuration - could not extract game instance ID");

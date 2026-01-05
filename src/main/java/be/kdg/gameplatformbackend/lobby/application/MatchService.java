@@ -73,6 +73,10 @@ public class MatchService {
         return matchRepository.findByLobbyId(lobbyId);
     }
 
+    public Optional<Match> getMatchByGameInstanceId(UUID gameInstanceId) {
+        return matchRepository.findByGameInstanceId(gameInstanceId);
+    }
+
     public Match finishMatch(MatchId matchId) {
         Match match = matchRepository.getMatchById(matchId)
                 .orElseThrow(() -> new IllegalArgumentException("Match not found: " + matchId));

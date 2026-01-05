@@ -3,8 +3,7 @@ package be.kdg.gameplatformbackend.lobby.infrastructure.messaging;
 import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.chat.ChatApi;
-import be.kdg.gameplatformbackend.chat.ChatInfo;
-import be.kdg.gameplatformbackend.chat.domain.ChatRoomId;
+import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameFinishedEvent;
 import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameStartedEvent;
 import be.kdg.gameplatformbackend.lobby.application.LobbyService;
@@ -19,7 +18,6 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.UUID;
 
 @Component
 public class LobbyEventListener {
@@ -43,14 +41,27 @@ public class LobbyEventListener {
 
         try {
 
-            LobbyId lobbyId =
-                    event.lobbyId() != null
-                            ? new LobbyId(event.lobbyId())
-                            : new LobbyId(UUID.randomUUID());
+            var existingMatch = matchService.getMatchByGameInstanceId(event.gameInstanceId());
+            if (existingMatch.isPresent()) {
+                logger.info("Match already exists for game instance {}, skipping creation", event.gameInstanceId());
+                return;
+            }
+
+            LobbyId lobbyId;
+            if(event.lobbyId() != null) {
+                lobbyId = new LobbyId(event.lobbyId());
+            } else {
+                // Chess and other external games don't have a lobby yet, so create one
+                var createdLobby = lobbyService.createLobby(
+                        new PlayerId(event.playerIds().getFirst()),
+                        new GameId(event.catalogGameId())
+                );
+                lobbyId = createdLobby.getId();
+            }
 
             var lobby = lobbyService.getLobbyDetails(lobbyId);
             matchService.createMatch(
-                    new LobbyId(event.lobbyId()),
+                    lobbyId,
                     lobby.getHost(),
                     event.gameInstanceId(),
                     event.timestamp()
@@ -60,14 +71,20 @@ public class LobbyEventListener {
                     .map(PlayerId::new)
                     .toList();
 
-            chatApi.createMatchChatRoom(
-                    new LobbyId(event.lobbyId()),
-                    playerIds
-            );
+            try {
+                chatApi.createMatchChatRoom(
+                        lobbyId,
+                        playerIds
+                );
+                logger.info("Successfully created a match and chat room for lobby {}", lobbyId.id());
+            } catch (Exception chatException) {
+                logger.error("Failed to create a match and chat room for lobby {}: {}",
+                        lobbyId.id(), chatException.getMessage(), chatException);
+            }
 
-            logger.info("Successfully created a match and chat room for lobby {} with game instance {}", event.lobbyId(), event.gameInstanceId());
+            logger.info("Successfully created a match for lobby {} with game instance {}", lobbyId.id(), event.gameInstanceId());
         } catch (Exception e) {
-            logger.error("Failed to create a match for lobby {}: {}", event.lobbyId(), e.getMessage(), e);
+            logger.error("Failed to create a match for game instance {}: {}", event.gameInstanceId(), e.getMessage(), e);
         }
     }
 
@@ -82,25 +99,24 @@ public class LobbyEventListener {
                 achievementService.evaluateGameFinishForAchievements(event);
             }
 
-            Match match = matchService.getMatchByLobbyId(new LobbyId(event.lobbyId()))
-                    .orElseThrow(() -> new IllegalArgumentException("No match found for lobby: " + event.lobbyId()));
+            Match match = matchService.getMatchByGameInstanceId(event.gameInstanceId())
+                    .orElseThrow(() -> new IllegalArgumentException("No match found for game instance: " + event.gameInstanceId()));
             matchService.finishMatch(match.getId());
 
+            LobbyId lobbyId = match.getLobbyId();
+
             try {
-                ChatInfo matchChatRoom = chatApi.getChatRoomByLobbyId(
-                        new LobbyId(event.lobbyId())
-                );
-                chatApi.closeChatRoom(new ChatRoomId(matchChatRoom.chatRoomId()));
-                logger.info("Closed match chat room for lobby {}", event.lobbyId());
+                chatApi.closeMatchChatRoom(lobbyId);
+                logger.info("Closed match chat room for lobby {}", lobbyId.id());
             } catch (NotFoundException e) {
-                logger.warn("No match chat room found for lobby {}", event.lobbyId());
+                logger.warn("No match chat room found for lobby {}: {}", lobbyId.id(), e.getMessage());
             }
 
-            lobbyService.closeLobbyAfterGame(new LobbyId(event.lobbyId()));
-            logger.info("Successfully closed lobby {} after game finished!", event.lobbyId());
+            lobbyService.closeLobbyAfterGame(lobbyId);
+            logger.info("Successfully closed lobby {} after game finished!", lobbyId.id());
 
         } catch (Exception e) {
-            logger.error("Failed to close lobby with ID {{}}: {}", event.lobbyId(), e.getMessage(), e);
+            logger.error("Failed to close lobby for game instance {}: {}", event.gameInstanceId(), e.getMessage(), e);
         }
     }
 }

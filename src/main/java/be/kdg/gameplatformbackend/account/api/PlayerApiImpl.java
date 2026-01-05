@@ -37,4 +37,9 @@ public class PlayerApiImpl implements PlayerApi {
                 .stream()
                 .anyMatch(item -> item.getGameId().equals(gameId));
     }
+
+    @Override
+    public boolean playerExists(PlayerId playerId) {
+        return playerRepository.getPlayerById(playerId).isPresent();
+    }
 }
