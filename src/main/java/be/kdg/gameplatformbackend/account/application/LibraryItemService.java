@@ -131,4 +131,11 @@ public class LibraryItemService {
                 .filter(Objects::nonNull) // remove nulls
                 .toList();
     }
+
+    /**
+     * Check if player has any purchases (for analytics first purchase tracking)
+     */
+    public boolean hasAnyPurchases(PlayerId playerId) {
+        return !libraryItemRepository.findByPlayerId(playerId).isEmpty();
+    }
 }

@@ -8,6 +8,9 @@ import be.kdg.gameplatformbackend.games.*;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,15 +25,20 @@ public class AchievementService {
     private final PlayerAchievementRepository playerAchievementRepository;
     private final PlayerRepository playerRepository;
     private final NotificationService notificationService;
+    private final AnalyticsEventPublisher analyticsEventPublisher;
+
+    private static final Logger logger = LoggerFactory.getLogger(AchievementService.class);
 
     public AchievementService(AchievementRepository achievementRepository,
                               PlayerAchievementRepository playerAchievementRepository,
                               PlayerRepository playerRepository,
-                              NotificationService notificationService) {
+                              NotificationService notificationService,
+                              AnalyticsEventPublisher analyticsEventPublisher) {
         this.achievementRepository = achievementRepository;
         this.playerAchievementRepository = playerAchievementRepository;
         this.playerRepository = playerRepository;
         this.notificationService = notificationService;
+        this.analyticsEventPublisher = analyticsEventPublisher;
     }
 
     public Achievement createAchievement(String name, GameId gameId, String description, String iconUrl, int pointsReward) {
@@ -84,7 +92,25 @@ public class AchievementService {
                 NotificationType.NEW_ACHIEVEMENT
         );
 
-        return playerAchievementRepository.addPlayerAchievement(playerAchievement);
+        PlayerAchievement savedPlayerAchievement = playerAchievementRepository.addPlayerAchievement(playerAchievement);
+
+        // Analytics: publish achievement unlocked event
+        try {
+            analyticsEventPublisher.publishAchievementUnlocked(
+                    playerId.id(),                    // UUID
+                    achievement.getId().id(),         // UUID
+                    achievement.getName(),            // String
+                    achievement.getGameId().id(),     // UUID
+                    "Game",                           // String - gameName (using default as GameApi not available)
+                    achievement.getPointsReward(),    // int
+                    player.getPoints(),               // int - totalPlayerPoints (after adding achievement points)
+                    0.5                               // double rarity - default value
+            );
+        } catch (Exception e) {
+            logger.warn("Analytics failed: {}", e.getMessage());
+        }
+
+        return savedPlayerAchievement;
     }
 
     @Transactional(readOnly = true)

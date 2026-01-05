@@ -5,6 +5,9 @@ import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
 import be.kdg.gameplatformbackend.friendship.domain.exception.FriendRequestException;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,9 +18,13 @@ import java.util.UUID;
 @Transactional
 public class FriendshipService {
     private final FriendshipRepository dbFriendshipRepository;
+    private final AnalyticsEventPublisher analyticsEventPublisher;
 
-    public FriendshipService(FriendshipRepository dbFriendshipRepository) {
+    private static final Logger logger = LoggerFactory.getLogger(FriendshipService.class);
+
+    public FriendshipService(FriendshipRepository dbFriendshipRepository, AnalyticsEventPublisher analyticsEventPublisher) {
         this.dbFriendshipRepository = dbFriendshipRepository;
+        this.analyticsEventPublisher = analyticsEventPublisher;
     }
 
     public Friendship addFriend(UUID senderId, UUID receiverId) {
@@ -34,6 +41,18 @@ public class FriendshipService {
                 receiverPlayerId
         );
         dbFriendshipRepository.addFriendship(friendship);
+        
+        // Analytics: publish friendship requested event
+        try {
+            analyticsEventPublisher.publishFriendshipRequested(
+                friendship.getId().id(),
+                senderPlayerId.id(),
+                receiverPlayerId.id()
+            );
+        } catch (Exception e) {
+            logger.warn("Analytics failed: {}", e.getMessage());
+        }
+        
         return friendship;
     }
 
@@ -51,6 +70,18 @@ public class FriendshipService {
 
         friendship.accept(friendship.getSender());
         dbFriendshipRepository.save(friendship);
+        
+        // Analytics: publish friendship accepted event
+        try {
+            analyticsEventPublisher.publishFriendshipAccepted(
+                friendship.getId().id(),
+                friendship.getSender().id(),
+                friendship.getReceiver().id()
+            );
+        } catch (Exception e) {
+            logger.warn("Analytics failed: {}", e.getMessage());
+        }
+        
         return friendship;
     }
 
