@@ -45,6 +45,7 @@ public class JpaGameEntity {
 
     private String developer;
     private LocalDateTime releaseDate;
+    private boolean isDirectUrl;
 
 
     protected JpaGameEntity() {
@@ -72,7 +73,8 @@ public class JpaGameEntity {
                 requirements,
                 features,
                 game.getDeveloper(),
-                game.getReleaseDate()
+                game.getReleaseDate(),
+                game.isDirectUrl()
         );
     }
 
@@ -98,7 +100,8 @@ public class JpaGameEntity {
                 requirementsArray,
                 featuresArray,
                 developer,
-                releaseDate
+                releaseDate,
+                isDirectUrl
         );
     }
 }

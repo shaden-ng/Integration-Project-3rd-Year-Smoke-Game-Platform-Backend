@@ -46,6 +46,12 @@ public class LobbyService {
     }
 
     public Lobby createLobby(PlayerId playerId, GameId gameId) {
+
+        if (!playerApi.playerExists(playerId)) {
+            throw new IllegalArgumentException(
+                    "Failed to create lobby: Player " + playerId.id() + " is not registered on the platform");
+        }
+
         PlayerInfo playerInfo = playerApi.getPlayerInfo(playerId);
 
         gameApi.validateGameExists(gameId);
@@ -114,7 +120,22 @@ public class LobbyService {
         );
 
         if (lobby.getPlayers().isEmpty()) {
-            //TODO IMPORTANT stuur naar games dat die verwijderd moeten worden
+
+            try {
+                matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
+                    if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                        lobbyEventPublisher.publishCancelGameRequest(
+                                lobbyId.id(),
+                                match.getGameInstanceId(),
+                                "LOBBY_EMPTY"
+                        );
+                        matchService.cancelMatch(match.getId());
+                    }
+                });
+            } catch (Exception e) {
+                logger.error("Could not cancel match {}: {}", lobbyId, e.getMessage(), e);
+            }
+
             lobbyRepository.deleteLobby(lobbyId);
             return;
         }
@@ -156,9 +177,58 @@ public class LobbyService {
 
         Lobby savedLobby = lobbyRepository.saveLobby(lobby);
 
-        lobbyEventPublisher.publishStartGameRequest(savedLobby);
+        // this is to check if game uses direct URL (hardcoded game instance URL)
+        if (gameInfo.isDirectUrl()) {
+            // then we extract the game instance ID from URL pattern: */game/{uuid}
+            Optional<UUID> gameInstanceId = extractGameInstanceIdFromUrl(gameInfo.gameServiceUrl());
+
+            if (gameInstanceId.isPresent()) {
+                logger.info("Direct URL game detected for lobby {}. Creating match immediately with gameInstanceId: {}",
+                        lobbyId, gameInstanceId.get());
+                matchService.createMatch(lobbyId, playerId, gameInstanceId.get(), java.time.LocalDateTime.now());
+
+                try {
+                    List<PlayerId> playerIds = savedLobby.getPlayers().stream()
+                            .map(LobbyPlayer::getPlayerId)
+                            .toList();
+
+                    chatApi.createMatchChatRoom(lobbyId, playerIds);
+                    logger.info("Successfully created match chat room for direct URL game lobby {}", lobbyId.id());
+                } catch (Exception chatException) {
+                    logger.error("Failed to create match chat room for direct URL game lobby {}: {}",
+                            lobbyId.id(), chatException.getMessage(), chatException);
+                }
+
+            } else {
+                logger.error("Direct URL game but failed to extract gameInstanceId from URL: {}", gameInfo.gameServiceUrl());
+                throw new IllegalArgumentException("Invalid direct URL game configuration - could not extract game instance ID");
+            }
+        } else {
+            logger.info("RabbitMQ-based game detected for lobby {}. Publishing start game request.", lobbyId);
+            lobbyEventPublisher.publishStartGameRequest(savedLobby);
+        }
 
         return savedLobby;
+    }
+
+    private Optional<UUID> extractGameInstanceIdFromUrl(String url) {
+        if (url == null || !url.contains("/game/")) {
+            return Optional.empty();
+        }
+
+        try {
+
+            int gameIndex = url.indexOf("/game/");
+            String afterGame = url.substring(gameIndex + 6);
+
+            // remove any trailing path or query parameters
+            String uuidStr = afterGame.split("[/?#]")[0];
+
+            return Optional.of(UUID.fromString(uuidStr));
+        } catch (IllegalArgumentException e) {
+            logger.warn("Failed to extract UUID from game URL: {}", url, e);
+            return Optional.empty();
+        }
     }
 
     public Lobby finishGame(LobbyId lobbyId, PlayerId playerId) {
@@ -179,6 +249,22 @@ public class LobbyService {
 
         if (!lobby.isPlayerHost(playerId)) {
             throw new IllegalArgumentException("Only lobby host can cancel the game");
+        }
+
+        // Send cancel request to external game if match is in progress
+        try {
+            matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
+                if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                    lobbyEventPublisher.publishCancelGameRequest(
+                            lobbyId.id(),
+                            match.getGameInstanceId(),
+                            "HOST_CANCELLED"
+                    );
+                    matchService.cancelMatch(match.getId());
+                }
+            });
+        } catch (Exception e) {
+            logger.error("Could not cancel match {}: {}", lobbyId, e.getMessage(), e);
         }
 
         lobby.cancelGame();
@@ -276,6 +362,12 @@ public class LobbyService {
             try {
                 matchService.getMatchByLobbyId(lobbyId).ifPresent(match -> {
                     if (match.getStatus() == GameStatus.IN_PROGRESS) {
+                        // Send cancel request to external game
+                        lobbyEventPublisher.publishCancelGameRequest(
+                                lobbyId.id(),
+                                match.getGameInstanceId(),
+                                "PLAYER_ABANDONED"
+                        );
                         matchService.cancelMatch(match.getId());
                     }
                 });

@@ -4,10 +4,13 @@ import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.achievement.AchievementAcquiredMessage;
 import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import be.kdg.gameplatformbackend.achievement.domain.Achievement;
+import be.kdg.gameplatformbackend.achievement.domain.AchievementCriteria;
+import be.kdg.gameplatformbackend.achievement.domain.CriteriaType;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.AchievementRegistrationMapper;
 import be.kdg.gameplatformbackend.achievement.infrastructure.messaging.config.AchievementRabbitMQTopology;
 import be.kdg.gameplatformbackend.achievement.AchievementRegistrationEvent;
 import be.kdg.gameplatformbackend.games.GameId;
+import be.kdg.gameplatformbackend.games.infrastructure.messaging.events.GameMoveMadeEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -42,23 +45,32 @@ public class AchievementEventListener {
         try {
             GameId gameId = new GameId(event.gameId());
 
-
-
             event.achievements().forEach(achievementData -> {
                 try {
                     String internalName = mapper.mapName(achievementData.name());
+                    if (achievementService.achievementExists(gameId, achievementData.description())) {
+                        logger.info("Achievement '{}' already exists for game: {}, skipping creation",
+                                achievementData.name(), event.gameName());
+                        return;
+                    }
 
-                    achievementService.createAchievement(
+                    CriteriaType criteriaType = CriteriaType.valueOf(achievementData.criteriaType());
+                    AchievementCriteria criteria = new AchievementCriteria(
+                            criteriaType,
+                            achievementData.criteriaConfig(),
+                            achievementData.requiresProgress()
+                    );
+
+                    achievementService.createAchievementWithCriteria(
                             internalName,
                             gameId,
                             achievementData.description(),
                             achievementData.iconUrl(),
-                            achievementData.pointsReward()
+                            achievementData.pointsReward(),
+                            criteria
                     );
-
-                    logger.info("Successfully registered achievement '{}' for game: {}",
-                            internalName, event.gameName());
-
+                    logger.info("Successfully registered achievement '{}' for game: {} with criteria: {}",
+                            internalName, event.gameName(), criteriaType);
                 } catch (Exception e) {
                     logger.error("Failed to register achievement '{}' for game {}: {}",
                             achievementData.name(), event.gameName(), e.getMessage(), e);
@@ -71,6 +83,19 @@ public class AchievementEventListener {
         } catch (Exception e) {
             logger.error("Failed to process achievements for game {}: {}",
                     event.gameName(), e.getMessage(), e);
+        }
+    }
+
+    @RabbitListener(queues = AchievementRabbitMQTopology.GAME_MOVE_MADE_QUEUE)
+    public void handleGameMoveMade(GameMoveMadeEvent event) {
+        logger.info("Received GameMoveMadeEvent for game instance: {}, player: {}, move: {}",
+                event.gameInstanceId(), event.playerId(), event.moveNumber());
+
+        try {
+            achievementService.evaluateMoveForAchievements(event);
+            logger.debug("Successfully evaluated achievements for move event");
+        } catch (Exception e) {
+            logger.error("Failed to evaluate achievements for move event: {}", e.getMessage(), e);
         }
     }
 }

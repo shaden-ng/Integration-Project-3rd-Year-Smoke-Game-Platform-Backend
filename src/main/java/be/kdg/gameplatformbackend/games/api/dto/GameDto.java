@@ -21,7 +21,8 @@ public record GameDto(
     String[] requirements,
     String[] features,
     String developer,
-    LocalDateTime releaseDate
+    LocalDateTime releaseDate,
+    boolean isDirectUrl
 ) {
     public static GameDto from(Game game) {
         return new GameDto(
@@ -38,7 +39,8 @@ public record GameDto(
                 game.getRequirements(),
                 game.getFeatures(),
                 game.getDeveloper(),
-                game.getReleaseDate()
+                game.getReleaseDate(),
+                game.isDirectUrl()
         );
     }
 }
