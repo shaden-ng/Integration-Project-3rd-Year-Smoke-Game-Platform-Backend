@@ -17,23 +17,23 @@ VALUES ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secure
  Games
 */
 INSERT INTO games (id, name, description, price, url, min_players, max_players, banner_image, display_image, developer,
-                   release_date)
+                   release_date, is_direct_url)
 VALUES ('aaaa1111-1111-1111-1111-aaaaaaaaaaaa', 'Super Mario', 'Classic platformer game', 29.99,
         'https://example.com/mario', 1, 1, 'https://images.alphacoders.com/138/thumb-1920-1383813.webp',
-        'https://images7.alphacoders.com/136/thumb-1920-1367207.jpeg', 'Nintendo', '1985-09-13'),
+        'https://images7.alphacoders.com/136/thumb-1920-1367207.jpeg', 'Nintendo', '1985-09-13', false),
        ('bbbb2222-2222-2222-2222-bbbbbbbbbbbb', 'Zelda', 'Epic adventure game', 59.99, 'https://example.com/zelda', 1,
         1, 'https://picfiles.alphacoders.com/549/thumb-1920-549004.png',
-        'https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg', 'Nintendo', '1986-02-21'),
+        'https://images4.alphacoders.com/130/thumb-1920-1307567.jpeg', 'Nintendo', '1986-02-21', false),
        ('cccc3333-3333-3333-3333-cccccccccccc', 'Minecraft', 'Creative sandbox game', 19.99,
         'https://example.com/minecraft', 1, 10, 'https://images2.alphacoders.com/135/thumb-1920-1353836.png',
-        'https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18'),
+        'https://images5.alphacoders.com/752/thumb-1920-752070.jpg', 'Mojang', '2011-11-18', false),
        ('dddd4444-4444-4444-4444-dddddddddddd', 'Among Us', 'Multiplayer social deduction game', 4.99,
         'https://example.com/amongus', 1, 5, 'https://images5.alphacoders.com/110/thumb-1920-1104367.jpg',
         'https://w0.peakpx.com/wallpaper/383/807/HD-wallpaper-among-us-amoung-us-space-killing-game-twitch.jpg',
-        'InnerSloth', '2018-06-15'),
+        'InnerSloth', '2018-06-15', false),
        ('eeee5555-5555-5555-5555-eeeeeeeeeeee', 'Fortnite', 'Battle royale game', 0.00, 'https://example.com/fortnite',
         1, 100, 'https://images6.alphacoders.com/903/thumb-1920-903573.jpg',
-        'https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25');
+        'https://images7.alphacoders.com/903/thumb-1920-903591.png', 'Epic Games', '2017-07-25', false);
 
 
 /*
@@ -235,6 +235,66 @@ INSERT INTO library_items (id, player_id, game_id, purchase_time, score, play_ti
 VALUES
     ('99990001-0000-1111-0000-999999999901'::uuid, '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg'),
     ('99990002-0000-1111-0000-999999999902'::uuid, '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid, '8496c496-a884-48ed-9bb3-7c3aa50fb8ca'::uuid, NOW(), 0, 0, TRUE, 'https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg');
+
+INSERT INTO library_items (
+    id,
+    player_id,
+    game_id,
+    purchase_time,
+    score,
+    play_time,
+    is_favourite,
+    main_image
+)
+SELECT
+    gen_random_uuid(),
+    '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid,
+    g.id,
+    NOW(),
+    0,
+    0,
+    TRUE,
+    CASE
+        WHEN g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'
+            THEN 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
+        WHEN g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'
+            THEN 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+        WHEN g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'
+            THEN 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cmiyqyj665uz207ojo1hsaapw'
+        END AS main_image
+FROM games g
+WHERE g.id NOT IN (
+                   'cccc3333-3333-3333-3333-cccccccccccc',
+                   'dddd4444-4444-4444-4444-dddddddddddd'
+    )
+  AND NOT EXISTS (
+    SELECT 1
+    FROM library_items li
+    WHERE li.player_id = '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid
+      AND li.game_id = g.id
+);
+
+
+INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
+SELECT
+    li.id AS library_item_id,
+    gs.screenshot_url
+FROM library_items li
+         JOIN game_screenshots gs
+              ON gs.game_id = li.game_id
+WHERE li.player_id = '59521ebc-e124-481c-9a85-ff8a4bd088e1'::uuid
+  AND li.game_id IN (
+                     'aaaa1111-1111-1111-1111-aaaaaaaaaaaa',
+                     'bbbb2222-2222-2222-2222-bbbbbbbbbbbb',
+                     'eeee5555-5555-5555-5555-eeeeeeeeeeee'
+    )
+  AND NOT EXISTS (
+    SELECT 1
+    FROM library_item_screenshots lis
+    WHERE lis.library_item_id = li.id
+      AND lis.screenshot_url = gs.screenshot_url
+);
+
 
 
 INSERT INTO library_item_screenshots (library_item_id, screenshot_url)
