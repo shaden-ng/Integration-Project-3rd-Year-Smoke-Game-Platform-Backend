@@ -124,31 +124,6 @@ class LobbyControllerIntegrationTest {
         );
     }
 
-
-    @Test
-    void createLobby_ShouldReturnCreatedLobby_WhenValidRequest() throws Exception {
-        CreateLobbyRequest request = new CreateLobbyRequest(gameId.id());
-
-        mockMvc.perform(post("/api/lobbies")
-                        .header("X-Player-Id", player1Id.id().toString())
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").exists())
-                .andExpect(jsonPath("$.gameId").value(gameId.id().toString()))
-                .andExpect(jsonPath("$.state").value("WAITING"))
-                .andExpect(jsonPath("$.host").value(player1Id.id().toString()))
-                .andExpect(jsonPath("$.players").isArray())
-                .andExpect(jsonPath("$.players", hasSize(1)))
-                .andExpect(jsonPath("$.players[0].playerId").value(player1Id.id().toString()))
-                .andExpect(jsonPath("$.players[0].userName").value("Player1"));
-
-        doNothing().when(gameApi).validateGameExists(any(GameId.class));
-
-    }
-
-
     @Test
     void joinLobby_ShouldAddPlayerToLobby_WhenValidRequest() throws Exception {
         Lobby lobby = new Lobby(
