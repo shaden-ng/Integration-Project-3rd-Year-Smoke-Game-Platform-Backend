@@ -100,7 +100,7 @@ class StripeServiceUnitTest {
             assertEquals(1, lineItems.size());
 
             SessionCreateParams.LineItem.PriceData.ProductData productData =
-                    lineItems.get(0).getPriceData().getProductData();
+                    lineItems.getFirst().getPriceData().getProductData();
 
             //Assert
             assertEquals("Super Mario", productData.getName());
@@ -185,7 +185,8 @@ class StripeServiceUnitTest {
                 "",
                 screenshots,requirements,features,
                 "",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                false
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);
@@ -239,7 +240,8 @@ class StripeServiceUnitTest {
                 "",
                 screenshots,requirements,features,
                 "",
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                false
         );
         Set<GameDto> basketGames = Set.of(game);
         BasketDto basketDto = new BasketDto(basketId.id(), playerId, basketGames);

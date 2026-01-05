@@ -4,5 +4,10 @@ public record AchievementRegistrationDto(
     String name,
     String description,
     String iconUrl,
-    int pointsReward
-) {}
+    int pointsReward,
+    String criteriaType,
+    String criteriaConfig,
+    boolean requiresProgress
+) {
+
+}

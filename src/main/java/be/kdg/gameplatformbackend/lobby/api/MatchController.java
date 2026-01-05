@@ -29,7 +29,7 @@ public class MatchController {
         PlayerId pId = new PlayerId(playerId);
 
         Match match = matchService.createMatch(lId, pId, gameInstanceId, java.time.LocalDateTime.now());
-        MatchResponse response = MatchResponse.mapToResponse(match);
+        MatchResponse response = matchService.toMatchResponse(match);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -42,7 +42,7 @@ public class MatchController {
         Match match = matchService.getMatchById(mId)
                 .orElseThrow(() -> new IllegalArgumentException("Match not found: " + mId));
 
-        MatchResponse response = MatchResponse.mapToResponse(match);
+        MatchResponse response = matchService.toMatchResponse(match);
         return ResponseEntity.ok(response);
     }
 
@@ -52,7 +52,7 @@ public class MatchController {
 
         MatchId mId = new MatchId(matchId);
         Match match = matchService.finishMatch(mId);
-        MatchResponse response = MatchResponse.mapToResponse(match);
+        MatchResponse response = matchService.toMatchResponse(match);
 
         return ResponseEntity.ok(response);
     }
@@ -63,7 +63,7 @@ public class MatchController {
 
         MatchId mId = new MatchId(matchId);
         Match match = matchService.cancelMatch(mId);
-        MatchResponse response = MatchResponse.mapToResponse(match);
+        MatchResponse response = matchService.toMatchResponse(match);
 
         return ResponseEntity.ok(response);
     }

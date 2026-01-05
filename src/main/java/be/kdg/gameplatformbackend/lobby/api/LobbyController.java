@@ -178,7 +178,7 @@ public class LobbyController {
         Match match = matchService.getMatchByLobbyId(lId)
                 .orElseThrow(() -> new IllegalArgumentException("No match found for lobby: " + lobbyId));
 
-        MatchResponse response = MatchResponse.mapToResponse(match);
+        MatchResponse response = matchService.toMatchResponse(match);
         return ResponseEntity.ok(response);
     }
 

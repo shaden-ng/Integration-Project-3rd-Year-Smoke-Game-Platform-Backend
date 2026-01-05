@@ -11,5 +11,6 @@ import java.util.UUID;
 public interface JpaMatchRepository extends JpaRepository<JpaMatchEntity, UUID> {
     List<JpaMatchEntity> findAllByLobbyId(UUID lobbyId);
     Optional<JpaMatchEntity> findByLobbyId(UUID lobbyId);
+    Optional<JpaMatchEntity> findByGameInstanceId(UUID gameInstanceId);
     List<JpaMatchEntity> findByStatus(GameStatus status);
 }

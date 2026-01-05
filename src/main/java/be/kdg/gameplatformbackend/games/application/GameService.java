@@ -31,7 +31,7 @@ public class GameService {
                              String[] screenshots,
                              String[] requirements, String[] features,
                              String developer,
-                             LocalDateTime releaseDate) {
+                             LocalDateTime releaseDate, boolean isDirectUrl) {
 
         logger.info("Registering game {} with ID: {}", name, gameId);
 
@@ -42,7 +42,7 @@ public class GameService {
         Game game = new Game(gameId, name, description, price, gameServiceUrl,
                 minPlayers, maxPlayers, displayImage, bannerImage, screenshots,
                 requirements, features,
-                developer, releaseDate);
+                developer, releaseDate, isDirectUrl);
 
         gameRepository.addGame(game);
         logger.info("Game registered successfully: {}", name);

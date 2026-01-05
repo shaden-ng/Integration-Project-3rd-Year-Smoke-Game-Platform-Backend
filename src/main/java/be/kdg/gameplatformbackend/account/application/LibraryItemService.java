@@ -11,6 +11,9 @@ import be.kdg.gameplatformbackend.account.domain.statistic.StatisticId;
 import be.kdg.gameplatformbackend.games.GameId;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.games.api.dto.GameDto;
+import be.kdg.gameplatformbackend.achievement.domain.AchievementRepository;
+import be.kdg.gameplatformbackend.achievement.domain.Achievement;
+import be.kdg.gameplatformbackend.achievement.application.AchievementService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +30,8 @@ public class LibraryItemService {
     private final PlayerRepository playerRepository;
     private final GameApi gameApi;
     private final LibraryItemRepository libraryItemRepository;
+    private final AchievementRepository achievementRepository;
+    private final AchievementService achievementService;
 
     private static final Map<String, String> CUSTOM_LIBRARY_IMAGES = Map.of(
             "bbbb2222-2222-2222-2222-bbbbbbbbbbbb", "https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg",
@@ -36,10 +41,14 @@ public class LibraryItemService {
 
 
     public LibraryItemService(PlayerRepository playerRepository, GameApi gameApi,
-                              LibraryItemRepository libraryItemRepository) {
+                              LibraryItemRepository libraryItemRepository,
+                              AchievementRepository achievementRepository,
+                              AchievementService achievementService) {
         this.playerRepository = playerRepository;
         this.gameApi = gameApi;
         this.libraryItemRepository = libraryItemRepository;
+        this.achievementRepository = achievementRepository;
+        this.achievementService = achievementService;
     }
 
 
@@ -104,8 +113,37 @@ public class LibraryItemService {
         LibraryItem item = libraryItemRepository.getLibraryItemById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Library item not found: " + itemId));
 
+        // first time check for achievement
+        boolean isFirstTimePlaying = item.getPlayTime() == 0 && time > 0;
+
         item.addPlayTime(time);
-        return libraryItemRepository.saveLibraryItem(item);
+        LibraryItem savedItem = libraryItemRepository.saveLibraryItem(item);
+
+        // get first step achievement
+        if (isFirstTimePlaying) {
+            unlockFirstStepsAchievement(item.getPlayerId(), item.getGameId());
+        }
+
+        return savedItem;
+    }
+
+    private void unlockFirstStepsAchievement(PlayerId playerId, GameId gameId) {
+        try {
+            // Find the "First Steps" achievement for this game
+            List<Achievement> gameAchievements = achievementRepository.getAchievementsByGameId(gameId);
+
+            gameAchievements.stream()
+                    .filter(achievement -> "First Steps".equalsIgnoreCase(achievement.getName()))
+                    .findFirst()
+                    .ifPresent(achievement -> {
+                        // Check if player already has this achievement
+                        if (!achievementService.hasPlayerUnlockedAchievement(playerId, achievement.getId())) {
+                            achievementService.unlockAchievement(playerId, achievement.getId(),LocalDateTime.now());
+                        }
+                    });
+        } catch (Exception e) {
+            System.err.println("Failed to unlock First Steps achievement: " + e.getMessage());
+        }
     }
 
     public LibraryItem toggleFavourite(LibraryItemId itemId) {
@@ -123,12 +161,10 @@ public class LibraryItemService {
         List<LibraryItem> items = libraryItemRepository.findByPlayerId(playerId);
 
         return items.stream()
-                .map(item -> {
-                    return gameApi.getGameInfoOptional(item.getGameId())
-                            .map(gameInfo -> LibraryItemResponse.mapToResponse(item, gameInfo.name()))
-                            .orElse(null); // skip missing games
-                })
-                .filter(Objects::nonNull) // remove nulls
+                .map(item -> gameApi.getGameInfoOptional(item.getGameId())
+                        .map(gameInfo -> LibraryItemResponse.mapToResponse(item, gameInfo.name()))
+                        .orElse(null))
+                .filter(Objects::nonNull)
                 .toList();
     }
 }

@@ -58,19 +58,45 @@ class GameEventListenerTest {
                 new String[]{"x", "x", "x"},
                 "TestTeam",
                 LocalDateTime.now(),
+                false,
                 List.of(
+                        new AchievementRegistrationDto(
+                                "Three of a kind!",
+                                "Win three consecutively Tic-Tac-Toe games",
+                                "https://png.pngtree.com/thumb_back/fh260/background/20240810/pngtree-three-of-kind-with-three-of-aces-king-and-queen-in-image_16127527.jpg",
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 3}",
+                                true
+                        ),
                         new AchievementRegistrationDto(
                                 "First Victory",
                                 "Win your first Tic-Tac-Toe game",
                                 "https://example.com/icons/first-win.png",
-                                100
-                        )
-                        , new AchievementRegistrationDto(
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 1}",
+                                true
+                        ),
+                        new AchievementRegistrationDto(
+                                "Tic-Tac-Toe Master",
+                                "Win 10 Tic-Tac-Toe games",
+                                "https://example.com/icons/master.png",
+                                500,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 10}",
+                                true
+                        ),
+                        new AchievementRegistrationDto(
                                 "Perfect Game",
                                 "Win without your opponent scoring",
                                 "https://example.com/icons/perfect.png",
-                                250
-                        ))
+                                250,
+                                "CUSTOM_PATTERN",
+                                "{\"pattern\": \"perfect_game\"}",
+                                false
+                        )
+                )
         );
 
         // When
@@ -91,7 +117,8 @@ class GameEventListenerTest {
                 eq(new String[]{"req1", "req2", "req3"}),
                 eq(new String[]{"x", "x", "x"}),
                 eq("TestTeam"),
-                any(LocalDateTime.class)
+                any(LocalDateTime.class),
+                eq(false)
         );
     }
 
@@ -115,28 +142,84 @@ class GameEventListenerTest {
                 new String[]{"x", "x", "x"},
                 "TestTeam",
                 LocalDateTime.now(),
+                false,
                 List.of(
+                        new AchievementRegistrationDto(
+                                "Three of a kind!",
+                                "Win three consecutively Tic-Tac-Toe games",
+                                "https://png.pngtree.com/thumb_back/fh260/background/20240810/pngtree-three-of-kind-with-three-of-aces-king-and-queen-in-image_16127527.jpg",
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 3}",
+                                true
+                        ),
                         new AchievementRegistrationDto(
                                 "First Victory",
                                 "Win your first Tic-Tac-Toe game",
                                 "https://example.com/icons/first-win.png",
-                                100
-                        )
-                        , new AchievementRegistrationDto(
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 1}",
+                                true
+                        ),
+                        new AchievementRegistrationDto(
+                                "Tic-Tac-Toe Master",
+                                "Win 10 Tic-Tac-Toe games",
+                                "https://example.com/icons/master.png",
+                                500,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 10}",
+                                true
+                        ),
+                        new AchievementRegistrationDto(
                                 "Perfect Game",
                                 "Win without your opponent scoring",
                                 "https://example.com/icons/perfect.png",
-                                250
-                        ))
+                                250,
+                                "CUSTOM_PATTERN",
+                                "{\"pattern\": \"perfect_game\"}",
+                                false
+                        )
+                )
         );
 
         doThrow(new RuntimeException("Database error"))
-                .when(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
-
+                .when(gameService).registerGame(
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        anyInt(),
+                        anyInt(),
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        any(),
+                        anyBoolean()
+                );
         // Then
         gameRegistrationListener.handleGameRegistered(event);
 
         // And
-        verify(gameService).registerGame(any(), any(), any(), any(), any(), anyInt(), anyInt(), any(), any(), any(), any(), any(), any(), any());
-    }
+        verify(gameService).registerGame(
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                anyInt(),
+                anyInt(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                anyBoolean()
+        );}
 }
