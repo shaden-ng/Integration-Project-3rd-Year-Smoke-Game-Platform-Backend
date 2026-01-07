@@ -44,16 +44,13 @@ public class AchievementService {
     private final ObjectMapper objectMapper;
     private final AnalyticsEventPublisher analyticsEventPublisher;
 
-    private static final Logger logger = LoggerFactory.getLogger(AchievementService.class);
-
     public AchievementService(AchievementRepository achievementRepository,
                               PlayerAchievementRepository playerAchievementRepository,
                               PlayerAchievementProgressRepository progressRepository,
                               PlayerRepository playerRepository,
                               NotificationService notificationService,
                               CriteriaEvaluatorFactory evaluatorFactory,
-                              MatchService matchService) {
-                              NotificationService notificationService,
+                              MatchService matchService,
                               AnalyticsEventPublisher analyticsEventPublisher) {
         this.achievementRepository = achievementRepository;
         this.playerAchievementRepository = playerAchievementRepository;

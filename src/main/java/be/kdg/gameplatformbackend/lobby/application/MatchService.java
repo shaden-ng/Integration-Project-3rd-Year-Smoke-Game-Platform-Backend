@@ -27,13 +27,12 @@ public class MatchService {
     private final AnalyticsEventPublisher analyticsEventPublisher;
     private static final Logger logger = LoggerFactory.getLogger(MatchService.class);
 
-    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository, GameApi gameApi, , AnalyticsEventPublisher analyticsEventPublisher) {
+    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository, GameApi gameApi, AnalyticsEventPublisher analyticsEventPublisher) {
         this.matchRepository = matchRepository;
         this.lobbyRepository = lobbyRepository;
         this.gameApi = gameApi;
         this.analyticsEventPublisher = analyticsEventPublisher;
         this.playerRepository = playerRepository;
-        this.gameApi = gameApi;
     }
 
     public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {

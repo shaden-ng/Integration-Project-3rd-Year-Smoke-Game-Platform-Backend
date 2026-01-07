@@ -27,9 +27,7 @@ public class FriendshipService {
     private final AnalyticsEventPublisher analyticsEventPublisher;
     private static final Logger logger = LoggerFactory.getLogger(FriendshipService.class);
 
-    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi, NotificationService notificationService) {
-
-    public FriendshipService(FriendshipRepository dbFriendshipRepository, AnalyticsEventPublisher analyticsEventPublisher) {
+    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi, NotificationService notificationService, AnalyticsEventPublisher analyticsEventPublisher) {
         this.dbFriendshipRepository = dbFriendshipRepository;
         this.playerApi = playerApi;
         this.notificationService = notificationService;
