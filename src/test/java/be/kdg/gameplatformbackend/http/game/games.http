@@ -1,6 +1,6 @@
 ### GET ALL GAMES
-GET http://localhost:8080/api/games
+GET http://localhost:8085/api/games
 Accept: application/json
 
 ### GET SPECIFIC GAME
-GET http://localhost:8080/api/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+GET http://localhost:8085/api/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa

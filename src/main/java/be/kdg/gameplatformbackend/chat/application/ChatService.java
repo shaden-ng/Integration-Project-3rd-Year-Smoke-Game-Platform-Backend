@@ -104,9 +104,9 @@ public class ChatService {
     }
 
     @Transactional
-    public Message sendSystemMessage(ChatRoomType type, LobbyId lobbyId, String content) {
+    public void sendSystemMessage(ChatRoomType type, LobbyId lobbyId, String content) {
         ChatRoom chatRoom = getChatRoomByLobby(type, lobbyId);
-        return sendSystemMessage(chatRoom.getId(), content);
+        sendSystemMessage(chatRoom.getId(), content);
     }
 
     @Transactional

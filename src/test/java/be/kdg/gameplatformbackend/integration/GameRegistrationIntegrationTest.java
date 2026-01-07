@@ -226,8 +226,10 @@ class GameRegistrationIntegrationTest {
                 .thenReturn(mockGameInfo);
 
         PlayerInfo mockPlayerInfo = new PlayerInfo(
+                UUID.randomUUID(),
                 "TestPlayer",
-                "TestPlayer"
+                "TestPlayer",
+                10
         );
 
         when(playerApi.getPlayerInfo(any()))

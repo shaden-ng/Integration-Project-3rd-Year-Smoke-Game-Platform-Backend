@@ -8,6 +8,7 @@ import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketEnt
 import be.kdg.gameplatformbackend.account.infrastructure.basket.jpa.JpaBasketRepository;
 import org.springframework.stereotype.Repository;
 import java.util.Optional;
+
 @Repository
 public class DbBasketRepository implements BasketRepository {
     private final JpaBasketRepository jpaBasketRepository;

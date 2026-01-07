@@ -7,13 +7,11 @@ import java.util.Optional;
 
 public interface GameRepository {
 
-    Game addGame(Game game);
+    void addGame(Game game);
 
     Optional<Game> getGameById(GameId gameId);
 
     Game saveGame(Game game);
-
-    List<Game> findAllByIds(List<GameId> gameIds);
 
     List<Game> findAll();
 }

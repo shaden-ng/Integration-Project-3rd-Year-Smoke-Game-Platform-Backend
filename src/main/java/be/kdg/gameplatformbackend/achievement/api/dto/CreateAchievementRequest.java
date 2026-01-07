@@ -1,7 +1,5 @@
 package be.kdg.gameplatformbackend.achievement.api.dto;
 
-import be.kdg.gameplatformbackend.games.*;
-
 import java.util.*;
 
 public record CreateAchievementRequest(

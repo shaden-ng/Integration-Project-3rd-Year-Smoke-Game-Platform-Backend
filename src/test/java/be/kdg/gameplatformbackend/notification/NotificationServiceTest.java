@@ -59,7 +59,7 @@ class NotificationServiceTest {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        Notification result = notificationService.createNotification(recipientId, title, description, type);
+        Notification result = notificationService.createNotification(recipientId, title, description, type, null);
 
         // Assert
         assertThat(result).isNotNull();
@@ -121,7 +121,7 @@ class NotificationServiceTest {
                 recipientId,
                 "Unread Title",
                 "Unread Description",
-                NotificationType.FRIEND_REQUEST,
+                NotificationType.FRIEND_REQUEST_ACCEPTED,
                 LocalDateTime.now(),
                 false
         );
@@ -135,7 +135,7 @@ class NotificationServiceTest {
 
         // Assert
         assertThat(result).hasSize(1);
-        assertThat(result.get(0).isRead()).isFalse();
+        assertThat(result.getFirst().isRead()).isFalse();
         verify(notificationRepository).findUnreadByRecipientId(recipientId);
     }
 
@@ -191,9 +191,9 @@ class NotificationServiceTest {
 
         // Act
         Notification notification1 = notificationService.createNotification(
-                recipientId, "Title 1", "Desc 1", NotificationType.NEW_ACHIEVEMENT);
+                recipientId, "Title 1", "Desc 1", NotificationType.NEW_ACHIEVEMENT, null);
         Notification notification2 = notificationService.createNotification(
-                recipientId, "Title 2", "Desc 2", NotificationType.TURN_CHANGE);
+                recipientId, "Title 2", "Desc 2", NotificationType.TURN_CHANGE, null);
 
         // Assert
         assertThat(notification1.getId()).isNotEqualTo(notification2.getId());
@@ -208,7 +208,7 @@ class NotificationServiceTest {
 
         // Act
         Notification result = notificationService.createNotification(
-                recipientId, "Title", "Description", NotificationType.PURCHASE_CONFIRMATION);
+                recipientId, "Title", "Description", NotificationType.PURCHASE_CONFIRMATION, null);
         LocalDateTime after = LocalDateTime.now().plusSeconds(1);
 
         // Assert
@@ -225,10 +225,10 @@ class NotificationServiceTest {
         // Act
         for (NotificationType type : NotificationType.values()) {
             Notification notification = notificationService.createNotification(
-                    recipientId, "Title", "Description", type);
+                    recipientId, "Title", "Description", type, null);
             assertThat(notification.getType()).isEqualTo(type);
         }
-//Assert
+        //Assert
         verify(notificationRepository, times(NotificationType.values().length))
                 .addNotification(any(Notification.class));
     }

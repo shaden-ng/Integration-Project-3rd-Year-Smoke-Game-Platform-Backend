@@ -13,7 +13,5 @@ public interface MatchRepository {
 
     Optional<Match> findByGameInstanceId(UUID gameInstanceId);
 
-    void deleteMatch(MatchId matchId);
-
     boolean existsByLobbyId(LobbyId lobbyId);
 }

@@ -7,8 +7,8 @@ import be.kdg.gameplatformbackend.lobby.domain.LobbyId;
 import java.util.List;
 
 public interface ChatApi {
-    ChatRoomId createLobbyChatRoom(LobbyId lobbyId, List<PlayerId> participantIds);
-    ChatRoomId createMatchChatRoom(LobbyId lobbyId, List<PlayerId> participantIds);
+    void createLobbyChatRoom(LobbyId lobbyId, List<PlayerId> participantIds);
+    void createMatchChatRoom(LobbyId lobbyId, List<PlayerId> participantIds);
     ChatInfo getChatRoomByLobbyId(LobbyId lobbyId);
 
     void sendSystemMessage(LobbyId lobbyId, String content);

@@ -48,12 +48,6 @@ public class DbMatchRepository implements MatchRepository {
     }
 
     @Override
-    public void deleteMatch(MatchId matchId) {
-        logger.debug("Deleting match: {}", matchId.id());
-        jpaRepository.deleteById(matchId.id());
-    }
-
-    @Override
     public boolean existsByLobbyId(LobbyId lobbyId) {
         logger.debug("Checking existence of match for lobby: {}", lobbyId.id());
         return jpaRepository.findByLobbyId(lobbyId.id()).isPresent();

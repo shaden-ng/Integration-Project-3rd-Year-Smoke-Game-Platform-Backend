@@ -1,6 +1,7 @@
 {
   "id": "9836ca83-c27f-420a-8a19-568c39a4e09d",
   "realm": "smoke",
+  "loginTheme": "smoke-theme",
   "notBefore": 0,
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
@@ -460,29 +461,6 @@
   "webAuthnPolicyPasswordlessAcceptableAaguids": [],
   "webAuthnPolicyPasswordlessExtraOrigins": [],
   "users": [
-     {
-      "id" : "59521ebc-e124-481c-9a85-ff8a4bd088e1",
-      "username" : "sean",
-      "firstName" : "Sean",
-      "lastName" : "Imag",
-      "email" : "sean.imagbudu@student.kdg.be",
-      "emailVerified" : true,
-      "enabled" : true,
-      "createdTimestamp" : 1765890658246,
-      "totp" : false,
-      "credentials" : [ {
-      "id" : "05ba419e-125b-4e69-906f-3758f0606863",
-      "type" : "password",
-      "createdDate" : 1765890658604,
-      "secretData" : "{\"value\":\"pF17MGPp8v67rJo7rRC/iij3BGWt8XYjO7BN8jcrX64=\",\"salt\":\"rN7lT9dBdnYTak16ZuFwYA==\",\"additionalParameters\":{}}",
-      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-    } ],
-    "disableableCredentialTypes" : [ ],
-    "requiredActions" : [ ],
-    "realmRoles" : [ "default-roles-smoke" ],
-    "notBefore" : 0,
-    "groups" : [ ]
-  },
     {
       "id": "1a756c7e-a404-4b59-a07b-c291d9c58c3f",
       "username": "admin",
