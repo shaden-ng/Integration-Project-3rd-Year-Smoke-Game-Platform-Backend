@@ -4,7 +4,6 @@ import be.kdg.gameplatformbackend.account.PlayerId;
 import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.lobby.api.dto.MatchResponse;
-import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.lobby.domain.*;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
 import org.slf4j.Logger;
