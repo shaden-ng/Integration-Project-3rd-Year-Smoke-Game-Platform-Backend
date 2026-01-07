@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.analytics;
 
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.AnalyticsEventPublisher;
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.config.AnalyticsRabbitMQTopology;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.config.AnalyticsRabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -110,7 +110,7 @@ class AnalyticsEventPublisherTest {
         void publishPurchaseCompleted_failsSilentlyOnError() {
             // Given
             doThrow(new RuntimeException("RabbitMQ connection failed"))
-                    .when(rabbitTemplate).convertAndSend(anyString(), anyString(), any());
+                    .when(rabbitTemplate).convertAndSend(anyString(), anyString(), any(Object.class));
 
             // When & Then - should not throw
             publisher.publishPurchaseCompleted(
@@ -153,7 +153,7 @@ class AnalyticsEventPublisherTest {
             );
 
             var event = eventCaptor.getValue();
-            assertThat(event).hasFieldOrPropertyWithValue("eventType", "user.session_started");
+            assertThat(event).hasFieldOrPropertyWithValue("eventType", "user.session.started");
             assertThat(event).hasFieldOrPropertyWithValue("playerId", playerId);
             assertThat(event).hasFieldOrPropertyWithValue("platform", platform);
         }
@@ -179,7 +179,7 @@ class AnalyticsEventPublisherTest {
             );
 
             var event = eventCaptor.getValue();
-            assertThat(event).hasFieldOrPropertyWithValue("eventType", "user.session_ended");
+            assertThat(event).hasFieldOrPropertyWithValue("eventType", "user.session.ended");
             assertThat(event).hasFieldOrPropertyWithValue("sessionDurationSeconds", durationSeconds);
         }
 
@@ -264,7 +264,7 @@ class AnalyticsEventPublisherTest {
             );
 
             var event = eventCaptor.getValue();
-            assertThat(event).hasFieldOrPropertyWithValue("eventType", "lobby.player_joined");
+            assertThat(event).hasFieldOrPropertyWithValue("eventType", "lobby.player.joined");
             assertThat(event).hasFieldOrPropertyWithValue("waitTimeSeconds", waitTimeSeconds);
         }
     }
@@ -327,7 +327,7 @@ class AnalyticsEventPublisherTest {
 
             var event = eventCaptor.getValue();
             assertThat(event).hasFieldOrPropertyWithValue("eventType", "friendship.requested");
-            assertThat(event).hasFieldOrPropertyWithValue("status", "PENDING");
+            assertThat(event).hasFieldOrPropertyWithValue("action", "REQUESTED");
         }
 
         @Test
@@ -350,7 +350,7 @@ class AnalyticsEventPublisherTest {
 
             var event = eventCaptor.getValue();
             assertThat(event).hasFieldOrPropertyWithValue("eventType", "friendship.accepted");
-            assertThat(event).hasFieldOrPropertyWithValue("status", "ACCEPTED");
+            assertThat(event).hasFieldOrPropertyWithValue("action", "ACCEPTED");
         }
     }
 

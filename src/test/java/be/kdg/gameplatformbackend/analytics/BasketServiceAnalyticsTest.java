@@ -1,13 +1,8 @@
 package be.kdg.gameplatformbackend.analytics;
 
-import be.kdg.gameplatformbackend.account.PlayerId;
-import be.kdg.gameplatformbackend.account.application.BasketService;
-import be.kdg.gameplatformbackend.account.domain.player.Basket;
-import be.kdg.gameplatformbackend.account.domain.player.BasketId;
-import be.kdg.gameplatformbackend.account.domain.player.BasketRepository;
-import be.kdg.gameplatformbackend.games.GameId;
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.AnalyticsEventPublisher;
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.config.AnalyticsRabbitMQTopology;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.config.AnalyticsRabbitMQTopology;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,9 +15,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 
 import java.math.BigDecimal;
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,13 +32,6 @@ class BasketServiceAnalyticsTest {
 
     @Mock
     private RabbitTemplate rabbitTemplate;
-
-    @Mock
-    private BasketRepository basketRepository;
-
-    // Add other mocked dependencies as needed
-    // @Mock private LibraryItemService libraryItemService;
-    // @Mock private GameService gameService;
 
     @Captor
     private ArgumentCaptor<Object> eventCaptor;
@@ -85,7 +70,7 @@ class BasketServiceAnalyticsTest {
         verify(rabbitTemplate, times(2)).convertAndSend(
                 eq(RabbitMQTopology.EXCHANGE),
                 eq(AnalyticsRabbitMQTopology.PURCHASE_COMPLETED_ROUTING_KEY),
-                any()
+                any(Object.class)
         );
     }
 
@@ -134,7 +119,7 @@ class BasketServiceAnalyticsTest {
     void checkout_analyticsFailureDoesNotBreak() {
         // Given - RabbitMQ throws exception
         doThrow(new RuntimeException("Connection refused"))
-                .when(rabbitTemplate).convertAndSend(anyString(), anyString(), any());
+                .when(rabbitTemplate).convertAndSend(anyString(), anyString(), any(Object.class));
 
         // When & Then - Should not throw
         analyticsPublisher.publishPurchaseCompleted(

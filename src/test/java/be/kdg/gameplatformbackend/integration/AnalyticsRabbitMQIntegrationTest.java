@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.integration;
 
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.AnalyticsEventPublisher;
-import be.kdg.gameplatformbackend.shared.infrastructure.analytics.config.AnalyticsRabbitMQTopology;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.config.AnalyticsRabbitMQTopology;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.*;
