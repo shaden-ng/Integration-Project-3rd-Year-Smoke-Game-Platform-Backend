@@ -24,7 +24,6 @@ public class FriendshipController {
 
     @PostMapping("/{receiverId}")
     public ResponseEntity<FriendshipDto> addFriend(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID receiverId) {
-        //TODO send or create notification
         UUID senderId = UUID.fromString(jwt.getSubject());
         final Friendship friendship = friendshipService.addFriend(senderId, receiverId);
         return ResponseEntity.status(HttpStatus.CREATED).body(FriendshipDto.fromDomain(friendship));
@@ -43,7 +42,6 @@ public class FriendshipController {
     @PutMapping("/{senderId}")
     public ResponseEntity<FriendshipDto> acceptFriendRequest(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID senderId) {
         UUID playerId = UUID.fromString(jwt.getSubject());
-        //TODO send or create notification
         return ResponseEntity.ok(
                 FriendshipDto.fromDomain(
                         friendshipService.acceptFriendRequest(playerId, senderId)

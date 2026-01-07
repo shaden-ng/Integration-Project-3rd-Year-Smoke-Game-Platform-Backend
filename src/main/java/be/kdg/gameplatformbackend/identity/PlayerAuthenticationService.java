@@ -20,12 +20,12 @@ public class PlayerAuthenticationService {
     }
 
     @Transactional
-    public Player getOrCreatePlayer(Jwt jwt) {
+    public void getOrCreatePlayer(Jwt jwt) {
         // Extract info from JWT
         String keycloakUserId = jwt.getSubject(); // Keycloak user ID
         UUID playerId = UUID.fromString(keycloakUserId);
 
-        return playerRepository.getPlayerById(new PlayerId(playerId))
+        playerRepository.getPlayerById(new PlayerId(playerId))
                 .orElseGet(() -> createPlayerFromJwt(jwt, playerId));
     }
 
@@ -34,7 +34,6 @@ public class PlayerAuthenticationService {
         String username = jwt.getClaimAsString("preferred_username");
         String email = jwt.getClaimAsString("email");
         String givenName = jwt.getClaimAsString("given_name");
-        String familyName = jwt.getClaimAsString("family_name");
 
         String displayName = username != null ? username :
                 (givenName != null ? givenName : email);

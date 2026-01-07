@@ -33,7 +33,7 @@ public class AchievementRabbitMQTopology {
                 .with(RabbitMQTopology.ACHIEVEMENT_REGISTRATION_ROUTING_KEY);
     }
     @Bean
-    Binding bindAchievementRecquired(Queue achievementAcquiredQueue, TopicExchange gamePlatformExchange) {
+    Binding bindAchievementRequired(Queue achievementAcquiredQueue, TopicExchange gamePlatformExchange) {
         return BindingBuilder.bind(achievementAcquiredQueue)
                 .to(gamePlatformExchange)
                 .with(RabbitMQTopology.ACHIEVEMENT_ACQCUIRED_ROUTING_KEY);

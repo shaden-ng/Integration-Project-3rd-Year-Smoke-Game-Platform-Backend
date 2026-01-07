@@ -228,7 +228,7 @@ class NotificationServiceTest {
                     recipientId, "Title", "Description", type, null);
             assertThat(notification.getType()).isEqualTo(type);
         }
-//Assert
+        //Assert
         verify(notificationRepository, times(NotificationType.values().length))
                 .addNotification(any(Notification.class));
     }

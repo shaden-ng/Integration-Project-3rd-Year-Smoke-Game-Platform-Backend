@@ -21,10 +21,9 @@ public class DbGameRepository implements GameRepository {
     }
 
     @Override
-    public Game addGame(Game game) {
+    public void addGame(Game game) {
         JpaGameEntity entity = JpaGameEntity.fromDomain(game);
         jpaRepository.save(entity);
-        return game;
     }
 
     @Override
@@ -37,13 +36,6 @@ public class DbGameRepository implements GameRepository {
     public Game saveGame(Game game) {
         JpaGameEntity entity = JpaGameEntity.fromDomain(game);
         return jpaRepository.save(entity).toDomain();
-    }
-
-    @Override
-    public List<Game> findAllByIds(List<GameId> gameIds) {
-        List<UUID> ids = gameIds.stream().map(GameId::id).collect(Collectors.toList());
-        List<JpaGameEntity> entities = jpaRepository.findAllById(ids);
-        return entities.stream().map(JpaGameEntity::toDomain).collect(Collectors.toList());
     }
 
     @Override

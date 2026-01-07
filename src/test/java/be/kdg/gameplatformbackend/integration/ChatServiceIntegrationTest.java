@@ -30,12 +30,6 @@ class ChatServiceIntegrationTest {
     @Autowired
     private ChatService chatService;
 
-    @Autowired
-    private ChatRoomRepository chatRoomRepository;
-
-    @Autowired
-    private MessageRepository messageRepository;
-
     @MockitoBean
     private PlayerApi playerApi;
 

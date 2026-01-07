@@ -8,9 +8,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
-
-import static java.util.stream.Collectors.toList;
 
 @Repository
 public class DbPlayerRepository implements PlayerRepository {
@@ -35,16 +32,9 @@ public class DbPlayerRepository implements PlayerRepository {
     }
 
     @Override
-    public Player savePlayer(Player player) {
+    public void savePlayer(Player player) {
         JpaPlayerEntity entity = JpaPlayerEntity.fromDomain(player);
-        return jpaRepository.save(entity).toDomain();
-    }
-
-    @Override
-    public List<Player> findAllByIds(List<PlayerId> playerIds) {
-        List<UUID> ids = playerIds.stream().map(PlayerId::id).collect(toList());
-        List<JpaPlayerEntity> entities = jpaRepository.findAllById(ids);
-        return entities.stream().map(JpaPlayerEntity::toDomain).collect(toList());
+        jpaRepository.save(entity).toDomain();
     }
 
     @Override
