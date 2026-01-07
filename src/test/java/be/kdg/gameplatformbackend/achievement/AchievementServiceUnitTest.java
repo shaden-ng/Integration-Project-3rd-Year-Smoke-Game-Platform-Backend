@@ -62,7 +62,8 @@ class AchievementServiceUnitTest {
                 "First Victory",
                 "Win your first match",
                 "icon.png",
-                50
+                50,
+                AchievementCriteria.winBased(1)
         );
 
         testPlayer = new Player(
@@ -103,7 +104,8 @@ class AchievementServiceUnitTest {
                 "Second Achievement",
                 "Description 2",
                 "icon2.png",
-                30
+                30,
+                AchievementCriteria.winBased(5)
         );
         List<Achievement> expectedAchievements = Arrays.asList(testAchievement, achievement2);
 
@@ -135,7 +137,7 @@ class AchievementServiceUnitTest {
 
         verify(playerRepository).savePlayer(testPlayer);
         verify(playerAchievementRepository).addPlayerAchievement(any(PlayerAchievement.class));
-        verify(notificationService).createNotification(any(), any(), any(), any());
+        verify(notificationService).createNotification(any(), any(), any(), any(), any());
     }
 
     @Test

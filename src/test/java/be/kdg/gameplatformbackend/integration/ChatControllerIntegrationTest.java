@@ -62,9 +62,9 @@ class ChatControllerIntegrationTest {
         lobbyId = new LobbyId(UUID.randomUUID());
 
         when(playerApi.getPlayerInfo(player1Id))
-                .thenReturn(new PlayerInfo("Player1", "player1.jpg"));
+                .thenReturn(new PlayerInfo(player1Id.id(), "Player1", "player1.jpg", 10));
         when(playerApi.getPlayerInfo(player2Id))
-                .thenReturn(new PlayerInfo("Player2", "player2.jpg"));
+                .thenReturn(new PlayerInfo(player1Id.id(),"Player2", "player2.jpg", 20));
     }
 
     @Test

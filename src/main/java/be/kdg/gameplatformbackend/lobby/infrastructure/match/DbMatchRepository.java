@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -35,14 +34,6 @@ public class DbMatchRepository implements MatchRepository {
     }
 
     @Override
-    public List<Match> findAllByLobbyId(LobbyId lobbyId) {
-        logger.debug("Finding matches by lobby id: {}", lobbyId.id());
-        return jpaRepository.findAllByLobbyId(lobbyId.id()).stream()
-                .map(JpaMatchEntity::toDomain)
-                .toList();
-    }
-
-    @Override
     public Optional<Match> findByLobbyId(LobbyId lobbyId) {
         logger.debug("Finding match by lobby id: {}", lobbyId.id());
         return jpaRepository.findByLobbyId(lobbyId.id())
@@ -50,9 +41,10 @@ public class DbMatchRepository implements MatchRepository {
     }
 
     @Override
-    public void deleteMatch(MatchId matchId) {
-        logger.debug("Deleting match: {}", matchId.id());
-        jpaRepository.deleteById(matchId.id());
+    public Optional<Match> findByGameInstanceId(java.util.UUID gameInstanceId) {
+        logger.debug("Finding match by game instance id: {}", gameInstanceId);
+        return jpaRepository.findByGameInstanceId(gameInstanceId)
+                .map(JpaMatchEntity::toDomain);
     }
 
     @Override

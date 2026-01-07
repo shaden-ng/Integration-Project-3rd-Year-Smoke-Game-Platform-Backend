@@ -1,7 +1,11 @@
 package be.kdg.gameplatformbackend.account.api.dtos;
-//TODO in root?
+
+import java.util.UUID;
+
 public record PlayerInfo(
+        UUID id,
         String userName,
-        String profilePicture
+        String profilePicture,
+        int points
 ) {
 }

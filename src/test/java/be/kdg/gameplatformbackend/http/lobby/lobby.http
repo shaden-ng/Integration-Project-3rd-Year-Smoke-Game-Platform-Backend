@@ -2,19 +2,19 @@
 @token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3NjUwNTIyMDUsImlhdCI6MTc2NTA1MTkwNSwiYXV0aF90aW1lIjoxNzY1MDQ5MTk3LCJqdGkiOiJvbnJ0YWM6YmM2ZmQ1MTctMDlhZi0xZmIxLTM0ZGYtNjg5ZjA4YjIwYTIwIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJiNmJlYTRiNi1jZjY1LTQ5MjEtYWUxZi04MGFjNGQ0NzBiMDEiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJzbW9rZSIsInNpZCI6IjM1M2UyNzY3LTgzMzYtNGNkNi1iNTA5LWI3YzFmNWRmM2Y0MyIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo1MTczIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLXNtb2tlIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJ0ZXN0IHVzZXIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJ0ZXN0IiwiZ2l2ZW5fbmFtZSI6InRlc3QiLCJmYW1pbHlfbmFtZSI6InVzZXIiLCJlbWFpbCI6InRlc3RAZ21haWwuY29tIn0.M3ykAEi92AOLKy98iJXEU8S0-SQ_yuJivdYc8ZFSG5c06ME5psSzTJIaz9RLpm4Oaw8DVmgelbyWsiVa5iQW2Z6VBWiBugHgiV39VMIehtXbmT1wIjSfJNYiECKxF1JCAvjMby4Bw3Y-qxsVbA7xqhEW679qYdMX-FeAKRGQ7va3OgTzrgnjOFcni6sjkgoTPwXDALkqP5pwoCxxRdPUnSEDmH-ROVBErUJz0PDOr4ZRVCWaPA6roYTaNhsi9NY6BwtbCgDzpwbSggbT8_te1OI7lJ45kArh5ep9VP2a8TVeBhi9hjwmkgMYX7ukSlH8-p6qXRYHn-mr1kg-2DiVBQ
 
 ### ADD GAME TO LIBRARY player 1 (should fail cause already have)
-POST http://localhost:8080/api/players/11111111-1111-1111-1111-111111111111/library/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+POST http://localhost:8085/api/players/11111111-1111-1111-1111-111111111111/library/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
 Accept: application/json
 Authorization: Bearer {{token}}
 
 ### ADD GAME TO LIBRARY player 2
-POST http://localhost:8080/api/players/22222222-2222-2222-2222-222222222222/library/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
+POST http://localhost:8085/api/players/22222222-2222-2222-2222-222222222222/library/games/aaaa1111-1111-1111-1111-aaaaaaaaaaaa
 Accept: application/json
 Authorization: Bearer {{token}}
 
 ### ========== SCENARIO 1: CREATE AND FINISH MATCH ==========
 
 ### SETUP: John creates lobby for Super Mario
-POST http://localhost:8080/api/lobbies
+POST http://localhost:8085/api/lobbies
 Content-Type: application/json
 Authorization: Bearer {{token}}
 X-Player-Id: 11111111-1111-1111-1111-111111111111

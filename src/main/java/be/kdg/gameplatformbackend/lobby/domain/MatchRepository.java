@@ -1,7 +1,7 @@
 package be.kdg.gameplatformbackend.lobby.domain;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface MatchRepository {
 
@@ -9,11 +9,9 @@ public interface MatchRepository {
 
     Optional<Match> getMatchById(MatchId matchId);
 
-    List<Match> findAllByLobbyId(LobbyId lobbyId);
-
     Optional<Match> findByLobbyId(LobbyId lobbyId);
 
-    void deleteMatch(MatchId matchId);
+    Optional<Match> findByGameInstanceId(UUID gameInstanceId);
 
     boolean existsByLobbyId(LobbyId lobbyId);
 }

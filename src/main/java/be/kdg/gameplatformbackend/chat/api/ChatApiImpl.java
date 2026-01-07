@@ -21,15 +21,13 @@ public class ChatApiImpl implements ChatApi {
     }
 
     @Override
-    public ChatRoomId createLobbyChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
+    public void createLobbyChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
         ChatRoom chatRoom = chatService.createLobbyChatRoom(lobbyId, participantIds);
-        return chatRoom.getId();
     }
 
     @Override
-    public ChatRoomId createMatchChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
+    public void createMatchChatRoom(LobbyId lobbyId, List<PlayerId> participantIds) {
         ChatRoom chatRoom = chatService.createMatchChatRoom(lobbyId, participantIds);
-        return chatRoom.getId();
     }
 
     @Override

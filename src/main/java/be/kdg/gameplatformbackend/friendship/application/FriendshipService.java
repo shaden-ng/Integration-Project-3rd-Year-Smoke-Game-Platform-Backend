@@ -1,10 +1,14 @@
 package be.kdg.gameplatformbackend.friendship.application;
 
+import be.kdg.gameplatformbackend.account.PlayerApi;
 import be.kdg.gameplatformbackend.account.PlayerId;
+import be.kdg.gameplatformbackend.account.api.dtos.PlayerInfo;
 import be.kdg.gameplatformbackend.friendship.domain.Friendship;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipId;
 import be.kdg.gameplatformbackend.friendship.domain.FriendshipRepository;
 import be.kdg.gameplatformbackend.friendship.domain.exception.FriendRequestException;
+import be.kdg.gameplatformbackend.notification.application.NotificationService;
+import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +22,17 @@ import java.util.UUID;
 @Transactional
 public class FriendshipService {
     private final FriendshipRepository dbFriendshipRepository;
+    private final PlayerApi playerApi;
+    private final NotificationService notificationService;
     private final AnalyticsEventPublisher analyticsEventPublisher;
-
     private static final Logger logger = LoggerFactory.getLogger(FriendshipService.class);
+
+    public FriendshipService(FriendshipRepository dbFriendshipRepository, PlayerApi playerApi, NotificationService notificationService) {
 
     public FriendshipService(FriendshipRepository dbFriendshipRepository, AnalyticsEventPublisher analyticsEventPublisher) {
         this.dbFriendshipRepository = dbFriendshipRepository;
+        this.playerApi = playerApi;
+        this.notificationService = notificationService;
         this.analyticsEventPublisher = analyticsEventPublisher;
     }
 
@@ -41,7 +50,8 @@ public class FriendshipService {
                 receiverPlayerId
         );
         dbFriendshipRepository.addFriendship(friendship);
-        
+        notificationService.createNotification(receiverId, "New Friend Request", "Someone sent you a friend request", NotificationType.FRIEND_REQUEST_SENT, senderId);
+
         // Analytics: publish friendship requested event
         try {
             analyticsEventPublisher.publishFriendshipRequested(
@@ -52,7 +62,7 @@ public class FriendshipService {
         } catch (Exception e) {
             logger.warn("Analytics failed: {}", e.getMessage());
         }
-        
+
         return friendship;
     }
 
@@ -70,7 +80,8 @@ public class FriendshipService {
 
         friendship.accept(friendship.getSender());
         dbFriendshipRepository.save(friendship);
-        
+        notificationService.createNotification(senderId, "Accepted Friend Request", "You have a new friend! Play together now!", NotificationType.FRIEND_REQUEST_ACCEPTED, senderId);
+
         // Analytics: publish friendship accepted event
         try {
             analyticsEventPublisher.publishFriendshipAccepted(
@@ -81,19 +92,22 @@ public class FriendshipService {
         } catch (Exception e) {
             logger.warn("Analytics failed: {}", e.getMessage());
         }
-        
+
         return friendship;
     }
 
-    public List<UUID> getFriends(UUID id) {
+    public List<PlayerInfo> getFriends(UUID id) {
         PlayerId playerId = new PlayerId(id);
-        List<Friendship> friendships = dbFriendshipRepository.getAllAcceptedFriendship(playerId);
 
-        return friendships.stream()
+        List<UUID> friendIds = dbFriendshipRepository.getAllAcceptedFriendship(playerId).stream()
                 .map(f -> f.getSender().equals(playerId)
                         ? f.getReceiver().id()
                         : f.getSender().id())
                 .toList();
+
+        List<PlayerId> playerIds = friendIds.stream().map(PlayerId::new).toList();
+        return playerApi.getPlayersInfo(playerIds);
+
     }
 
     public void rejectFriendRequest(UUID playerId, UUID senderId) {

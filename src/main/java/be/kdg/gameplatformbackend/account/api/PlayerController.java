@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -87,5 +88,26 @@ public class PlayerController {
                 .anyMatch(item -> item.getGameId().equals(gId));
 
         return ResponseEntity.ok(owns);
+    }
+
+    @GetMapping("except/{playerId}")
+    public ResponseEntity<List<PlayerResponse>> getPlayersExcluding(
+            @PathVariable UUID playerId
+    ) {
+        Player player = playerRepository.getPlayerById(new PlayerId(playerId))
+                .orElseThrow(() -> new IllegalArgumentException("Player not found: " + playerId));
+
+        List<PlayerResponse> response = playerRepository
+                .getPlayersExcluding(player)
+                .stream()
+                .map(p -> new PlayerResponse(
+                        p.getId().id(),
+                        p.getUserName(),
+                        p.getEmail(),
+                        p.getProfilePicture()
+                ))
+                .toList();
+
+        return ResponseEntity.ok(response);
     }
 }

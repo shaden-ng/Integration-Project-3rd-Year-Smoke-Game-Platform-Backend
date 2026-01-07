@@ -136,16 +136,13 @@ public class StripeService {
             throw new RuntimeException("Invalid Stripe webhook signature", e);
         }
 
-        switch (event.getType()) {
-            case "checkout.session.completed":
-                handleCheckoutSessionCompleted(event);
-                break;
-            default:
-                logger.info("Unhandled event type: " + event.getType());
+        if (event.getType().equals("checkout.session.completed")) {
+            handleCheckoutSessionCompleted(event);
+        } else {
+            logger.info("Unhandled event type: {}", event.getType());
         }
     }
 
-    //todo, fix deze methode want die is kapot apparently.
     private void handleCheckoutSessionCompleted(Event event) {
         EventDataObjectDeserializer deserializer = event.getDataObjectDeserializer();
 

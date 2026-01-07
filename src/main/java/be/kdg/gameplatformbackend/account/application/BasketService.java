@@ -89,7 +89,8 @@ public class BasketService {
                         info.requirements(),
                         info.features(),
                         info.developer(),
-                        info.releaseDate()
+                        info.releaseDate(),
+                        info.isDirectUrl()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(
@@ -119,7 +120,8 @@ public class BasketService {
                         info.requirements(),
                         info.features(),
                         info.developer(),
-                        info.releaseDate()
+                        info.releaseDate(),
+                        info.isDirectUrl()
                 ))
                 .collect(Collectors.toSet());
         return new BasketDto(

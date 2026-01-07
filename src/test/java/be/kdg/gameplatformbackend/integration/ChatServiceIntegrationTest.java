@@ -30,12 +30,6 @@ class ChatServiceIntegrationTest {
     @Autowired
     private ChatService chatService;
 
-    @Autowired
-    private ChatRoomRepository chatRoomRepository;
-
-    @Autowired
-    private MessageRepository messageRepository;
-
     @MockitoBean
     private PlayerApi playerApi;
 
@@ -52,11 +46,11 @@ class ChatServiceIntegrationTest {
         lobbyId = new LobbyId(UUID.randomUUID());
 
         when(playerApi.getPlayerInfo(player1Id))
-                .thenReturn(new PlayerInfo("Player1", "player1.jpg"));
+                .thenReturn(new PlayerInfo(player1Id.id(),"Player1", "player1.jpg", 10));
         when(playerApi.getPlayerInfo(player2Id))
-                .thenReturn(new PlayerInfo("Player2", "player2.jpg"));
+                .thenReturn(new PlayerInfo(player2Id.id(), "Player2", "player2.jpg", 20));
         when(playerApi.getPlayerInfo(player3Id))
-                .thenReturn(new PlayerInfo("Player3", "player3.jpg"));
+                .thenReturn(new PlayerInfo(player3Id.id(), "Player3", "player3.jpg", 30));
     }
 
     @Test

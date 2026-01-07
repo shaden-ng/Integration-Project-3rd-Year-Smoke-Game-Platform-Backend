@@ -17,11 +17,11 @@ import java.util.Set;
 @AggregateRoot
 public class Basket {
     @Identity
-    private BasketId basketId;
-    private PlayerId playerId;
-    private Set<GameId> gameIds;
+    private final BasketId basketId;
+    private final PlayerId playerId;
+    private final Set<GameId> gameIds;
 
-    private List<DomainEvent> domainEvents = new ArrayList<>();
+    private final List<DomainEvent> domainEvents;
 
     public Basket(BasketId basketId, PlayerId playerId, Set<GameId> gameIds) {
         this.basketId = basketId;

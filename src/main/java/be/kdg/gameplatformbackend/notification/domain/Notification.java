@@ -13,6 +13,7 @@ import java.util.UUID;
 public class Notification {
     private final NotificationId id;
     private final UUID recipientId;
+    private final UUID senderId;
     private final String title;
     private final String description;
     private final NotificationType type;
@@ -21,5 +22,16 @@ public class Notification {
 
     public void markAsRead() {
         this.isRead = true;
+    }
+
+    public Notification(NotificationId id, UUID recipientId, String title, String description, NotificationType type, LocalDateTime createdAt, boolean isRead) {
+        this.id = id;
+        this.recipientId = recipientId;
+        this.senderId = null;
+        this.title = title;
+        this.description = description;
+        this.type = type;
+        this.createdAt = createdAt;
+        this.isRead = isRead;
     }
 }

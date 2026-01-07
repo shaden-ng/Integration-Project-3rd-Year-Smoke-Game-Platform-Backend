@@ -40,7 +40,6 @@ public class LibraryItemController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    //TODO misschien moet deze methode ook de game name callen
     @GetMapping
     public ResponseEntity<List<LibraryItemResponse>> getPlayerLibrary(
             @PathVariable UUID playerId) {
