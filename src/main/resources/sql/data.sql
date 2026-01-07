@@ -3,7 +3,7 @@
  Players
 */
 INSERT INTO players (id, user_name, email, password, profile_picture, points)
-VALUES ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'admin.png', 100),
+VALUES ('1a756c7e-a404-4b59-a07b-c291d9c58c3f', 'admin', 'admin@kdg.be', 'secured', 'https://i.pinimg.com/474x/a9/05/2a/a9052afba4fca41eef48ef646bdbfd56.jpg', 100),
        ('7df360d3-6bea-41c3-bacd-50b285a107a7', 'vonak', 'vonak@kdg.be', 'vonak',
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXYmusahT_n9EEx11BylSaq9KNdW5rpNG_lw&s', 19),
        ('8ec605f8-b724-405c-91fc-599f5e5b90b5', 'test', 'test@gmail.com', 'secured',
@@ -125,7 +125,6 @@ SELECT '88444444-0000-0000-0011-444444888888'::uuid,
        0,
        TRUE,
        'https://plays.org/screenshots/play-reversi-number-of-players.png'
-
 UNION ALL
 SELECT '22222222-0000-1111-0000-222222222222'::uuid,
        '7df360d3-6bea-41c3-bacd-50b285a107a7'::uuid,
@@ -134,7 +133,7 @@ SELECT '22222222-0000-1111-0000-222222222222'::uuid,
        '500',
        90,
        FALSE,
-       'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg' -- dont work
+       'https://static.posters.cz/image/1300/toiles-the-legend-of-zelda-breath-of-the-wild-sunset-i111061.jpg'
 UNION ALL
 SELECT '33333333-0000-1111-0000-333333333333'::uuid,
        '8ec605f8-b724-405c-91fc-599f5e5b90b5'::uuid,
@@ -175,7 +174,7 @@ SELECT '64444444-0000-1111-0000-444444444446'::uuid,
        '3000',
        200,
        FALSE,
-       'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+       'https://static.posters.cz/image/1300/toiles-the-legend-of-zelda-breath-of-the-wild-sunset-i111061.jpg'
 
 UNION ALL
 SELECT '43444444-0000-1111-0000-444444444434'::uuid,
@@ -205,7 +204,7 @@ SELECT '66444444-0000-1111-0000-444444444466'::uuid,
        '3000',
        200,
        FALSE,
-       'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+       'https://static.posters.cz/image/1300/toiles-the-legend-of-zelda-breath-of-the-wild-sunset-i111061.jpg'
 UNION ALL
 SELECT '86444444-0000-1111-0000-444444444468'::uuid,
        '1a756c7e-a404-4b59-a07b-c291d9c58c3f'::uuid,
@@ -258,7 +257,7 @@ SELECT
         WHEN g.id = 'aaaa1111-1111-1111-1111-aaaaaaaaaaaa'
             THEN 'https://i0.wp.com/www.3wallpapers.fr/wp-content/uploads/2013/02/Mario-and-Friends-3Wallpapers-iPhone-5.jpg?ssl=1'
         WHEN g.id = 'bbbb2222-2222-2222-2222-bbbbbbbbbbbb'
-            THEN 'https://sjc1.vultrobjects.com/cucdn/gallery-44/art/loztotk-vertical-key-art.jpg'
+            THEN 'https://static.posters.cz/image/1300/toiles-the-legend-of-zelda-breath-of-the-wild-sunset-i111061.jpg'
         WHEN g.id = 'eeee5555-5555-5555-5555-eeeeeeeeeeee'
             THEN 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/cmiyqyj665uz207ojo1hsaapw'
         END AS main_image
