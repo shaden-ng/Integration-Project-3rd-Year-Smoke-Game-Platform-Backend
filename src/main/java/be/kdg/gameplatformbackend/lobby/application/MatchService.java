@@ -5,6 +5,9 @@ import be.kdg.gameplatformbackend.account.domain.PlayerRepository;
 import be.kdg.gameplatformbackend.games.GameApi;
 import be.kdg.gameplatformbackend.lobby.api.dto.MatchResponse;
 import be.kdg.gameplatformbackend.lobby.domain.*;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,12 +23,15 @@ public class MatchService {
     private final LobbyRepository lobbyRepository;
     private final PlayerRepository playerRepository;
     private final GameApi gameApi;
+    private final AnalyticsEventPublisher analyticsEventPublisher;
+    private static final Logger logger = LoggerFactory.getLogger(MatchService.class);
 
-    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository, GameApi gameApi) {
+    public MatchService(MatchRepository matchRepository, LobbyRepository lobbyRepository, PlayerRepository playerRepository, GameApi gameApi, AnalyticsEventPublisher analyticsEventPublisher) {
         this.matchRepository = matchRepository;
         this.lobbyRepository = lobbyRepository;
-        this.playerRepository = playerRepository;
         this.gameApi = gameApi;
+        this.analyticsEventPublisher = analyticsEventPublisher;
+        this.playerRepository = playerRepository;
     }
 
     public Match createMatch(LobbyId lobbyId, PlayerId playerId, UUID gameInstanceId, LocalDateTime startTime) {
@@ -83,6 +89,41 @@ public class MatchService {
 
         match.finishMatch();
         matchRepository.saveMatch(match);
+
+        // Analytics: publish game finished event
+        try {
+            if (match.getLobbyId() != null) {
+                Lobby lobby = lobbyRepository.getLobbyById(match.getLobbyId()).orElse(null);
+                if (lobby != null) {
+                    var gameInfo = gameApi.getGameInfo(lobby.getGameId());
+                    var playerIds = lobby.getPlayers().stream()
+                            .map(player -> player.getPlayerId().id())
+                            .toList();
+
+                    long gameDurationSeconds = java.time.temporal.ChronoUnit.SECONDS.between(
+                            match.getStartTime(),
+                            match.getEndTime() != null ? match.getEndTime() : LocalDateTime.now()
+                    );
+
+                    analyticsEventPublisher.publishGameFinished(
+                            lobby.getGameId().id(),        // UUID gameId
+                            gameInfo.name(),               // String gameName
+                            lobby.getId().id(),            // UUID lobbyId
+                            match.getId().id(),            // UUID matchId
+                            playerIds,                     // List<UUID> playerIds
+                            gameDurationSeconds,           // long gameDurationSeconds
+                            "COMPLETED",                   // String completionReason
+                            null,                          // UUID winnerId (not tracked)
+                            java.util.List.of(),           // List<String> playerScores (empty for now)
+                            false,                         // boolean wasAbandoned
+                            match.getStartTime()          // LocalDateTime gameStartedAt
+                    );
+                }
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to publish game.finished analytics event for match {}: {}", matchId.id(), e.getMessage());
+        }
+
         return match;
     }
 
@@ -92,6 +133,41 @@ public class MatchService {
 
         match.cancelMatch();
         matchRepository.saveMatch(match);
+
+        // Analytics: publish game finished event (cancelled)
+        try {
+            if (match.getLobbyId() != null) {
+                Lobby lobby = lobbyRepository.getLobbyById(match.getLobbyId()).orElse(null);
+                if (lobby != null) {
+                    var gameInfo = gameApi.getGameInfo(lobby.getGameId());
+                    var playerIds = lobby.getPlayers().stream()
+                            .map(player -> player.getPlayerId().id())
+                            .toList();
+
+                    long gameDurationSeconds = java.time.temporal.ChronoUnit.SECONDS.between(
+                            match.getStartTime(),
+                            LocalDateTime.now()
+                    );
+
+                    analyticsEventPublisher.publishGameFinished(
+                            lobby.getGameId().id(),        // UUID gameId
+                            gameInfo.name(),               // String gameName
+                            lobby.getId().id(),            // UUID lobbyId
+                            match.getId().id(),            // UUID matchId
+                            playerIds,                     // List<UUID> playerIds
+                            gameDurationSeconds,           // long gameDurationSeconds
+                            "CANCELLED",                   // String completionReason
+                            null,                          // UUID winnerId (not applicable)
+                            java.util.List.of(),           // List<String> playerScores (empty)
+                            true,                          // boolean wasAbandoned
+                            match.getStartTime()          // LocalDateTime gameStartedAt
+                    );
+                }
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to publish game.finished analytics event for cancelled match {}: {}", matchId.id(), e.getMessage());
+        }
+
         return match;
     }
 

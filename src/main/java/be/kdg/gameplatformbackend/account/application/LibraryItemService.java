@@ -167,4 +167,11 @@ public class LibraryItemService {
                 .filter(Objects::nonNull)
                 .toList();
     }
+
+    /**
+     * Check if player has any purchases (for analytics first purchase tracking)
+     */
+    public boolean hasAnyPurchases(PlayerId playerId) {
+        return !libraryItemRepository.findByPlayerId(playerId).isEmpty();
+    }
 }

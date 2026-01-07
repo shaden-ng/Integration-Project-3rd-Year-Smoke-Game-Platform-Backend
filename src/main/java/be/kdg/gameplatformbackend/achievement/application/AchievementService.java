@@ -16,10 +16,11 @@ import be.kdg.gameplatformbackend.lobby.domain.Match;
 import be.kdg.gameplatformbackend.notification.application.NotificationService;
 import be.kdg.gameplatformbackend.notification.domain.NotificationType;
 import be.kdg.gameplatformbackend.shared.application.exceptions.NotFoundException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import be.kdg.gameplatformbackend.shared.infrastructure.RabbitMQ.config.analytics.AnalyticsEventPublisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,6 +40,7 @@ public class AchievementService {
     private final CriteriaEvaluatorFactory evaluatorFactory;
     private final MatchService matchService;
     private final ObjectMapper objectMapper;
+    private final AnalyticsEventPublisher analyticsEventPublisher;
 
     public AchievementService(AchievementRepository achievementRepository,
                               PlayerAchievementRepository playerAchievementRepository,
@@ -46,7 +48,8 @@ public class AchievementService {
                               PlayerRepository playerRepository,
                               NotificationService notificationService,
                               CriteriaEvaluatorFactory evaluatorFactory,
-                              MatchService matchService) {
+                              MatchService matchService,
+                              AnalyticsEventPublisher analyticsEventPublisher) {
         this.achievementRepository = achievementRepository;
         this.playerAchievementRepository = playerAchievementRepository;
         this.progressRepository = progressRepository;
@@ -55,6 +58,7 @@ public class AchievementService {
         this.evaluatorFactory = evaluatorFactory;
         this.matchService = matchService;
         this.objectMapper = new ObjectMapper();
+        this.analyticsEventPublisher = analyticsEventPublisher;
     }
 
     public Achievement createAchievement(String name, GameId gameId, String description, String iconUrl, int pointsReward) {
@@ -125,7 +129,25 @@ public class AchievementService {
                 null
         );
 
-        return playerAchievementRepository.addPlayerAchievement(playerAchievement);
+        PlayerAchievement savedPlayerAchievement = playerAchievementRepository.addPlayerAchievement(playerAchievement);
+
+        // Analytics: publish achievement unlocked event
+        try {
+            analyticsEventPublisher.publishAchievementUnlocked(
+                    playerId.id(),                    // UUID
+                    achievement.getId().id(),         // UUID
+                    achievement.getName(),            // String
+                    achievement.getGameId().id(),     // UUID
+                    "Game",                           // String - gameName (using default as GameApi not available)
+                    achievement.getPointsReward(),    // int
+                    player.getPoints(),               // int - totalPlayerPoints (after adding achievement points)
+                    0.5                               // double rarity - default value
+            );
+        } catch (Exception e) {
+            logger.warn("Analytics failed: {}", e.getMessage());
+        }
+
+        return savedPlayerAchievement;
     }
 
     @Transactional(readOnly = true)
